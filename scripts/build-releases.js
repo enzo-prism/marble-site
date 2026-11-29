@@ -30,6 +30,7 @@ const ABOUT_PATTERN = /<!-- marble:about-release:start -->[\s\S]*?<!-- marble:ab
 
 const ORIGIN = "https://marble-fit.app";
 const { appStoreHref, loadAppStore } = require("./build-app-store");
+const chrome = require("./chrome");
 
 const APP_ID = loadAppStore().appId;
 const OG_IMAGE = `${ORIGIN}/images/og/releases.png`; // rendered by scripts/build-og.js
@@ -41,22 +42,6 @@ const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ];
-
-// Copied verbatim from the <head> of /index.html.
-const THEME_BOOTSTRAP = `    <script>
-      (() => {
-        try {
-          const stored = localStorage.getItem("marble-theme");
-          const theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          document.documentElement.dataset.theme = theme;
-        } catch {}
-      })();
-    </script>`;
 
 // Copied verbatim from /index.html; scripts/validate-site.js executes it.
 const ANALYTICS_BOOTSTRAP = `    <script>
@@ -319,9 +304,9 @@ ${extraMeta}    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:description" content="${d}" />
     <meta name="twitter:image" content="${OG_IMAGE}" />
     <meta name="twitter:image:alt" content="${escapeHtml(OG_IMAGE_ALT)}" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0908" />
-${THEME_BOOTSTRAP}
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "      ")}
     </script>
@@ -333,82 +318,14 @@ ${ANALYTICS_BOOTSTRAP}
   </head>`;
 }
 
-// page: analytics location prefix; ct: App Store campaign page token;
-// current: "page" on the index, "true" on a single release (same section).
-function header({ page, ct, current }) {
-  return `    <a class="skip-link" href="#top">skip to content</a>
-    <header class="nav">
-      <div class="container nav-inner">
-        <a class="brand" href="/" aria-label="marble home">
-          <img src="/images/mark-80.webp" alt="" width="26" height="26" />
-          <span>marble</span>
-        </a>
-        <nav class="nav-links" id="site-nav" aria-label="site">
-          <a href="/features/" data-analytics-event="Nav Click" data-analytics-location="${page}_nav" data-analytics-target="features">Features</a>
-          <a href="/guides/" data-analytics-event="Nav Click" data-analytics-location="${page}_nav" data-analytics-target="guides">Guides</a>
-          <a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="${page}_nav" data-analytics-target="tools">Tools</a>
-          <a href="/releases/" aria-current="${current}" data-analytics-event="Nav Click" data-analytics-location="${page}_nav" data-analytics-target="releases">What’s new</a>
-          <a href="/#faq" data-analytics-event="Nav Click" data-analytics-location="${page}_nav" data-analytics-target="faq">FAQ</a>
-          <a class="nav-sheet-only" href="/about/" data-analytics-event="Nav Click" data-analytics-location="${page}_nav" data-analytics-target="about">About</a>
-          <div class="nav-sheet-extra">
-            <button class="theme-toggle theme-row" type="button" aria-label="toggle light and dark mode" data-analytics-event="Theme Toggle" data-analytics-location="${page}_menu" data-analytics-target="theme">
-              <span class="theme-row-label"><span class="theme-row-dark">Dark mode</span><span class="theme-row-light">Light mode</span></span>
-              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.7 8.7 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
-              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" /></svg>
-            </button>
-            <a class="btn nav-sheet-cta" href="${appStoreUrl(`${ct}-menu`)}" data-analytics-event="App Store Click" data-analytics-location="${page}_menu" data-analytics-target="app_store">Download on the App Store</a>
-          </div>
-        </nav>
-        <div class="nav-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="toggle light and dark mode"
-            data-analytics-event="Theme Toggle"
-            data-analytics-location="${page}_header"
-            data-analytics-target="theme"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.8A8.7 8.7 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.4" />
-              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" />
-            </svg>
-          </button>
-          <a
-            class="btn btn-small"
-            href="${appStoreUrl(`${ct}-header`)}"
-            data-analytics-event="App Store Click"
-            data-analytics-location="${page}_header"
-            data-analytics-target="app_store"
-          >
-            Download
-          </a>
-          <button class="nav-menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-            <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-menu"/></svg>
-          </button>
-        </div>
-      </div>
-    </header>`;
+// The global nav, local nav and footer come from scripts/chrome.js, shared with
+// every hand-written page. page: body[data-page]; ct: App Store campaign prefix.
+function header({ page, ct }) {
+  return `    ${chrome.header({ page, ct })}`;
 }
 
-function footer({ page, ct }) {
-  return `    <footer class="footer">
-      <div class="container footer-inner">
-        <span>marble</span>
-        <div class="footer-links">
-          <a href="/features/" data-analytics-event="Nav Click" data-analytics-location="${page}_footer" data-analytics-target="features">Features</a>
-          <a href="/guides/" data-analytics-event="Nav Click" data-analytics-location="${page}_footer" data-analytics-target="guides">Guides</a>
-          <a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="${page}_footer" data-analytics-target="tools">Tools</a>
-          <a href="/about/" data-analytics-event="Nav Click" data-analytics-location="${page}_footer" data-analytics-target="about">About</a>
-          <a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="${page}_footer" data-analytics-target="releases">Release notes</a>
-          <a href="/privacy/" data-analytics-event="Nav Click" data-analytics-location="${page}_footer" data-analytics-target="privacy">Privacy</a>
-          <a href="https://github.com/enzo-prism/marble/issues" data-analytics-event="Support Click" data-analytics-location="${page}_footer" data-analytics-target="github_issues">Support</a>
-          <a href="${appStoreUrl(`${ct}-footer`)}" data-analytics-event="App Store Click" data-analytics-location="${page}_footer" data-analytics-target="app_store">App Store</a>
-        </div>
-      </div>
-    </footer>`;
+function footer({ page, ct, crumb }) {
+  return `    ${chrome.footer({ page, ct, crumb })}`;
 }
 
 function breadcrumb(pagePath, items) {
@@ -457,7 +374,7 @@ function webPage({ pagePath, name, description, extra = {} }) {
 function countsLine(release) {
   if (!release.counts.length) return "";
   const text = release.counts.map(({ label, count }) => `${count} ${label}`).join(" &middot; ");
-  return `\n              <p class="release-counts">${text}</p>`;
+  return `\n                <p class="release-counts">${text}</p>`;
 }
 
 function renderIndex(releases) {
@@ -499,7 +416,9 @@ function renderIndex(releases) {
                 <h2><a href="${release.path}">marble ${escapeHtml(release.version)}</a></h2>${badge}
                 <time datetime="${release.releasedAt}">${release.date}</time>
               </div>
-              <p>${escapeHtml(release.summary)}</p>${countsLine(release)}
+              <div class="release-summary">
+                <p>${escapeHtml(release.summary)}</p>${countsLine(release)}
+              </div>
             </article>
           </li>`;
     })
@@ -601,11 +520,6 @@ ${header({ page: "release", ct, current: "true" })}
       <article>
         <header class="hero releases-hero">
           <div class="container">
-            <nav class="release-crumbs" aria-label="Breadcrumb">
-              <a href="/releases/">Release notes</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">${escapeHtml(release.version)}</span>
-            </nav>
             <p class="release-label">${kicker}</p>
             <h1>marble ${escapeHtml(release.version)}</h1>
             <p class="release-date"><time datetime="${release.releasedAt}">${release.date}</time> &middot; App Store</p>
@@ -642,7 +556,7 @@ ${pagerLink(newer, "newer")}
       </article>
     </main>
 
-${footer({ page: "release", ct })}
+${footer({ page: "release", ct, crumb: `marble ${escapeHtml(release.version)}` })}
   </body>
 </html>
 `;

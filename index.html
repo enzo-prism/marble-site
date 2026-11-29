@@ -40,22 +40,9 @@
     />
     <meta name="twitter:image" content="https://marble-fit.app/images/og/home.png" />
     <meta name="twitter:image:alt" content="Type your workout. marble logs it. A typed leg day turned into reviewed sets in marble, a free workout journal for iPhone." />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0908" />
-    <script>
-      (() => {
-        try {
-          const stored = localStorage.getItem("marble-theme");
-          const theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          document.documentElement.dataset.theme = theme;
-        } catch {}
-      })();
-    </script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -273,578 +260,518 @@
     <link rel="stylesheet" href="/styles.css" />
     <script src="/scripts/analytics.js" defer></script>
     <script src="/scripts/site.js" defer></script>
-    <script src="/scripts/marble.js" defer></script>
   </head>
   <body data-page="home">
-    <a class="skip-link" href="#top">skip to content</a>
-    <header class="nav">
-      <div class="container nav-inner">
-        <a class="brand" href="/" aria-label="marble home">
-          <img src="/images/mark-80.webp" alt="" width="26" height="26" />
-          <span>marble</span>
+    <!-- marble:chrome-header:start -->
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="gn" data-gn>
+      <nav class="gn-inner" aria-label="Global">
+        <a class="gn-home" href="/" aria-label="marble home" data-analytics-event="Nav Click" data-analytics-location="home_globalnav" data-analytics-target="home">
+          <img src="/images/mark-80.webp" alt="" width="20" height="20" />
         </a>
-        <nav class="nav-links" id="site-nav" aria-label="site">
-          <a href="/features/" data-analytics-event="Nav Click" data-analytics-location="home_header" data-analytics-target="features">Features</a>
-          <a href="/guides/" data-analytics-event="Nav Click" data-analytics-location="home_header" data-analytics-target="guides">Guides</a>
-          <a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="home_header" data-analytics-target="tools">Tools</a>
-          <a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="home_header" data-analytics-target="releases">What’s new</a>
-          <a href="#faq" data-analytics-event="Nav Click" data-analytics-location="home_header" data-analytics-target="faq">FAQ</a>
-          <a class="nav-sheet-only" href="/about/" data-analytics-event="Nav Click" data-analytics-location="home_header" data-analytics-target="about">About</a>
-          <div class="nav-sheet-extra">
-            <button class="theme-toggle theme-row" type="button" aria-label="toggle light and dark mode" data-analytics-event="Theme Toggle" data-analytics-location="home_menu" data-analytics-target="theme">
-              <span class="theme-row-label"><span class="theme-row-dark">Dark mode</span><span class="theme-row-light">Light mode</span></span>
-              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.7 8.7 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
-              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" /></svg>
-            </button>
-            <a class="btn nav-sheet-cta" href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-menu&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="home_menu" data-analytics-target="app_store">Download on the App Store</a>
-          </div>
-        </nav>
-        <div class="nav-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="toggle light and dark mode"
-            data-analytics-event="Theme Toggle"
-            data-analytics-location="home_header"
-            data-analytics-target="theme"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.8A8.7 8.7 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.4" />
-              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" />
-            </svg>
+        <ul class="gn-list" id="gn-list">
+            <li class="gn-item"><a class="gn-link" href="/features/" data-analytics-event="Nav Click" data-analytics-location="home_globalnav" data-analytics-target="features">Features</a></li>
+            <li class="gn-item"><a class="gn-link" href="/guides/" data-analytics-event="Nav Click" data-analytics-location="home_globalnav" data-analytics-target="guides">Guides</a></li>
+            <li class="gn-item"><a class="gn-link" href="/tools/" data-analytics-event="Nav Click" data-analytics-location="home_globalnav" data-analytics-target="tools">Tools</a></li>
+            <li class="gn-item"><a class="gn-link" href="/releases/" data-analytics-event="Nav Click" data-analytics-location="home_globalnav" data-analytics-target="releases">What’s New</a></li>
+            <li class="gn-item"><a class="gn-link" href="/about/" data-analytics-event="Nav Click" data-analytics-location="home_globalnav" data-analytics-target="about">About</a></li>
+            <li class="gn-item"><a class="gn-link" href="https://github.com/enzo-prism/marble/issues" rel="noopener" data-analytics-event="Support Click" data-analytics-location="home_globalnav" data-analytics-target="support">Support</a></li>
+        </ul>
+        <button class="gn-menu" type="button" aria-expanded="false" aria-controls="gn-list" aria-label="Menu" data-gn-toggle>
+          <span class="gn-menu-bar"></span><span class="gn-menu-bar"></span>
+        </button>
+      </nav>
+    </header>
+    <div class="ln" data-ln>
+      <div class="ln-inner">
+        <span class="ln-title">marble</span>
+        <div class="ln-menu">
+          <button class="ln-toggle" type="button" aria-expanded="false" aria-controls="ln-list" aria-label="Show marble links" data-ln-toggle>
+            <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <a
-            class="btn btn-small"
-            href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-header&amp;mt=8"
-            data-analytics-event="App Store Click"
-            data-analytics-location="home_header"
-            data-analytics-target="app_store"
-          >
-            Download
-          </a>
-          <button class="nav-menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-            <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-menu"/></svg>
-          </button>
+          <nav class="ln-tray" aria-label="marble">
+            <ul class="ln-list" id="ln-list">
+              <li><a class="ln-link" href="#highlights" data-analytics-event="Section Navigate" data-analytics-location="home_localnav" data-analytics-target="highlights">Highlights</a></li>
+              <li><a class="ln-link" href="#privacy" data-analytics-event="Section Navigate" data-analytics-location="home_localnav" data-analytics-target="privacy">Privacy</a></li>
+              <li><a class="ln-link" href="#faq" data-analytics-event="Section Navigate" data-analytics-location="home_localnav" data-analytics-target="faq">FAQ</a></li>
+            </ul>
+          </nav>
+          <a class="ln-cta" href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-header&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="home_header" data-analytics-target="app_store">Download</a>
         </div>
       </div>
-    </header>
+    </div>
+    <!-- marble:chrome-header:end -->
 
     <main id="top" tabindex="-1">
-      <section class="hero hero-home" aria-labelledby="hero-title" data-marble-host>
-        <div class="hero-backdrop" aria-hidden="true"><canvas class="marble-canvas" data-marble></canvas></div>
-        <div class="container hero-home-grid">
-          <div class="hero-copy">
-            <p class="badge"><span class="icon-dot"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-sparkles"/></svg></span>Free workout journal for iPhone and iPad</p>
-            <h1 id="hero-title" class="hero-title"><span class="hw" style="--w:0">Type</span> <span class="hw" style="--w:1">your</span> <span class="hw" style="--w:2">workout.</span> <span class="hw" style="--w:3">marble</span> <span class="hw" style="--w:4">logs</span> <span class="hw" style="--w:5">it.</span></h1>
-            <p class="hero-lede">Write it like a note. Check the sets. Save.</p>
-            <div class="hero-actions">
-              <a
-                class="btn btn-large"
-                href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-hero&amp;mt=8"
-                data-analytics-event="App Store Click"
-                data-analytics-location="home_hero"
-                data-analytics-target="app_store"
-              >
-                <svg class="apple-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702" />
-                </svg>
-                Download on the App Store
-              </a>
-              <a
-                class="btn-film"
-                href="/videos/marble-film.mp4"
-                data-film-open
-                data-analytics-event="Film Open"
-                data-analytics-location="home_hero"
-                data-analytics-target="product_film"
-              >
-                <span class="btn-film-play"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-play"/></svg></span>
-                Watch the film
-              </a>
-              <p class="fine">On the App Store as <strong>marble.fit</strong> &middot; iOS 26 or later</p>
-              <!-- marble:rating:start --><!-- marble:rating:end -->
-            </div>
-            <ul class="chips hero-facts" aria-label="At a glance">
-              <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-gift"/></svg>All features free</li>
-              <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-user-off"/></svg>No account</li>
-              <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-offline"/></svg>Works offline</li>
-              <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-shield"/></svg>Data Not Collected</li>
-            </ul>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-in">
+          <img class="hero-icon" style="--i:0" src="/images/icon-192.png" alt="" width="88" height="88" />
+          <p class="eyebrow hero-eyebrow" style="--i:1">marble for iPhone and iPad</p>
+          <h1 id="hero-title" class="headline-hero hero-title" style="--i:2"><span class="line">Type your workout.</span> <span class="line">marble logs it.</span></h1>
+          <p class="intro hero-sub" style="--i:3">The free, private workout journal. Write it like a note, check the sets, save.</p>
+          <div class="cta-row" style="--i:4">
+            <a
+              class="button button-lg"
+              href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-hero&amp;mt=8"
+              data-analytics-event="App Store Click"
+              data-analytics-location="home_hero"
+              data-analytics-target="app_store"
+            >Download on the App Store</a>
+            <a
+              class="more more-play"
+              href="/videos/marble-film.mp4"
+              data-film-open
+              data-analytics-event="Film Open"
+              data-analytics-location="home_hero"
+              data-analytics-target="product_film"
+            >Watch the film</a>
           </div>
+          <p class="fine hero-fine" style="--i:5">Free &middot; On the App Store as <strong>marble.fit</strong> &middot; Requires iOS&nbsp;26 or later</p>
+          <!-- marble:rating:start --><!-- marble:rating:end -->
+        </div>
 
-          <div class="hero-visual">
-            <figure class="type-demo" data-type-demo>
-              <figcaption class="visually-hidden">
-                Example: you type “Leg day. Squat 5x5 @ 225 lb, rest 2 min. RDL 3x8 @ 185 lb. Calf raises 3x12 @ 90 lb.”
-                marble reviews it as Leg day with 3 exercises and 11 sets: Squat, 5 sets of 5 at 225 lb with 2 minutes rest;
-                RDL, 3 sets of 8 at 185 lb; and Calf raises, 3 sets of 12 at 90 lb.
-                Nothing is saved until you tap “Add 11 sets to Log”.
-              </figcaption>
-              <div class="type-demo-stage" aria-hidden="true">
-                <div class="type-demo-panel type-demo-input">
-                  <div class="type-demo-bar">
-                    <span>Paste or Type</span>
-                    <span class="type-demo-hint">Your words</span>
-                  </div>
-                  <div class="type-demo-lines">
-                    <span class="type-demo-line"><span class="type-demo-text">Leg day</span></span>
-                    <span class="type-demo-line"><span class="type-demo-text">Squat 5x5 @ 225 lb, rest 2 min</span></span>
-                    <span class="type-demo-line"><span class="type-demo-text">RDL 3x8 @ 185 lb</span></span>
-                    <span class="type-demo-line"><span class="type-demo-text">Calf raises 3x12 @ 90 lb</span></span>
-                  </div>
+        <div class="hero-stage">
+          <figure class="demo" data-demo data-view="review" data-phase="idle">
+            <figcaption class="visually-hidden" data-demo-caption>
+              Example: you type “Leg day. Squat 5x5 @ 225 lb, rest 2 min. RDL 3x8 @ 185 lb. Calf raises 3x12 @ 90 lb.”
+              marble reviews it as Leg day with 3 exercises and 11 sets: Squat, 5 sets of 5 at 225 lb with 2 minutes rest;
+              RDL, 3 sets of 8 at 185 lb; and Calf raises, 3 sets of 12 at 90 lb.
+              Nothing is saved until you tap “Add 11 sets to Log”.
+            </figcaption>
+            <div class="device" aria-hidden="true">
+              <div class="device-screen demo-screen">
+                <div class="demo-status">
+                  <span>9:41</span>
+                  <span class="demo-status-icons">
+                    <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                    <svg viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.3-1.3A10.4 10.4 0 0 0 8 .7 10.4 10.4 0 0 0 .7 3.7L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.3A6.6 6.6 0 0 0 8 4.4a6.6 6.6 0 0 0-4.7 1.9l1.3 1.3C5.5 6.8 6.7 6.3 8 6.3Zm0 3.7c-.5 0-1 .2-1.3.5L8 11.8l1.3-1.3c-.3-.3-.8-.5-1.3-.5Z"/></svg>
+                    <svg viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="23" height="11" rx="3.4" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2.2" fill="#34c759"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4Z" opacity=".45"/></svg>
+                  </span>
                 </div>
 
-                <div class="type-demo-panel type-demo-review">
-                  <div class="type-demo-bar">
-                    <span>Review Workout</span>
-                    <span class="type-demo-hint">On device</span>
+                <div class="demo-view demo-compose">
+                  <div class="demo-bar">
+                    <span class="demo-bar-title">Add Workout</span>
+                    <span class="demo-glass">
+                      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="3.6" r="1.6"/><path d="m6 9 3-3 3 2 2 3"/><path d="m9 6-1 6-3 5"/><path d="m8 12 4 2 1 4"/></svg></span>
+                      <span><svg viewBox="0 0 20 20"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></span>
+                      <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+                    </span>
                   </div>
-                  <p class="type-demo-status"><span data-when="typing">Nothing is saved yet</span><span data-when="parsing">Reading your text…</span></p>
-                  <div class="type-demo-body">
-                    <p class="type-demo-head type-demo-reveal"><strong>Leg day</strong> &middot; 3 exercises &middot; 11 sets</p>
-                    <ul class="type-demo-rows">
-                      <li class="type-demo-row type-demo-reveal">
-                        <strong>Squat</strong>
-                        <span>5 × 5 · 225 lb · rest 2m</span>
-                      </li>
-                      <li class="type-demo-row type-demo-reveal">
-                        <strong>RDL</strong>
-                        <span>3 × 8 · 185 lb</span>
-                      </li>
-                      <li class="type-demo-row type-demo-reveal">
-                        <strong>Calf raises</strong>
-                        <span>3 × 12 · 90 lb</span>
-                      </li>
-                    </ul>
-                    <span class="type-demo-button type-demo-reveal">Add 11 sets to Log</span>
+                  <p class="demo-heading">Paste or type your workout <span>Clear</span></p>
+                  <div class="demo-field" data-demo-field>
+                    <span class="demo-line">Leg day</span>
+                    <span class="demo-line">Squat 5x5 @ 225 lb, rest 2 min</span>
+                    <span class="demo-line">RDL 3x8 @ 185 lb</span>
+                    <span class="demo-line">Calf raises 3x12 @ 90 lb</span>
                   </div>
+                  <p class="demo-help">Write it naturally. marble turns your words into structured sets for you to review before saving.</p>
+                  <span class="demo-chip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 5.5a1.5 1.5 0 0 1 1.5-1.5h4l1.6 1.8H16a1.5 1.5 0 0 1 1.5 1.5v7.2A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5Z"/></svg>Choose File</span>
+                  <p class="demo-local"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Read on your device. Nothing is uploaded.</p>
+                  <span class="demo-primary">Review Workout</span>
+                </div>
+
+                <div class="demo-view demo-review">
+                  <div class="demo-bar demo-bar-center">
+                    <span class="demo-bar-title">Review Workout</span>
+                    <span class="demo-capsule">Edit Text</span>
+                  </div>
+                  <p class="demo-label">Your workout</p>
+                  <p class="demo-summary" data-demo-meta>3 exercises &middot; 11 sets</p>
+                  <ul class="demo-rows" data-demo-rows>
+                    <li class="demo-row" style="--r:0"><strong>Squat</strong><span>5 × 5 · 225 lb · rest 2m</span></li>
+                    <li class="demo-row" style="--r:1"><strong>RDL</strong><span>3 × 8 · 185 lb</span></li>
+                    <li class="demo-row" style="--r:2"><strong>Calf raises</strong><span>3 × 12 · 90 lb</span></li>
+                  </ul>
+                  <div class="demo-workout">
+                    <p class="demo-label">Workout</p>
+                    <p data-demo-title>Leg day</p>
+                  </div>
+                  <span class="demo-primary" data-demo-button>Add 11 sets to Log</span>
+                </div>
+
+                <div class="demo-tabs">
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 13.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5.5"/><path d="m17.5 3.5 3 3L12 15H9v-3Z"/></svg>Add</span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Log</span>
+                  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Progress</span>
                 </div>
               </div>
-            </figure>
-            <span class="float-chip float-chip-a" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-cpu"/></svg>Read on your iPhone</span>
-            <span class="float-chip float-chip-b" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Rest times kept</span>
-            <div class="try" role="group" aria-label="Try an example note" data-try hidden>
-              <span class="try-label">Try</span>
-              <button class="try-chip" type="button" data-example="0" aria-pressed="true" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="leg_day">Leg day</button>
-              <button class="try-chip" type="button" data-example="1" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="sprints">Sprints</button>
-              <button class="try-chip" type="button" data-example="2" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="rep_ladder">Rep ladder</button>
-              <button class="try-chip" type="button" data-example="3" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="circuit">Circuit</button>
-              <button class="try-chip" type="button" data-example="4" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="in_words">In words</button>
+            </div>
+            <div class="demo-try" data-try hidden>
+              <span class="fine demo-try-label" id="try-label">Try an example</span>
+              <div class="segmented" role="group" aria-labelledby="try-label">
+                <button type="button" data-example="0" aria-pressed="true" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="leg_day">Leg day</button>
+                <button type="button" data-example="1" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="sprints">Sprints</button>
+                <button type="button" data-example="2" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="rep_ladder">Rep ladder</button>
+                <button type="button" data-example="3" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="circuit">Circuit</button>
+                <button type="button" data-example="4" aria-pressed="false" data-analytics-event="Demo Example" data-analytics-location="home_hero" data-analytics-target="in_words">In words</button>
+              </div>
             </div>
             <p class="visually-hidden" aria-live="polite" data-try-status></p>
             <script type="application/json" id="demo-examples">[{"label": "Leg day", "lines": ["Leg day", "Squat 5x5 @ 225 lb, rest 2 min", "RDL 3x8 @ 185 lb", "Calf raises 3x12 @ 90 lb"], "tokens": [[], ["5x5", "225 lb", "2 min"], ["3x8", "185 lb"], ["3x12", "90 lb"]], "title": "Leg day", "meta": "3 exercises · 11 sets", "rows": [{"line": 1, "name": "Squat", "value": "5 × 5 · 225 lb · rest 2m"}, {"line": 2, "name": "RDL", "value": "3 × 8 · 185 lb"}, {"line": 3, "name": "Calf raises", "value": "3 × 12 · 90 lb"}], "button": "Add 11 sets to Log", "chip": "Rest times kept", "caption": "Example: you type “Leg day. Squat 5x5 @ 225 lb, rest 2 min. RDL 3x8 @ 185 lb. Calf raises 3x12 @ 90 lb.” marble reviews it as Leg day with 3 exercises and 11 sets. Nothing is saved until you tap “Add 11 sets to Log”."}, {"label": "Sprints", "lines": ["Sprint day", "Sprints, 2 sets, 50m each", "Bounds (2 sets)"], "tokens": [[], ["2 sets", "50m each"], ["(2 sets)"]], "title": "Sprint day", "meta": "2 exercises · 4 sets", "rows": [{"line": 1, "name": "Sprints", "value": "2 × 50 m"}, {"line": 2, "name": "Bounds", "value": "2 sets", "note": "reps not specified"}], "button": "Add 4 sets to Log", "chip": "Every effort kept", "caption": "Example: you type “Sprint day. Sprints, 2 sets, 50m each. Bounds (2 sets).” marble reviews it as 2 exercises and 4 sets: two 50 m sprints, and two sets of bounds with reps not specified."}, {"label": "Rep ladder", "lines": ["Upper body", "Bench 185 lb: 8, 7, 6 reps", "Pull ups 3x12"], "tokens": [[], ["185 lb", "8, 7, 6 reps"], ["3x12"]], "title": "Upper body", "meta": "2 exercises · 6 sets", "rows": [{"line": 1, "name": "Bench", "value": "8, 7, 6 reps · 185 lb"}, {"line": 2, "name": "Pull ups", "value": "3 × 12"}], "button": "Add 6 sets to Log", "chip": "One set per rep count", "caption": "Example: you type “Upper body. Bench 185 lb: 8, 7, 6 reps. Pull ups 3x12.” marble reviews it as 2 exercises and 6 sets: bench sets of 8, 7 and 6 reps at 185 lb, and 3 sets of 12 pull ups."}, {"label": "Circuit", "lines": ["Circuit", "3 rounds: 10 pushups + 15 squats"], "tokens": [[], ["3 rounds", "10 pushups", "15 squats"]], "title": "Imported workout", "meta": "2 exercises · 6 sets", "rows": [{"line": 1, "name": "pushups", "value": "3 × 10", "tokens": ["3 rounds", "10 pushups"]}, {"line": 1, "name": "squats", "value": "3 × 15", "tokens": ["15 squats"], "note": "logs to Squat"}], "button": "Add 6 sets to Log", "chip": "Rounds become sets", "caption": "Example: you type “3 rounds: 10 pushups + 15 squats.” marble reviews it as 2 exercises and 6 sets: 3 sets of 10 pushups and 3 sets of 15 squats."}, {"label": "In words", "lines": ["Squat: two sets of five at 100kg", "Plank three sets of 45 seconds each"], "tokens": [["two sets of five", "100kg"], ["three sets", "45 seconds"]], "title": "Imported workout", "meta": "2 exercises · 5 sets", "rows": [{"line": 0, "name": "Squat", "value": "2 × 5 · 100 kg"}, {"line": 1, "name": "Plank", "value": "3 × 45 s"}], "button": "Add 5 sets to Log", "chip": "Plain sentences work", "caption": "Example: you type “Squat: two sets of five at 100kg. Plank three sets of 45 seconds each.” marble reviews it as 2 exercises and 5 sets: 2 sets of 5 squats at 100 kg, and 3 planks of 45 seconds."}]</script>
-          </div>
+          </figure>
         </div>
       </section>
 
-      <section class="formats" aria-labelledby="formats-title">
-        <div class="container">
-          <h2 id="formats-title" class="formats-title" data-reveal>Your workout, <strong>ready to review.</strong></h2>
+      <section id="highlights" class="section highlights" aria-labelledby="highlights-title">
+        <div class="container section-head section-head-start" data-reveal>
+          <h2 id="highlights-title" class="headline-section">Get the highlights.</h2>
         </div>
-        <div class="marquee" data-reveal>
-          <div class="marquee-row">
-              <ul class="marquee-list">
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Squat 5x5 @ 225</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 3x8 @ 185 rest 90s</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>RDL 3x8 @ 185 lb</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Run 5k 25:00</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Deadlift 3x3 @ 100 kg</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Plank 3x45s</code></li>
-              </ul>
-              <ul class="marquee-list" aria-hidden="true">
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Squat 5x5 @ 225</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 3x8 @ 185 rest 90s</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>RDL 3x8 @ 185 lb</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Run 5k 25:00</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Deadlift 3x3 @ 100 kg</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Plank 3x45s</code></li>
-              </ul>
-          </div>
-          <div class="marquee-row" aria-hidden="true">
-              <ul class="marquee-list" aria-hidden="true">
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Pull ups 3x12</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 225x5/3/1</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Row 2000m 7:30</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Sprints 4x20m</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Day 1 — Push</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Calf raises 3x12 @ 90 lb</code></li>
-              </ul>
-              <ul class="marquee-list" aria-hidden="true">
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Pull ups 3x12</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 225x5/3/1</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Row 2000m 7:30</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Sprints 4x20m</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Day 1 — Push</code></li>
-                <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Calf raises 3x12 @ 90 lb</code></li>
-              </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="tour" class="section story" aria-labelledby="tour-title" data-story>
-        <div class="container">
-          <header class="section-intro" data-reveal>
-            <h2 id="tour-title">Add. Log. Progress.</h2>
-            <p>Three tabs. Nothing else in the way.</p>
-          </header>
-        </div>
-        <div class="story-track">
-          <div class="story-stage">
-            <div class="container">
-              <nav class="story-tabs" aria-label="App tabs">
-                <div class="story-tabs-inner">
-                  <span class="story-pill" aria-hidden="true"></span>
-                  <a class="story-tab" href="#story-add" aria-current="true" data-story-tab="add" data-analytics-event="Tour Tab" data-analytics-location="home_tour" data-analytics-target="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg>Add</a>
-                  <a class="story-tab" href="#story-log" aria-current="false" data-story-tab="log" data-analytics-event="Tour Tab" data-analytics-location="home_tour" data-analytics-target="log"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-zap"/></svg>Log</a>
-                  <a class="story-tab" href="#story-progress" aria-current="false" data-story-tab="progress" data-analytics-event="Tour Tab" data-analytics-location="home_tour" data-analytics-target="progress"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-trending"/></svg>Progress</a>
-                </div>
-              </nav>
-              <div class="story-grid">
-                <ol class="story-steps">
-                  <li class="story-step is-active" id="story-add" data-chapter="add">
-                    <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-type"/></svg></span>
-                    <p class="eyebrow">Add</p>
-                    <h3>Write it like a note.</h3>
-                    <p>Gym shorthand, plain sentences, or a whole week pasted from Notes. marble reads it on your iPhone.</p>
-                    <ul class="chips">
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-note"/></svg>Apple Notes</li>
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-csv"/></svg>Hevy &amp; Strong CSV</li>
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scan"/></svg>Notebook photos</li>
-                    </ul>
-                  </li>
-                  <li class="story-step" data-chapter="add">
-                    <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-checks"/></svg></span>
-                    <p class="eyebrow">Add</p>
-                    <h3>Check every set first.</h3>
-                    <p>Each line becomes exercises and sets you can fix. Nothing is saved until you tap Add.</p>
-                    <ul class="chips">
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-history"/></svg>Resume a review</li>
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-repeat"/></svg>Repeat a workout</li>
-                    </ul>
-                  </li>
-                  <li class="story-step" id="story-log" data-chapter="log">
-                    <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-zap"/></svg></span>
-                    <p class="eyebrow">Log</p>
-                    <h3>A set in seconds.</h3>
-                    <p>Your last set and your best are right there. Save + Next keeps you moving.</p>
-                    <ul class="chips">
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-trophy"/></svg>Records to beat</li>
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-timer"/></svg>Rest timer</li>
-                    </ul>
-                  </li>
-                  <li class="story-step" id="story-progress" data-chapter="progress">
-                    <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-trending"/></svg></span>
-                    <p class="eyebrow">Progress</p>
-                    <h3>Your records, at a glance.</h3>
-                    <p>Your lifetime top lifts, all-time bests and when you set them.</p>
-                    <ul class="chips">
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-trending"/></svg>Estimated 1RM</li>
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-flame"/></svg>Weekly streaks</li>
-                      <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-moon"/></svg>Daily Highlights</li>
-                    </ul>
-                  </li>
-                </ol>
-                <div class="story-phone">
-                  <div class="story-device">
-                    <div class="story-screens">
-                      <picture>
-                        <source type="image/webp" srcset="/images/app-store-2.7/screens/s01-typed-note.webp" />
-                        <img class="story-screen" src="/images/app-store-2.7/screens/s01-typed-note.png" alt="Add Workout with a typed note: Leg day, Squat 5x5 at 225 lb with 2 minutes rest, RDL 3x8 at 185 lb, Calf raises 3x12 at 90 lb." width="720" height="1564" loading="lazy" decoding="async" />
-                      </picture>
-                      <picture>
-                        <source type="image/webp" srcset="/images/app-store-2.7/screens/s02-typed-review.webp" />
-                        <img class="story-screen" src="/images/app-store-2.7/screens/s02-typed-review.png" alt="Review Workout for that note: 3 exercises and 11 sets, with an Add 11 sets to Log button." width="720" height="1564" loading="lazy" decoding="async" />
-                      </picture>
-                      <picture>
-                        <source type="image/webp" srcset="/images/app-store-2.7/screens/03-fast-set-logger.webp" />
-                        <img class="story-screen" src="/images/app-store-2.7/screens/03-fast-set-logger.png" alt="The Log Set sheet for Bench Press with the last set, the personal best, and Save + Next." width="720" height="1564" loading="lazy" decoding="async" />
-                      </picture>
-                      <picture>
-                        <source type="image/webp" srcset="/images/app-store-2.7/screens/05-strength-trends.webp" />
-                        <img class="story-screen" src="/images/app-store-2.7/screens/05-strength-trends.png" alt="Progress listing top exercises with their personal-record weights and dates." width="720" height="1564" loading="lazy" decoding="async" />
-                      </picture>
-                      <div class="story-overlay" aria-hidden="true">
-                        <span class="story-mark" style="--x:6.8%;--y:24.5%;--w:13.6%;--h:2.3%;--i:0"></span>
-                        <span class="story-mark" style="--x:17.05%;--y:26.6%;--w:6.4%;--h:2.3%;--i:1"></span>
-                        <span class="story-mark" style="--x:28.0%;--y:26.6%;--w:11.0%;--h:2.3%;--i:2"></span>
-                        <span class="story-mark" style="--x:45.6%;--y:26.6%;--w:10.3%;--h:2.3%;--i:3"></span>
-                        <span class="story-mark" style="--x:14.56%;--y:28.75%;--w:6.25%;--h:2.0%;--i:4"></span>
-                        <span class="story-mark" style="--x:25.5%;--y:28.75%;--w:10.1%;--h:2.0%;--i:5"></span>
-                        <span class="story-mark" style="--x:24.3%;--y:30.8%;--w:7.7%;--h:2.05%;--i:6"></span>
-                        <span class="story-mark" style="--x:36.4%;--y:30.8%;--w:9.0%;--h:2.05%;--i:7"></span>
-                        <span class="story-land" style="--x:5%;--y:23.25%;--w:90%;--h:4.8%;--d:0.1"></span>
-                        <span class="story-land" style="--x:5%;--y:28.60%;--w:90%;--h:4.8%;--d:0.32"></span>
-                        <span class="story-land" style="--x:5%;--y:34.10%;--w:90%;--h:4.8%;--d:0.57"></span>
-                        <span class="story-fly" style="--fx:20.25%;--fy:27.75%;--tx:80%;--ty:25.65%;--d:0.0">5x5</span>
-                        <span class="story-fly" style="--fx:33.5%;--fy:27.75%;--tx:80%;--ty:25.65%;--d:0.05">225 lb</span>
-                        <span class="story-fly" style="--fx:50.7%;--fy:27.75%;--tx:80%;--ty:25.65%;--d:0.1">2 min</span>
-                        <span class="story-fly" style="--fx:17.7%;--fy:29.75%;--tx:80%;--ty:31.0%;--d:0.27">3x8</span>
-                        <span class="story-fly" style="--fx:30.55%;--fy:29.75%;--tx:80%;--ty:31.0%;--d:0.32">185 lb</span>
-                        <span class="story-fly" style="--fx:28.15%;--fy:31.85%;--tx:80%;--ty:36.5%;--d:0.52">3x12</span>
-                        <span class="story-fly" style="--fx:40.9%;--fy:31.85%;--tx:80%;--ty:36.5%;--d:0.57">90 lb</span>
-                        <span class="story-ring" data-at="1" style="--x:4.6%;--y:85%;--w:90.8%;--h:6.4%"></span>
-                        <span class="story-ring" data-at="2" style="--x:4.6%;--y:89.4%;--w:90.8%;--h:6.4%"></span>
-                        <span class="story-wipe" style="--x:6%;--y:19.4%;--w:88%;--h:27%;--wipe-bg:#fbfbfb"></span>
-                      </div>
-                    </div>
-                  </div>
-                  <span class="story-note story-note-left" data-at="0" style="top:18%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-type"/></svg>Your words</span>
-                  <span class="story-note story-note-right" data-at="0" style="top:44%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-cpu"/></svg>Read on your iPhone</span>
-                  <span class="story-note story-note-right" data-at="1" style="top:20%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>3 exercises · 11 sets</span>
-                  <span class="story-note story-note-left" data-at="1" style="top:58%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-lock"/></svg>Nothing saved yet</span>
-                  <span class="story-note story-note-left" data-at="2" style="top:30%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-trophy"/></svg>Best: 210 lb × 4</span>
-                  <span class="story-note story-note-right" data-at="2" style="top:52%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-timer"/></svg>Rest 2m</span>
-                  <span class="story-note story-note-right" data-at="3" style="top:24%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-up"/></svg>PB 255 lb · Today</span>
-                  <span class="story-note story-note-left" data-at="3" style="top:48%" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-flame"/></svg>Top 5 lifts</span>
-                </div>
-              </div>
+        <div class="gallery" data-gallery tabindex="0" role="region" aria-label="Highlights" data-reveal>
+          <article class="hl-card" id="hl-add">
+            <p class="hl-caption"><strong>Write it like a note.</strong> Gym shorthand, plain sentences or a whole week pasted from Notes. marble reads it on your iPhone.</p>
+            <div class="hl-visual">
+              <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/s01-typed-note.webp" /><img src="/images/app-store-2.7/screens/s01-typed-note.png" alt="Add Workout with a typed note: Leg day, Squat 5x5 at 225 lb with 2 minutes rest, RDL 3x8 at 185 lb, Calf raises 3x12 at 90 lb." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
             </div>
+          </article>
+          <article class="hl-card" id="hl-review">
+            <p class="hl-caption"><strong>Check every set first.</strong> Each line becomes exercises and sets you can fix. Nothing is saved until you tap Add.</p>
+            <div class="hl-visual">
+              <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/s02-typed-review.webp" /><img src="/images/app-store-2.7/screens/s02-typed-review.png" alt="Review Workout for that note: 3 exercises and 11 sets, with an Add 11 sets to Log button." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            </div>
+          </article>
+          <article class="hl-card" id="hl-log">
+            <p class="hl-caption"><strong>A set in seconds.</strong> Your last set and your best are right there, and Save + Next keeps you moving.</p>
+            <div class="hl-visual">
+              <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/03-fast-set-logger.webp" /><img src="/images/app-store-2.7/screens/03-fast-set-logger.png" alt="The Log Set sheet for Bench Press with the last set, the personal best, and Save + Next." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            </div>
+          </article>
+          <article class="hl-card" id="hl-progress">
+            <p class="hl-caption"><strong>Your records, at a glance.</strong> Lifetime top lifts, all-time bests and the day you set them.</p>
+            <div class="hl-visual">
+              <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/05-strength-trends.webp" /><img src="/images/app-store-2.7/screens/05-strength-trends.png" alt="Progress listing top exercises with their personal-record weights and dates." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            </div>
+          </article>
+          <article class="hl-card" id="hl-repeat">
+            <p class="hl-caption"><strong>Repeat the workout.</strong> Open any session as an editable draft, change what you like, and log it again.</p>
+            <div class="hl-visual">
+              <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/13-repeat-workout.webp" /><img src="/images/app-store-2.7/screens/13-repeat-workout.png" alt="A repeated Leg Day opened in Paste or Type, ready to edit before adding its 4 sets." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            </div>
+          </article>
+          <article class="hl-card" id="hl-import">
+            <p class="hl-caption"><strong>Bring your history.</strong> Hevy and Strong exports come in on your iPhone as workouts you review before adding.</p>
+            <div class="hl-visual">
+              <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/02-paste-or-type-review.webp" /><img src="/images/app-store-2.7/screens/02-paste-or-type-review.png" alt="Review Workouts with two imported Hevy workouts selected, ready to add." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            </div>
+          </article>
+        </div>
+        <div class="gallery-controls" data-gallery-controls hidden>
+          <div class="dotnav" role="group" aria-label="Choose a highlight">
+            <button type="button" aria-current="true" aria-label="Write it like a note" data-dot="0"></button>
+            <button type="button" aria-current="false" aria-label="Check every set first" data-dot="1"></button>
+            <button type="button" aria-current="false" aria-label="A set in seconds" data-dot="2"></button>
+            <button type="button" aria-current="false" aria-label="Your records, at a glance" data-dot="3"></button>
+            <button type="button" aria-current="false" aria-label="Repeat the workout" data-dot="4"></button>
+            <button type="button" aria-current="false" aria-label="Bring your history" data-dot="5"></button>
           </div>
-        </div>
-        <div class="container">
-          <p class="story-more">
-            <a
-              class="btn btn-secondary"
-              href="/features/"
-              data-analytics-event="Nav Click"
-              data-analytics-location="home_tour"
-              data-analytics-target="features"
-            >See every feature <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-arrow-right"/></svg></a>
-          </p>
+          <button class="play-pause" type="button" aria-pressed="true" aria-label="Pause the highlights" data-play data-analytics-event="Gallery Toggle" data-analytics-location="home_highlights" data-analytics-target="autoplay">
+            <svg class="i-pause" viewBox="0 0 18 18" aria-hidden="true"><rect x="4" y="3" width="3.4" height="12" rx="1.2" fill="currentColor"/><rect x="10.6" y="3" width="3.4" height="12" rx="1.2" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3.4v11.2c0 .8.9 1.3 1.6.9l9-5.6c.6-.4.6-1.3 0-1.7l-9-5.6C5.9 2.2 5 2.6 5 3.4Z" fill="currentColor"/></svg>
+          </button>
         </div>
       </section>
 
-      <section id="ios" class="section" aria-labelledby="ios-title">
-        <div class="container">
-          <header class="section-intro" data-reveal>
-            <h2 id="ios-title">Built into iOS.</h2>
-            <p>A set is never more than a glance away.</p>
-          </header>
-          <ul class="bento">
-            <li class="bento-tile bento-wide" data-reveal>
-              <div class="bento-visual" aria-hidden="true">
-                <div>
-                  <div class="island">
-                    <span class="island-ring"><svg viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15" pathLength="100"/><circle class="ring-fg" cx="18" cy="18" r="15" pathLength="100"/></svg></span>
-                    <span class="island-label">Rest</span>
-                    <span class="island-time" data-countdown="90">1:30</span>
-                  </div>
-                  <div class="island-controls"><span>+30s</span><span>End</span></div>
-                </div>
-              </div>
-              <h3>Live Activity</h3>
-              <p>Rest, in the Dynamic Island.</p>
-            </li>
-            <li class="bento-tile bento-wide" data-reveal>
-              <div class="bento-visual" aria-hidden="true">
-                <div class="goal-widget" data-animate>
-                  <div class="goal-ring"><svg viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15" pathLength="100"/><circle class="ring-fg" cx="18" cy="18" r="15" pathLength="100"/></svg><strong>3/4</strong></div>
-                  <div class="goal-text">
-                    <strong>Weekly goal</strong>
-                    <span>1 session to go</span>
-                    <ul class="goal-days"><li class="done"></li><li class="done"></li><li class="done"></li><li></li></ul>
-                  </div>
-                </div>
-              </div>
-              <h3>Widgets</h3>
-              <p>Your weekly goal, at a glance.</p>
-            </li>
-            <li class="bento-tile" data-reveal>
-              <div class="bento-visual" aria-hidden="true">
-                <div>
-                  <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                  <p class="wave-quote">“Log a set”</p>
-                </div>
-              </div>
-              <h3>Siri &amp; Shortcuts</h3>
-              <p>Log a set by voice.</p>
-            </li>
-            <li class="bento-tile" data-reveal>
-              <div class="bento-visual" aria-hidden="true">
-                <div class="controls"><span><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-timer"/></svg></span><span class="is-key"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-dumbbell"/></svg></span><span><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-toggle"/></svg></span><span><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-widgets"/></svg></span></div>
-              </div>
-              <h3>Quick log</h3>
-              <p>Control Center or Action button.</p>
-            </li>
-            <li class="bento-tile" data-reveal>
-              <div class="bento-visual" aria-hidden="true">
-                <div class="pulse-heart"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-heart"/></svg></div>
-              </div>
-              <h3>Apple Health</h3>
-              <p>Watch and Garmin workouts in.</p>
-            </li>
-            <li class="bento-tile" data-reveal>
-              <div class="bento-visual" aria-hidden="true">
-                <div class="spotlight">
-                  <div class="spotlight-field"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-search"/></svg><span class="spotlight-typed">Bench</span></div>
-                  <div class="spotlight-result"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-dumbbell"/></svg></span><span>Bench Press<small>marble &middot; Exercise</small></span></div>
-                </div>
-              </div>
-              <h3>Spotlight</h3>
-              <p>Find any exercise.</p>
-            </li>
-          </ul>
+      <section id="tour" class="section section-alt" aria-labelledby="tour-title">
+        <div class="container section-head" data-reveal>
+          <h2 id="tour-title" class="headline-section">Add. Log. Progress.</h2>
+          <p class="intro">Three tabs. Nothing else in the way.</p>
+        </div>
+        <div class="tabs-grid">
+          <article class="tab-col" id="story-add" data-reveal>
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/00-add-composer.webp" /><img src="/images/app-store-2.7/screens/00-add-composer.png" alt="The Add tab with a typed workout: bench press, shoulder press and squat." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg></span>
+            <h3 class="headline-tile">Add</h3>
+            <p>Type, paste, import or scan. Review it, then save.</p>
+            <a class="more" href="/features/#add" data-analytics-event="Nav Click" data-analytics-location="home_tour" data-analytics-target="features_add">Learn more about Add</a>
+          </article>
+          <article class="tab-col" id="story-log" data-reveal style="--delay:120ms">
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/01-journal.webp" /><img src="/images/app-store-2.7/screens/01-journal.png" alt="The Log tab with a Ready to Log card for a run and today’s sets." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-zap"/></svg></span>
+            <h3 class="headline-tile">Log</h3>
+            <p>Every set, with Log Again, a rest timer and your records to beat.</p>
+            <a class="more" href="/features/#log" data-analytics-event="Nav Click" data-analytics-location="home_tour" data-analytics-target="features_log">Learn more about Log</a>
+          </article>
+          <article class="tab-col" id="story-progress" data-reveal style="--delay:240ms">
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/11-daily-highlights.webp" /><img src="/images/app-store-2.7/screens/11-daily-highlights.png" alt="Progress with today’s Daily Highlight: a 255 lb squat, 8 sets and 4 exercises, above the weekly goal." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <span class="tab-glyph"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-trending"/></svg></span>
+            <h3 class="headline-tile">Progress</h3>
+            <p>Estimated 1RM, weekly goals and a highlight for every day.</p>
+            <a class="more" href="/features/#progress" data-analytics-event="Nav Click" data-analytics-location="home_tour" data-analytics-target="features_progress">Learn more about Progress</a>
+          </article>
         </div>
       </section>
 
-      <section id="screens" class="section" aria-labelledby="screens-title">
-        <div class="container">
-          <header class="section-intro" data-reveal>
-            <h2 id="screens-title">A closer look.</h2>
-            <p>More of the app, with sample data.</p>
-          </header>
-          <div class="screens-strip" role="region" aria-labelledby="screens-title" tabindex="0">
-            <ul class="screens-list">
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/11-daily-highlights.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/11-daily-highlights.png" alt="Progress with today’s Daily Highlight: a 255 lb squat, 8 sets and 4 exercises, above the weekly goal." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>A highlight for every day.</figcaption>
-                </figure>
-              </li>
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/13-repeat-workout.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/13-repeat-workout.png" alt="A repeated Leg Day opened in Paste or Type, ready to edit before adding its 4 sets." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>Repeat the workout. Make it yours.</figcaption>
-                </figure>
-              </li>
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/01-journal.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/01-journal.png" alt="The Log tab with a Ready to Log card for a run and today’s sets." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>Every workout, organized.</figcaption>
-                </figure>
-              </li>
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/04-active-workout.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/04-active-workout.png" alt="A live Leg Day workout with Add Set and Finish controls." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>Stay with your plan.</figcaption>
-                </figure>
-              </li>
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/07-training-calendar.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/07-training-calendar.png" alt="The training calendar with a 35-day streak." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>Your rhythm, at a glance.</figcaption>
-                </figure>
-              </li>
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/06-sprint-prescription.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/06-sprint-prescription.png" alt="Sprint rep 1 of 4 with a 14.0 to 16.0 second target." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>Every sprint has a target.</figcaption>
-                </figure>
-              </li>
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/08-emoji-exercise-library.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/08-emoji-exercise-library.png" alt="The Exercise Library: 41 exercises, each with its own emoji, muscle group and default rest." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>Your exercises, your way.</figcaption>
-                </figure>
-              </li>
-              <li class="screen-item">
-                <figure>
-                  <picture>
-                    <source type="image/webp" srcset="/images/app-store-2.7/screens/09-private-backup.webp" />
-                    <img class="phone-shot" src="/images/app-store-2.7/screens/09-private-backup.png" alt="Data and Backups with export and restore." width="720" height="1564" loading="lazy" decoding="async" />
-                  </picture>
-                  <figcaption>Keep a copy of your training.</figcaption>
-                </figure>
-              </li>
+      <section id="notation" class="section section-dark notation" aria-labelledby="formats-title">
+        <div class="container" data-reveal>
+          <p class="eyebrow">Read on your iPhone</p>
+          <h2 id="formats-title" class="headline-hero"><span class="gradient-text">Fluent in gym.</span></h2>
+          <p class="intro">Notation, plain sentences, circuits, set ladders and whole weeks from Notes. marble reads them on device, then shows you exactly what it found.<sup><a href="#fn-1" aria-label="Footnote 1">1</a></sup></p>
+        </div>
+        <div class="ticker" data-ticker aria-label="Examples marble reads">
+          <div class="ticker-row">
+            <ul>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Squat 5x5 @ 225</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 3x8 @ 185 rest 90s</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>RDL 3x8 @ 185 lb</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Run 5k 25:00</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Deadlift 3x3 @ 100 kg</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Plank 3x45s</code></li>
+            </ul>
+            <ul aria-hidden="true">
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Squat 5x5 @ 225</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 3x8 @ 185 rest 90s</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>RDL 3x8 @ 185 lb</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Run 5k 25:00</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Deadlift 3x3 @ 100 kg</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Plank 3x45s</code></li>
+            </ul>
+          </div>
+          <div class="ticker-row">
+            <ul>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Pull ups 3x12</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 225x5/3/1</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Row 2000m 7:30</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Sprints 4x20m</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Day 1 — Push</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Calf raises 3x12 @ 90 lb</code></li>
+            </ul>
+            <ul aria-hidden="true">
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Pull ups 3x12</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Bench 225x5/3/1</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Row 2000m 7:30</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Sprints 4x20m</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Day 1 — Push</code></li>
+              <li class="token"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-check"/></svg><code>Calf raises 3x12 @ 90 lb</code></li>
             </ul>
           </div>
         </div>
+        <div class="stats">
+          <div class="stat" data-reveal>
+            <strong class="stat-value">Your words</strong>
+            <p>Shorthand, sentences or a pasted week. No form to fill in.</p>
+          </div>
+          <div class="stat" data-reveal style="--delay:120ms">
+            <strong class="stat-value">On device</strong>
+            <p>Read on your iPhone or iPad. Nothing is uploaded.</p>
+          </div>
+          <div class="stat" data-reveal style="--delay:240ms">
+            <strong class="stat-value">You decide</strong>
+            <p>Review every exercise and set before anything is saved.</p>
+          </div>
+        </div>
       </section>
 
-      <section id="switch" class="section" aria-labelledby="switch-title">
-        <div class="container">
-          <header class="section-intro" data-reveal>
-            <h2 id="switch-title">Coming from Hevy, Strong or Notes?</h2>
-            <p>Bring your history. Check it once. Keep going.</p>
-          </header>
-          <ul class="switch-list" data-reveal>
-            <li>
-              <a href="/guides/hevy-alternative/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_hevy_alternative">
-                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-switch"/></svg></span>
-                <span class="switch-text"><strong style="view-transition-name: guide-hevy-alternative">From Hevy</strong><span>No account, no subscription.</span></span>
-                <svg class="icon chevron" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="/guides/strong-alternative/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_strong_alternative">
-                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-switch"/></svg></span>
-                <span class="switch-text"><strong style="view-transition-name: guide-strong-alternative">From Strong</strong><span>Every feature, nothing to unlock.</span></span>
-                <svg class="icon chevron" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="/guides/log-workouts-from-apple-notes/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_notes">
-                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-note"/></svg></span>
-                <span class="switch-text"><strong style="view-transition-name: guide-log-workouts-from-apple-notes">From Apple Notes</strong><span>Paste a whole week at once.</span></span>
-                <svg class="icon chevron" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="/guides/import-hevy-strong-workouts/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_hevy_strong">
-                <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-csv"/></svg></span>
-                <span class="switch-text"><strong style="view-transition-name: guide-import-hevy-strong-workouts">Step by step</strong><span>What carries over, and what to check.</span></span>
-                <svg class="icon chevron" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg>
-              </a>
-            </li>
-          </ul>
+      <section id="ios" class="section section-alt" aria-labelledby="ios-title">
+        <div class="container section-head" data-reveal>
+          <h2 id="ios-title" class="headline-section">Built into iOS.</h2>
+          <p class="intro">A set is never more than a glance away.</p>
         </div>
+        <ul class="bento">
+          <li class="bento-tile bento-wide" data-reveal>
+            <div class="bento-visual" aria-hidden="true">
+              <div>
+                <div class="island">
+                  <span class="island-ring"><svg viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15" pathLength="100"/><circle class="ring-fg" cx="18" cy="18" r="15" pathLength="100"/></svg></span>
+                  <span class="island-label">Rest</span>
+                  <span class="island-time" data-countdown="90">1:30</span>
+                </div>
+                <div class="island-controls"><span>+30s</span><span>End</span></div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3 class="headline-tile">Live Activity</h3>
+              <p>Your rest timer, in the Dynamic Island and on the Lock Screen.</p>
+            </div>
+          </li>
+          <li class="bento-tile bento-wide" data-reveal style="--delay:100ms">
+            <div class="bento-visual" aria-hidden="true">
+              <div class="goal-widget" data-animate>
+                <div class="goal-ring"><svg viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15" pathLength="100"/><circle class="ring-fg" cx="18" cy="18" r="15" pathLength="100"/></svg><strong>3/4</strong></div>
+                <div class="goal-text">
+                  <strong>Weekly goal</strong>
+                  <span>1 session to go</span>
+                  <ul class="goal-days"><li class="done"></li><li class="done"></li><li class="done"></li><li></li></ul>
+                </div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3 class="headline-tile">Widgets</h3>
+              <p>Your weekly goal on the Home Screen.</p>
+            </div>
+          </li>
+          <li class="bento-tile" data-reveal>
+            <div class="bento-visual" aria-hidden="true">
+              <div class="siri"><span class="siri-orb"></span><p class="siri-quote">“Log a set”</p></div>
+            </div>
+            <div class="bento-copy">
+              <h3 class="headline-tile">Siri and Shortcuts</h3>
+              <p>Log a set by voice.</p>
+            </div>
+          </li>
+          <li class="bento-tile" data-reveal style="--delay:100ms">
+            <div class="bento-visual" aria-hidden="true">
+              <div class="controls"><span><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-timer"/></svg></span><span class="is-key"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-dumbbell"/></svg></span><span><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-toggle"/></svg></span><span><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-widgets"/></svg></span></div>
+            </div>
+            <div class="bento-copy">
+              <h3 class="headline-tile">Quick log</h3>
+              <p>From Control Center or the Action button.</p>
+            </div>
+          </li>
+          <li class="bento-tile" data-reveal style="--delay:200ms">
+            <div class="bento-visual" aria-hidden="true">
+              <span class="health-glyph"><svg viewBox="0 0 24 24"><path d="M12 21s-8.6-4.9-8.6-11.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8.6 2.8C20.6 16.1 12 21 12 21Z"/></svg></span>
+            </div>
+            <div class="bento-copy">
+              <h3 class="headline-tile">Apple Health</h3>
+              <p>Apple Watch and Garmin workouts come in.</p>
+            </div>
+          </li>
+          <li class="bento-tile bento-wide" data-reveal>
+            <div class="bento-visual" aria-hidden="true">
+              <div class="spotlight">
+                <div class="spotlight-field"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-search"/></svg><span class="spotlight-typed">Bench</span></div>
+                <div class="spotlight-result"><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-dumbbell"/></svg></span><span>Bench Press<small>marble &middot; Exercise</small></span></div>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3 class="headline-tile">Spotlight</h3>
+              <p>Find any exercise from the Home Screen.</p>
+            </div>
+          </li>
+          <li class="bento-tile bento-wide" data-reveal style="--delay:100ms">
+            <div class="bento-visual" aria-hidden="true">
+              <div class="duo"><span class="duo-ipad"><i></i><i></i><i></i><i></i></span><span class="duo-iphone"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="bento-copy">
+              <h3 class="headline-tile">iPhone and iPad</h3>
+              <p>marble runs on both. Each device keeps its own journal, and a backup moves it between them.</p>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <section id="privacy" class="section privacy" aria-labelledby="privacy-title">
         <div class="container">
-          <div class="privacy-orbit" aria-hidden="true" data-reveal>
-            <span class="orbit-ring orbit-ring-boundary"></span>
-            <span class="orbit-ring orbit-ring-3"><i></i><i></i></span>
-            <span class="orbit-ring orbit-ring-2"><i></i><i></i><i></i></span>
-            <span class="orbit-ring orbit-ring-1"><i></i></span>
-            <span class="privacy-mark"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-lock"/></svg></span>
+          <div data-reveal>
+            <span class="privacy-glyph"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-lock"/></svg></span>
+            <h2 id="privacy-title" class="headline-section">Your training stays on your iPhone.</h2>
+            <p class="intro" style="max-width:640px;margin:16px auto 0">No account to make, no server to sync to and nothing to sell. Just your workouts, on your device.</p>
           </div>
-          <h2 id="privacy-title" data-reveal>Your training stays on your iPhone.</h2>
-          <ul class="chips" data-reveal>
-            <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-user-off"/></svg>No account</li>
-            <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-ban"/></svg>No ads or tracking</li>
-            <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-offline"/></svg>Works offline</li>
-            <li class="chip"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-archive"/></svg>Your own backup</li>
+          <ul class="privacy-grid">
+            <li data-reveal>
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-user-off"/></svg>
+              <h3>No account</h3>
+              <p>Open the app and start. There’s nothing to sign up for.</p>
+            </li>
+            <li data-reveal style="--delay:100ms">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-ban"/></svg>
+              <h3>No ads or tracking</h3>
+              <p>No ads or third-party tracking, and your data is never sold.</p>
+            </li>
+            <li data-reveal style="--delay:200ms">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-offline"/></svg>
+              <h3>Works offline</h3>
+              <p>Logging, reading and progress all run on your device.</p>
+            </li>
+            <li data-reveal style="--delay:300ms">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-archive"/></svg>
+              <h3>Your own backup</h3>
+              <p>Export a backup whenever you like, and restore it on your iPhone or iPad.</p>
+            </li>
           </ul>
-          <div class="privacy-proof" data-reveal>
-            <p>App Store privacy label: <strong>Data Not Collected</strong>.</p>
-            <p class="privacy-links">
-              <a href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-privacy&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="home_privacy" data-analytics-target="app_store">See the label</a>
-              <a href="https://github.com/enzo-prism/marble" data-analytics-event="Source Click" data-analytics-location="home_privacy" data-analytics-target="github_source">Read the code</a>
+          <div class="label-card" data-reveal>
+            <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-shield"/></svg></span>
+            <div>
+              <p class="label-card-kicker">App Store privacy label</p>
+              <p class="label-card-title">Data Not Collected</p>
+            </div>
+            <p class="label-card-links">
+              <a class="more" href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-privacy&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="home_privacy" data-analytics-target="app_store">See the label</a>
+              <a class="more" href="https://github.com/enzo-prism/marble" data-analytics-event="Source Click" data-analytics-location="home_privacy" data-analytics-target="github_source">Read the code</a>
             </p>
           </div>
         </div>
       </section>
 
-      <section id="whats-new" class="section whats-new" aria-labelledby="whats-new-title">
+      <section id="switch" class="section section-alt" aria-labelledby="switch-title">
+        <div class="container section-head" data-reveal>
+          <h2 id="switch-title" class="headline-section">Coming from Hevy, Strong or Notes?</h2>
+          <p class="intro">Bring your history. Check it once. Keep going.</p>
+        </div>
+        <ul class="switch-grid">
+          <li data-reveal>
+            <a class="switch-card" href="/guides/hevy-alternative/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_hevy_alternative">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-switch"/></svg></span>
+              <span><strong style="view-transition-name: guide-hevy-alternative">From Hevy</strong><span class="switch-sub">No account, no subscription.</span></span>
+              <span class="switch-arrow"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal style="--delay:100ms">
+            <a class="switch-card" href="/guides/strong-alternative/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_strong_alternative">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-switch"/></svg></span>
+              <span><strong style="view-transition-name: guide-strong-alternative">From Strong</strong><span class="switch-sub">Every feature, nothing to unlock.</span></span>
+              <span class="switch-arrow"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal>
+            <a class="switch-card" href="/guides/log-workouts-from-apple-notes/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_notes">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-note"/></svg></span>
+              <span><strong style="view-transition-name: guide-log-workouts-from-apple-notes">From Apple Notes</strong><span class="switch-sub">Paste a whole week at once.</span></span>
+              <span class="switch-arrow"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg></span>
+            </a>
+          </li>
+          <li data-reveal style="--delay:100ms">
+            <a class="switch-card" href="/guides/import-hevy-strong-workouts/" data-analytics-event="Nav Click" data-analytics-location="home_switch" data-analytics-target="guide_hevy_strong">
+              <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-csv"/></svg></span>
+              <span><strong style="view-transition-name: guide-import-hevy-strong-workouts">Step by step</strong><span class="switch-sub">What carries over, and what to check.</span></span>
+              <span class="switch-arrow"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-chevron-right"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="screens" class="section closer" aria-labelledby="screens-title">
+        <div class="container section-head section-head-start" data-reveal>
+          <h2 id="screens-title" class="headline-section">Take a closer look.</h2>
+          <p class="intro">More of the app, with sample data.</p>
+        </div>
+        <div class="gallery" data-closer tabindex="0" role="region" aria-labelledby="screens-title">
+          <figure>
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/04-active-workout.webp" /><img src="/images/app-store-2.7/screens/04-active-workout.png" alt="A live Leg Day workout with Add Set and Finish controls." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <figcaption><strong>Stay with your plan.</strong> A live workout, one set at a time.</figcaption>
+          </figure>
+          <figure>
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/07-training-calendar.webp" /><img src="/images/app-store-2.7/screens/07-training-calendar.png" alt="The training calendar with a 35-day streak." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <figcaption><strong>Your rhythm.</strong> Every training day on one calendar.</figcaption>
+          </figure>
+          <figure>
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/06-sprint-prescription.webp" /><img src="/images/app-store-2.7/screens/06-sprint-prescription.png" alt="Sprint rep 1 of 4 with a 14.0 to 16.0 second target." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <figcaption><strong>Every sprint has a target.</strong> Reps, distance and time to hit.</figcaption>
+          </figure>
+          <figure>
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/08-emoji-exercise-library.webp" /><img src="/images/app-store-2.7/screens/08-emoji-exercise-library.png" alt="The Exercise Library: 41 exercises, each with its own emoji, muscle group and default rest." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <figcaption><strong>Your exercises, your way.</strong> An emoji, a muscle group and a default rest.</figcaption>
+          </figure>
+          <figure>
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/12-workout-history.webp" /><img src="/images/app-store-2.7/screens/12-workout-history.png" alt="Workout Sessions listing a Leg Day with 4 sets." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <figcaption><strong>Every session, kept.</strong> Search your history and repeat any of it.</figcaption>
+          </figure>
+          <figure>
+            <div class="device"><div class="device-screen"><picture><source type="image/webp" srcset="/images/app-store-2.7/screens/09-private-backup.webp" /><img src="/images/app-store-2.7/screens/09-private-backup.png" alt="Data and Backups with export and restore." width="720" height="1564" loading="lazy" decoding="async" /></picture></div></div>
+            <figcaption><strong>Keep a copy.</strong> Export a backup whenever you want one.</figcaption>
+          </figure>
+        </div>
+        <div class="paddles" data-closer-paddles hidden>
+          <button class="paddle" type="button" aria-label="Previous screens" data-paddle="-1"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="paddle" type="button" aria-label="Next screens" data-paddle="1"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="m2 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </section>
+
+      <section id="whats-new" class="section section-alt whats-new" aria-labelledby="whats-new-title">
+        <div class="container section-head" data-reveal>
+          <h2 id="whats-new-title" class="headline-section">What’s new.</h2>
+        </div>
         <div class="container">
-          <header class="section-intro" data-reveal>
-            <h2 id="whats-new-title">What’s new</h2>
-          </header>
           <div class="latest-release" data-reveal>
             <!-- marble:latest-release:start -->
             <p class="release-label">marble 2.7 &middot; <time datetime="2026-11-13T03:26:34Z">November 13, 2026</time></p>
@@ -863,10 +790,10 @@
       </section>
 
       <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="container section-head" data-reveal>
+          <h2 id="faq-title" class="headline-section">Questions? Answers.</h2>
+        </div>
         <div class="container">
-          <header class="section-intro" data-reveal>
-            <h2 id="faq-title">Questions.</h2>
-          </header>
           <div class="faq-list">
             <details class="faq-item">
               <summary>Is marble free?</summary>
@@ -904,52 +831,107 @@
         </div>
       </section>
 
-      <section id="download" class="section cta" aria-labelledby="download-title" data-marble-host>
-        <div class="cta-backdrop" aria-hidden="true"><canvas class="marble-canvas" data-marble data-marble-seed="0.83"></canvas></div>
-        <div class="container">
-          <div class="cta-icon" data-reveal><img src="/images/mark-192.webp" alt="" width="96" height="96" /><span class="cta-icon-sheen" aria-hidden="true"></span></div>
-          <h2 id="download-title" data-reveal>Start the record.</h2>
-          <div class="hero-cta" data-reveal>
+      <section id="download" class="section section-alt cta" aria-labelledby="download-title">
+        <div class="container" data-reveal>
+          <img class="cta-icon" src="/images/icon-192.png" alt="" width="128" height="128" loading="lazy" />
+          <h2 id="download-title" class="headline-hero">Start the record.</h2>
+          <p class="intro">Free on iPhone and iPad. No account, no ads, nothing to unlock.</p>
+          <div class="cta-row">
             <a
-              class="btn btn-large"
+              class="button button-lg"
               href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-download&amp;mt=8"
               data-analytics-event="App Store Click"
               data-analytics-location="home_download"
               data-analytics-target="app_store"
-            >
-              <svg class="apple-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.56-1.702" />
-                </svg>
-              Download on the App Store
-            </a>
-            <span class="fine">Free &middot; iPhone and iPad &middot; iOS 26 or later</span>
-            <span class="fine">Search the App Store for <strong>marble.fit</strong></span>
+            >Download on the App Store</a>
+            <a class="more" href="/features/" data-analytics-event="Nav Click" data-analytics-location="home_download" data-analytics-target="features">See every feature</a>
           </div>
+          <p class="fine">Search the App Store for <strong>marble.fit</strong> &middot; Requires iOS&nbsp;26 or iPadOS&nbsp;26 or later</p>
         </div>
       </section>
+
+      <div class="section-alt">
+        <div class="container footnotes">
+          <ol>
+            <li id="fn-1">Gym notation and Hevy or Strong CSV files are read by an on-device parser on every supported device. Where Apple Intelligence is available, marble also uses it on device for workouts written as prose. Either way, you review everything before it’s saved.</li>
+            <li>Every feature in marble is free, with no subscription, no ads and nothing to unlock. This website uses anonymous, aggregated Vercel Analytics; the app collects nothing.</li>
+          </ol>
+        </div>
+      </div>
     </main>
     <dialog class="film" data-film aria-label="marble in 25 seconds">
       <div class="film-frame">
         <video class="film-video" data-src="/videos/marble-film.mp4" data-poster="/videos/marble-film-poster.jpg" width="1920" height="1080" muted loop playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none"></video>
-        <button class="film-close" type="button" data-film-close aria-label="Close the film" data-analytics-event="Film Close" data-analytics-location="home_film" data-analytics-target="close"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-close"/></svg></button>
       </div>
+      <button class="film-close" type="button" data-film-close aria-label="Close the film" data-analytics-event="Film Close" data-analytics-location="home_film" data-analytics-target="close"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-close"/></svg></button>
     </dialog>
 
-    <footer class="footer footer-home">
-      <div class="container footer-inner">
-        <span>marble</span>
-        <div class="footer-links">
-          <a href="/features/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="features">Features</a>
-          <a href="/guides/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="guides">Guides</a>
-          <a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="tools">Tools</a>
-          <a href="/about/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="about">About</a>
-          <a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="releases">Release notes</a>
-          <a href="/privacy/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="privacy">Privacy</a>
-          <a href="https://github.com/enzo-prism/marble/issues" data-analytics-event="Support Click" data-analytics-location="home_footer" data-analytics-target="github_issues">Support</a>
-          <a href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-footer&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="home_footer" data-analytics-target="app_store">App Store</a>
+    <!-- marble:chrome-footer:start -->
+    <footer class="ft">
+      <div class="ft-inner">
+        <nav class="ft-crumbs" aria-label="Breadcrumb">
+          <a class="ft-home" href="/" aria-label="marble home"><img src="/images/mark-80.webp" alt="" width="16" height="16" /></a>
+          <ol></ol>
+        </nav>
+        <nav class="fd" aria-label="Site directory">
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Explore marble</summary>
+            <ul class="fd-list">
+              <li><a href="/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="overview">Overview</a></li>
+              <li><a href="/features/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="features">Features</a></li>
+              <li><a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="whats_new">What’s New</a></li>
+              <li><a href="/#faq" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="questions">Questions</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Switch to marble</summary>
+            <ul class="fd-list">
+              <li><a href="/guides/hevy-alternative/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="from_hevy">From Hevy</a></li>
+              <li><a href="/guides/strong-alternative/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="from_strong">From Strong</a></li>
+              <li><a href="/guides/log-workouts-from-apple-notes/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="from_apple_notes">From Apple Notes</a></li>
+              <li><a href="/guides/import-hevy-strong-workouts/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="import_a_csv">Import a CSV</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Guides</summary>
+            <ul class="fd-list">
+              <li><a href="/guides/workout-notation/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="workout_notation">Workout Notation</a></li>
+              <li><a href="/guides/private-offline-workout-tracker/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="private_offline_tracker">Private Offline Tracker</a></li>
+              <li><a href="/guides/sprint-training-log/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="sprint_training_log">Sprint Training Log</a></li>
+              <li><a href="/guides/apple-watch-strength-training-log/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="apple_watch_and_health">Apple Watch and Health</a></li>
+              <li><a href="/guides/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="all_guides">All Guides</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Tools</summary>
+            <ul class="fd-list">
+              <li><a href="/tools/one-rep-max-calculator/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="one_rep_max_calculator">One-Rep Max Calculator</a></li>
+              <li><a href="/tools/dots-calculator/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="dots_calculator">DOTS Calculator</a></li>
+              <li><a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="all_tools">All Tools</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">About marble</summary>
+            <ul class="fd-list">
+              <li><a href="/about/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="about">About</a></li>
+              <li><a href="/privacy/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="privacy">Privacy</a></li>
+              <li><a href="https://github.com/enzo-prism/marble/issues" rel="noopener" data-analytics-event="Support Click" data-analytics-location="home_footer" data-analytics-target="support">Support</a></li>
+              <li><a href="https://github.com/enzo-prism/marble" rel="noopener" data-analytics-event="Source Click" data-analytics-location="home_footer" data-analytics-target="source_code">Source Code</a></li>
+            </ul>
+          </details>
+        </nav>
+        <p class="ft-get">More ways to get marble: <a href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=home-footer&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="home_footer" data-analytics-target="app_store">download it on the App Store</a>, or search for marble.fit. Free on iPhone and iPad with iOS 26 or later.</p>
+        <div class="ft-legal">
+          <p class="ft-copyright">Copyright © 2026 marble. All rights reserved.</p>
+          <ul class="ft-legal-links">
+            <li><a href="/privacy/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="privacy_policy">Privacy Policy</a></li>
+            <li><a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="home_footer" data-analytics-target="release_notes">Release Notes</a></li>
+            <li><a href="https://github.com/enzo-prism/marble/issues" rel="noopener" data-analytics-event="Support Click" data-analytics-location="home_footer" data-analytics-target="contact">Contact</a></li>
+          </ul>
+          <p class="ft-trademark">marble is an independent app. Apple, iPhone, iPad, Apple Watch, Siri and App Store are trademarks of Apple Inc.</p>
         </div>
       </div>
-      <p class="footer-wordmark" aria-hidden="true" data-marble-host>marble<canvas class="marble-canvas" data-marble data-marble-text data-marble-seed="0.47" data-marble-zoom="0.55"></canvas></p>
     </footer>
+    <!-- marble:chrome-footer:end -->
   </body>
 </html>

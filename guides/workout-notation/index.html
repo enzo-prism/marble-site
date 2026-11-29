@@ -31,22 +31,9 @@
     <meta name="twitter:description" content="What gym notation means: 3x10 and 5x5, weight after @, RPE and RIR, AMRAP, EMOM, supersets like A1/A2, rest and tempo, with examples and a glossary." />
     <meta name="twitter:image" content="https://marble-fit.app/images/og/guide-notation.png" />
     <meta name="twitter:image:alt" content="Workout notation explained: 3x10, 5x5 @ 225, RPE 8 and AMRAP." />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0908" />
-    <script>
-      (() => {
-        try {
-          const stored = localStorage.getItem("marble-theme");
-          const theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-          document.documentElement.dataset.theme = theme;
-        } catch {}
-      })();
-    </script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <script>document.documentElement.classList.add("js");</script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -286,71 +273,52 @@
     <link rel="stylesheet" href="/pages.css" />
     <script src="/scripts/analytics.js" defer></script>
     <script src="/scripts/site.js" defer></script>
-    <script src="/scripts/marble.js" defer></script>
   </head>
-  <body data-page="guide-notation">
-    <a class="skip-link" href="#top">skip to content</a>
-    <header class="nav">
-      <div class="container nav-inner">
-        <a class="brand" href="/" aria-label="marble home">
-          <img src="/images/mark-80.webp" alt="" width="26" height="26" />
-          <span>marble</span>
+  <body data-page="guide-notation" data-crumb="Workout notation explained">
+    <!-- marble:chrome-header:start -->
+    <a class="skip-link" href="#top">Skip to content</a>
+    <header class="gn" data-gn>
+      <nav class="gn-inner" aria-label="Global">
+        <a class="gn-home" href="/" aria-label="marble home" data-analytics-event="Nav Click" data-analytics-location="guide_notation_globalnav" data-analytics-target="home">
+          <img src="/images/mark-80.webp" alt="" width="20" height="20" />
         </a>
-        <nav class="nav-links" id="site-nav" aria-label="site">
-          <a href="/features/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_nav" data-analytics-target="features">Features</a>
-          <a href="/guides/" aria-current="page" data-analytics-event="Nav Click" data-analytics-location="guide_notation_nav" data-analytics-target="guides">Guides</a>
-          <a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_nav" data-analytics-target="tools">Tools</a>
-          <a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_nav" data-analytics-target="releases">What’s new</a>
-          <a href="/#faq" data-analytics-event="Nav Click" data-analytics-location="guide_notation_nav" data-analytics-target="faq">FAQ</a>
-          <a class="nav-sheet-only" href="/about/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_nav" data-analytics-target="about">About</a>
-          <div class="nav-sheet-extra">
-            <button class="theme-toggle theme-row" type="button" aria-label="toggle light and dark mode" data-analytics-event="Theme Toggle" data-analytics-location="guide_notation_menu" data-analytics-target="theme">
-              <span class="theme-row-label"><span class="theme-row-dark">Dark mode</span><span class="theme-row-light">Light mode</span></span>
-              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.7 8.7 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
-              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" /></svg>
-            </button>
-            <a class="btn nav-sheet-cta" href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=guide-notation-menu&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="guide_notation_menu" data-analytics-target="app_store">Download on the App Store</a>
-          </div>
-        </nav>
-        <div class="nav-actions">
-          <button
-            class="theme-toggle"
-            type="button"
-            aria-label="toggle light and dark mode"
-            data-analytics-event="Theme Toggle"
-            data-analytics-location="guide_notation_header"
-            data-analytics-target="theme"
-          >
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.8A8.7 8.7 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.4" />
-              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19" />
-            </svg>
+        <ul class="gn-list" id="gn-list">
+            <li class="gn-item"><a class="gn-link" href="/features/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_globalnav" data-analytics-target="features">Features</a></li>
+            <li class="gn-item"><a class="gn-link" href="/guides/" aria-current="page" data-analytics-event="Nav Click" data-analytics-location="guide_notation_globalnav" data-analytics-target="guides">Guides</a></li>
+            <li class="gn-item"><a class="gn-link" href="/tools/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_globalnav" data-analytics-target="tools">Tools</a></li>
+            <li class="gn-item"><a class="gn-link" href="/releases/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_globalnav" data-analytics-target="releases">What’s New</a></li>
+            <li class="gn-item"><a class="gn-link" href="/about/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_globalnav" data-analytics-target="about">About</a></li>
+            <li class="gn-item"><a class="gn-link" href="https://github.com/enzo-prism/marble/issues" rel="noopener" data-analytics-event="Support Click" data-analytics-location="guide_notation_globalnav" data-analytics-target="support">Support</a></li>
+        </ul>
+        <button class="gn-menu" type="button" aria-expanded="false" aria-controls="gn-list" aria-label="Menu" data-gn-toggle>
+          <span class="gn-menu-bar"></span><span class="gn-menu-bar"></span>
+        </button>
+      </nav>
+    </header>
+    <div class="ln" data-ln>
+      <div class="ln-inner">
+        <a class="ln-title" href="/guides/">Guides</a>
+        <div class="ln-menu">
+          <button class="ln-toggle" type="button" aria-expanded="false" aria-controls="ln-list" aria-label="Show Guides links" data-ln-toggle>
+            <svg viewBox="0 0 12 7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <a
-            class="btn btn-small"
-            href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=guide-notation-header&amp;mt=8"
-            data-analytics-event="App Store Click"
-            data-analytics-location="guide_notation_header"
-            data-analytics-target="app_store"
-          >
-            Download
-          </a>
-          <button class="nav-menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-            <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-menu"/></svg>
-          </button>
+          <nav class="ln-tray" aria-label="Guides">
+            <ul class="ln-list" id="ln-list">
+              <li><a class="ln-link" href="/guides/hevy-alternative/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_localnav" data-analytics-target="switch_from_hevy">Switch from Hevy</a></li>
+              <li><a class="ln-link" href="/guides/strong-alternative/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_localnav" data-analytics-target="switch_from_strong">Switch from Strong</a></li>
+              <li><a class="ln-link" href="/guides/workout-notation/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_localnav" data-analytics-target="notation">Notation</a></li>
+            </ul>
+          </nav>
+          <a class="ln-cta" href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=guide-notation-header&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="guide_notation_header" data-analytics-target="app_store">Download</a>
         </div>
       </div>
-    </header>
+    </div>
+    <!-- marble:chrome-header:end -->
 
     <main id="top" tabindex="-1">
       <article class="guide">
-        <header class="page-hero" data-marble-host>
-          <div class="page-backdrop" aria-hidden="true"><canvas class="marble-canvas" data-marble data-marble-seed="0.63"></canvas></div>
+        <header class="page-hero">
           <div class="container guide-container">
-            <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><span aria-current="page">Workout notation explained</span></li></ol></nav>
             <p class="page-kicker">Guide</p>
             <h1>Workout notation explained</h1>
             <p class="guide-answer">In gym notation, sets come before reps: <code>3x10</code> means 3 sets of 10 reps. A load follows <code>@</code>, so <code>Squat 5x5 @ 225</code> is five sets of five at 225. <code>RPE 8</code> rates effort out of 10, about two reps short of failure, and <code>AMRAP</code> means as many reps as possible.</p>
@@ -530,20 +498,72 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <span>marble</span>
-        <div class="footer-links">
-          <a href="/features/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="features">Features</a>
-          <a href="/guides/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="guides">Guides</a>
-          <a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="tools">Tools</a>
-          <a href="/about/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="about">About</a>
-          <a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="releases">Release notes</a>
-          <a href="/privacy/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="privacy">Privacy</a>
-          <a href="https://github.com/enzo-prism/marble/issues" data-analytics-event="Support Click" data-analytics-location="guide_notation_footer" data-analytics-target="github_issues">Support</a>
-          <a href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=guide-notation-footer&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="guide_notation_footer" data-analytics-target="app_store">App Store</a>
+    <!-- marble:chrome-footer:start -->
+    <footer class="ft">
+      <div class="ft-inner">
+        <nav class="ft-crumbs" aria-label="Breadcrumb">
+          <a class="ft-home" href="/" aria-label="marble home"><img src="/images/mark-80.webp" alt="" width="16" height="16" /></a>
+          <ol><li><a href="/guides/">Guides</a></li><li><span aria-current="page">Workout notation explained</span></li></ol>
+        </nav>
+        <nav class="fd" aria-label="Site directory">
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Explore marble</summary>
+            <ul class="fd-list">
+              <li><a href="/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="overview">Overview</a></li>
+              <li><a href="/features/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="features">Features</a></li>
+              <li><a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="whats_new">What’s New</a></li>
+              <li><a href="/#faq" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="questions">Questions</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Switch to marble</summary>
+            <ul class="fd-list">
+              <li><a href="/guides/hevy-alternative/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="from_hevy">From Hevy</a></li>
+              <li><a href="/guides/strong-alternative/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="from_strong">From Strong</a></li>
+              <li><a href="/guides/log-workouts-from-apple-notes/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="from_apple_notes">From Apple Notes</a></li>
+              <li><a href="/guides/import-hevy-strong-workouts/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="import_a_csv">Import a CSV</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Guides</summary>
+            <ul class="fd-list">
+              <li><a href="/guides/workout-notation/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="workout_notation">Workout Notation</a></li>
+              <li><a href="/guides/private-offline-workout-tracker/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="private_offline_tracker">Private Offline Tracker</a></li>
+              <li><a href="/guides/sprint-training-log/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="sprint_training_log">Sprint Training Log</a></li>
+              <li><a href="/guides/apple-watch-strength-training-log/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="apple_watch_and_health">Apple Watch and Health</a></li>
+              <li><a href="/guides/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="all_guides">All Guides</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">Tools</summary>
+            <ul class="fd-list">
+              <li><a href="/tools/one-rep-max-calculator/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="one_rep_max_calculator">One-Rep Max Calculator</a></li>
+              <li><a href="/tools/dots-calculator/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="dots_calculator">DOTS Calculator</a></li>
+              <li><a href="/tools/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="all_tools">All Tools</a></li>
+            </ul>
+          </details>
+          <details class="fd-col" data-fd>
+            <summary class="fd-title">About marble</summary>
+            <ul class="fd-list">
+              <li><a href="/about/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="about">About</a></li>
+              <li><a href="/privacy/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="privacy">Privacy</a></li>
+              <li><a href="https://github.com/enzo-prism/marble/issues" rel="noopener" data-analytics-event="Support Click" data-analytics-location="guide_notation_footer" data-analytics-target="support">Support</a></li>
+              <li><a href="https://github.com/enzo-prism/marble" rel="noopener" data-analytics-event="Source Click" data-analytics-location="guide_notation_footer" data-analytics-target="source_code">Source Code</a></li>
+            </ul>
+          </details>
+        </nav>
+        <p class="ft-get">More ways to get marble: <a href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=guide-notation-footer&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="guide_notation_footer" data-analytics-target="app_store">download it on the App Store</a>, or search for marble.fit. Free on iPhone and iPad with iOS 26 or later.</p>
+        <div class="ft-legal">
+          <p class="ft-copyright">Copyright © 2026 marble. All rights reserved.</p>
+          <ul class="ft-legal-links">
+            <li><a href="/privacy/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="privacy_policy">Privacy Policy</a></li>
+            <li><a href="/releases/" data-analytics-event="Nav Click" data-analytics-location="guide_notation_footer" data-analytics-target="release_notes">Release Notes</a></li>
+            <li><a href="https://github.com/enzo-prism/marble/issues" rel="noopener" data-analytics-event="Support Click" data-analytics-location="guide_notation_footer" data-analytics-target="contact">Contact</a></li>
+          </ul>
+          <p class="ft-trademark">marble is an independent app. Apple, iPhone, iPad, Apple Watch, Siri and App Store are trademarks of Apple Inc.</p>
         </div>
       </div>
     </footer>
+    <!-- marble:chrome-footer:end -->
   </body>
 </html>
