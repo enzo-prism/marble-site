@@ -100,64 +100,84 @@ Generated from the site's pages by scripts/build-llms-full.js. Each section is o
 URL: https://marble-fit.app/
 Summary: Type or paste a workout in your own words or gym notation, and marble turns it into sets on your iPhone or iPad. Review before saving. Free, offline, no account.
 
-Free workout journal for iPhone and iPad
+marble for iPhone and iPad
 
 ### Type your workout. marble logs it.
 
-Write it like a note. Check the sets. Save.
+The free, private workout journal. Write it like a note, check the sets, save.
 
-- All features free
-- No account
-- Works offline
-- Data Not Collected
+[Download on the App Store](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=home-hero&mt=8) [Watch the film](https://marble-fit.app/videos/marble-film.mp4)
 
-Try
+Free · On the App Store as **marble.fit** · Requires iOS 26 or later
 
-#### Your workout, **ready to review.**
+Try an example
+
+#### Get the highlights.
+
+**Write it like a note.** Gym shorthand, plain sentences or a whole week pasted from Notes. marble reads it on your iPhone.
+
+**Check every set first.** Each line becomes exercises and sets you can fix. Nothing is saved until you tap Add.
+
+**A set in seconds.** Your last set and your best are right there, and Save + Next keeps you moving.
+
+**Your records, at a glance.** Lifetime top lifts, all-time bests and the day you set them.
+
+**Repeat the workout.** Open any session as an editable draft, change what you like, and log it again.
+
+**Bring your history.** Hevy and Strong exports come in on your iPhone as workouts you review before adding.
 
 #### Add. Log. Progress.
 
 Three tabs. Nothing else in the way.
 
-Add
+##### Add
 
-##### Write it like a note.
+Type, paste, import or scan. Review it, then save.
 
-Gym shorthand, plain sentences, or a whole week pasted from Notes. marble reads it on your iPhone.
+[Learn more about Add](https://marble-fit.app/features/#add)
 
-  - Apple Notes
-  - Hevy & Strong CSV
-  - Notebook photos
+##### Log
 
-Add
+Every set, with Log Again, a rest timer and your records to beat.
 
-##### Check every set first.
+[Learn more about Log](https://marble-fit.app/features/#log)
 
-Each line becomes exercises and sets you can fix. Nothing is saved until you tap Add.
+##### Progress
 
-  - Resume a review
-  - Repeat a workout
+Estimated 1RM, weekly goals and a highlight for every day.
 
-Log
+[Learn more about Progress](https://marble-fit.app/features/#progress)
 
-##### A set in seconds.
+Read on your iPhone
 
-Your last set and your best are right there. Save + Next keeps you moving.
+#### Fluent in gym.
 
-  - Records to beat
-  - Rest timer
+Notation, plain sentences, circuits, set ladders and whole weeks from Notes. marble reads them on device, then shows you exactly what it found.1
 
-Progress
+- `Squat 5x5 @ 225`
+- `Bench 3x8 @ 185 rest 90s`
+- `RDL 3x8 @ 185 lb`
+- `Run 5k 25:00`
+- `Deadlift 3x3 @ 100 kg`
+- `Plank 3x45s`
+- `Pull ups 3x12`
+- `Bench 225x5/3/1`
+- `Row 2000m 7:30`
+- `Sprints 4x20m`
+- `Day 1 — Push`
+- `Calf raises 3x12 @ 90 lb`
 
-##### Your records, at a glance.
+**Your words**
 
-Your lifetime top lifts, all-time bests and when you set them.
+Shorthand, sentences or a pasted week. No form to fill in.
 
-  - Estimated 1RM
-  - Weekly streaks
-  - Daily Highlights
+**On device**
 
-[See every feature](https://marble-fit.app/features/)
+Read on your iPhone or iPad. Nothing is uploaded.
+
+**You decide**
+
+Review every exercise and set before anything is saved.
 
 #### Built into iOS.
 
@@ -165,31 +185,57 @@ A set is never more than a glance away.
 
 ##### Live Activity
 
-Rest, in the Dynamic Island.
+Your rest timer, in the Dynamic Island and on the Lock Screen.
 
 ##### Widgets
 
-Your weekly goal, at a glance.
+Your weekly goal on the Home Screen.
 
-##### Siri & Shortcuts
+##### Siri and Shortcuts
 
 Log a set by voice.
 
 ##### Quick log
 
-Control Center or Action button.
+From Control Center or the Action button.
 
 ##### Apple Health
 
-Watch and Garmin workouts in.
+Apple Watch and Garmin workouts come in.
 
 ##### Spotlight
 
-Find any exercise.
+Find any exercise from the Home Screen.
 
-#### A closer look.
+##### iPhone and iPad
 
-More of the app, with sample data.
+marble runs on both. Each device keeps its own journal, and a backup moves it between them.
+
+#### Your training stays on your iPhone.
+
+No account to make, no server to sync to and nothing to sell. Just your workouts, on your device.
+
+##### No account
+
+Open the app and start. There’s nothing to sign up for.
+
+##### No ads or tracking
+
+No ads or third-party tracking, and your data is never sold.
+
+##### Works offline
+
+Logging, reading and progress all run on your device.
+
+##### Your own backup
+
+Export a backup whenever you like, and restore it on your iPhone or iPad.
+
+App Store privacy label
+
+Data Not Collected
+
+[See the label](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=home-privacy&mt=8) [Read the code](https://github.com/enzo-prism/marble)
 
 #### Coming from Hevy, Strong or Notes?
 
@@ -200,18 +246,23 @@ Bring your history. Check it once. Keep going.
 - [**From Apple Notes** Paste a whole week at once.](https://marble-fit.app/guides/log-workouts-from-apple-notes/)
 - [**Step by step** What carries over, and what to check.](https://marble-fit.app/guides/import-hevy-strong-workouts/)
 
-#### Your training stays on your iPhone.
+#### Take a closer look.
 
-- No account
-- No ads or tracking
-- Works offline
-- Your own backup
+More of the app, with sample data.
 
-App Store privacy label: **Data Not Collected**.
+**Stay with your plan.** A live workout, one set at a time.
 
-[See the label](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=home-privacy&mt=8) [Read the code](https://github.com/enzo-prism/marble)
+**Your rhythm.** Every training day on one calendar.
 
-#### What’s new
+**Every sprint has a target.** Reps, distance and time to hit.
+
+**Your exercises, your way.** An emoji, a muscle group and a default rest.
+
+**Every session, kept.** Search your history and repeat any of it.
+
+**Keep a copy.** Export a backup whenever you want one.
+
+#### What’s new.
 
 marble 2.7 · November 13, 2026
 
@@ -224,7 +275,7 @@ Marble 2.7 makes it easier to turn your workout notes into a complete training l
 
 [Read the 2.7 release notes](https://marble-fit.app/releases/2-7/)
 
-#### Questions.
+#### Questions? Answers.
 
 **Q: Is marble free?**
 Yes. Every feature is free, with no subscription, no ads, and nothing to unlock.
@@ -252,7 +303,14 @@ No. The app has no ads, marble account, marble server, or third-party tracking, 
 
 #### Start the record.
 
-[Download on the App Store](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=home-download&mt=8) Free · iPhone and iPad · iOS 26 or later Search the App Store for **marble.fit**
+Free on iPhone and iPad. No account, no ads, nothing to unlock.
+
+[Download on the App Store](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=home-download&mt=8) [See every feature](https://marble-fit.app/features/)
+
+Search the App Store for **marble.fit** · Requires iOS 26 or iPadOS 26 or later
+
+1. Gym notation and Hevy or Strong CSV files are read by an on-device parser on every supported device. Where Apple Intelligence is available, marble also uses it on device for workouts written as prose. Either way, you review everything before it’s saved.
+2. Every feature in marble is free, with no subscription, no ads and nothing to unlock. This website uses anonymous, aggregated Vercel Analytics; the app collects nothing.
 
 ---
 

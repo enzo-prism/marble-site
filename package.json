@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "node server.js",
+    "build:chrome": "node scripts/chrome.js",
     "build:releases": "node scripts/build-releases.js",
     "check:releases": "node scripts/build-releases.js --check",
     "build:llms": "node scripts/build-llms-full.js",
@@ -12,6 +13,6 @@
     "crop:screens": "python3 scripts/crop-screens.py images/app-store-2.5",
     "indexnow": "node scripts/indexnow.js",
     "validate": "node scripts/validate-site.js",
-    "build": "node scripts/build-releases.js && node scripts/build-app-store.js && node scripts/build-llms-full.js"
+    "build": "node scripts/chrome.js && node scripts/build-releases.js && node scripts/build-app-store.js && node scripts/build-llms-full.js"
   }
 }

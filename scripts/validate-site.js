@@ -13,9 +13,10 @@ const canonicalOrigin = "https://marble-fit.app";
 const ignoredDirectories = new Set([".git", "node_modules"]);
 
 const homeContract = {
-  sectionIds: ["tour", "screens", "switch", "ios", "privacy", "whats-new", "faq", "download", "formats-title"],
+  sectionIds: ["highlights", "tour", "notation", "ios", "privacy", "switch", "screens", "whats-new", "faq", "download", "formats-title"],
   labels: [
     "Type your workout. marble logs it.",
+    "Get the highlights.",
     "Add. Log. Progress.",
     "Built into iOS.",
     "Add 11 sets to Log",
@@ -886,6 +887,18 @@ function validateGeneratedAppStore() {
   }
 }
 
+// The global nav, local nav and footer of every hand-written page are written by
+// scripts/chrome.js; fail the build if one was edited by hand or is stale.
+function validateGeneratedChrome() {
+  const script = path.join(root, "scripts", "chrome.js");
+  checkCount += 1;
+  const result = spawnSync(process.execPath, [script, "--check"], { cwd: root, encoding: "utf8" });
+  if (result.status !== 0) {
+    const detail = `${result.stdout || ""}${result.stderr || ""}`.trim();
+    fail(script, "", undefined, `site chrome is out of date; run npm run build:chrome\n${detail}`);
+  }
+}
+
 function main() {
   const htmlFiles = walk(root, new Set([".html"]));
   const cssFiles = walk(root, new Set([".css"]));
@@ -893,7 +906,7 @@ function main() {
   const siteScript = path.join(root, "scripts", "site.js");
 
   check(iconIds.size > 0, iconSprite, "", 0, "icons.svg must define <symbol> icons");
-  // site.js swaps the menu icon at runtime, so those ids must exist too.
+  // Any icon site.js writes at runtime must exist too.
   if (fs.existsSync(siteScript)) {
     const siteSource = fs.readFileSync(siteScript, "utf8");
     for (const match of siteSource.matchAll(/\/icons\.svg#([a-z0-9-]+)/g)) {
@@ -909,6 +922,7 @@ function main() {
   for (const file of cssFiles) validateCss(file, idCache);
   if (fs.existsSync(analyticsFile)) validateAnalyticsImplementation(analyticsFile);
   validateSitemap(htmlFiles);
+  validateGeneratedChrome();
   validateGeneratedReleases();
   validateGeneratedAppStore();
   validateGeneratedLlmsFull();
