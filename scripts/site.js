@@ -108,6 +108,8 @@
 
   /* ---------- footer directory ---------- */
 
+  // Columns are generated open, so the links work without JavaScript; this
+  // folds them into accordions on small screens.
   function initFooter() {
     const columns = $$("[data-fd]");
     if (!columns.length) return;

@@ -566,9 +566,16 @@ a.ln-title:hover { text-decoration: none; }
     background: var(--ln-bg);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
-    transition: max-height 0.4s var(--ease);
+    /* Closed, the links leave the tab order and the accessibility tree too. */
+    visibility: hidden;
+    transition: max-height 0.4s var(--ease), visibility 0s linear 0.4s;
   }
-  .ln-open .ln-tray { max-height: 360px; border-bottom: 1px solid var(--hairline-soft); }
+  .ln-open .ln-tray {
+    max-height: 360px;
+    border-bottom: 1px solid var(--hairline-soft);
+    visibility: visible;
+    transition: max-height 0.4s var(--ease), visibility 0s;
+  }
   .ln-list { display: block; width: 87.5vw; margin: 0 auto; padding: 4px 0 18px; }
   .ln-list li + li { border-top: 1px solid var(--hairline-soft); }
   .ln-link { padding: 12px 0; font-size: 14px; opacity: 1; }

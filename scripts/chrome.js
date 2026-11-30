@@ -207,7 +207,7 @@ ${footnotes.map((note) => `            <li>${note}</li>`).join("\n")}
         </section>`
     : "";
 
-  const columns = FOOTER_COLUMNS.map((column, index) => `          <details class="fd-col" data-fd>
+  const columns = FOOTER_COLUMNS.map((column, index) => `          <details class="fd-col" data-fd open>
             <summary class="fd-title">${column.title}</summary>
             <ul class="fd-list">
 ${column.links.map((link) => `              <li><a href="${link.href}"${linkAttrs(link.href)} ${track(/github\.com\/enzo-prism\/marble\/issues/.test(link.href) ? "Support Click" : /github\.com/.test(link.href) ? "Source Click" : "Nav Click", `${l}_footer`, slug(link.label))}>${link.label}</a></li>`).join("\n")}
