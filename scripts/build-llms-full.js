@@ -20,28 +20,20 @@ const root = path.resolve(__dirname, "..");
 const ORIGIN = "https://marble-fit.app";
 const outFile = path.join(root, "llms-full.txt");
 
-// Pages in reading order. Release notes are summarised by their index.
-const PAGES = [
-  "index.html",
-  "features/index.html",
-  "guides/hevy-alternative/index.html",
-  "guides/strong-alternative/index.html",
-  "guides/import-hevy-strong-workouts/index.html",
-  "guides/log-workouts-from-apple-notes/index.html",
-  "guides/workout-notation/index.html",
-  "guides/private-offline-workout-tracker/index.html",
-  "guides/sprint-training-log/index.html",
-  "guides/apple-watch-strength-training-log/index.html",
-  "tools/one-rep-max-calculator/index.html",
-  "tools/dots-calculator/index.html",
-  "about/index.html",
-  "privacy/index.html",
-  "releases/index.html",
-];
+// Use the same canonical inventory as search crawlers. Release details are
+// linked and summarised by the release index.
+function contentPages() {
+  const xml = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, url]) => new URL(url).pathname.slice(1))
+    .filter((route) => !/^releases\/.+/.test(route))
+    .map((route) => route + "index.html");
+}
 
 const SKIP_TAGS = new Set(["script", "style", "svg", "canvas", "template", "noscript", "dialog", "video", "audio", "picture", "img", "button", "form", "select", "input", "nav", "header.nav"]);
 // Decorative or interactive pieces of the home page that read as noise.
 const SKIP_CLASSES = [
+  "demo-try-label",
   "type-demo",
   "story-mark",
   "story-fly",
@@ -96,6 +88,7 @@ function attrs(tag) {
 }
 
 function skipped(name, a) {
+  if (name === "a" && a.href?.startsWith("#fn-")) return true;
   if (SKIP_TAGS.has(name)) return true;
   if (a["aria-hidden"] === "true") return true;
   if (name === "header" && /\bnav\b/.test(a.class || "")) return true;
@@ -272,10 +265,10 @@ function build() {
     "",
     "# Full text of marble-fit.app",
     "",
-    "Generated from the site's pages by scripts/build-llms-full.js. Each section is one page.",
+    "Each section links to the original page. The release index summarizes past versions and links to their full notes.",
   ];
 
-  for (const rel of PAGES) {
+  for (const rel of contentPages()) {
     const file = path.join(root, rel);
     if (!fs.existsSync(file)) throw new Error(`missing page ${rel}`);
     const html = fs.readFileSync(file, "utf8");
@@ -314,9 +307,9 @@ function main() {
     return;
   }
   fs.writeFileSync(outFile, output);
-  console.log(`✓ Wrote llms-full.txt (${PAGES.length} pages, ${Math.round(output.length / 1024)} KB).`);
+  console.log(`✓ Wrote llms-full.txt (${contentPages().length} pages, ${Math.round(output.length / 1024)} KB).`);
 }
 
-module.exports = { toMarkdown, build };
+module.exports = { decode, toMarkdown, build };
 
 if (require.main === module) main();

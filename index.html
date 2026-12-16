@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>marble — free, private workout log for iPhone and iPad</title>
+    <title>marble.fit — Free Workout Tracker for iPhone and iPad</title>
     <meta
       name="description"
-      content="Type or paste a workout in your own words or gym notation, and marble turns it into sets on your iPhone or iPad. Review before saving. Free, offline, no account."
+      content="Turn workout notes, photos or Hevy and Strong exports into sets. Track lifts offline, log with Siri and control workouts from Apple Watch. Free, no account."
     />
     <link rel="canonical" href="https://marble-fit.app/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -18,10 +18,10 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:title" content="marble — type your workout, get logged sets" />
+    <meta property="og:title" content="marble.fit — Turn workout notes into a private training log" />
     <meta
       property="og:description"
-      content="A private workout journal for iPhone and iPad. Type or paste a session in your own words, review the sets marble finds, then save. Free, no account, works offline."
+      content="Type, paste or scan a workout, check the sets and track personal records on your iPhone or iPad. Free, offline and private, with Apple Watch controls."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://marble-fit.app/" />
@@ -33,10 +33,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Type your workout. marble logs it. A typed leg day turned into reviewed sets in marble, a free workout journal for iPhone." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="marble — type your workout, get logged sets" />
+    <meta name="twitter:title" content="marble.fit — Turn workout notes into a private training log" />
     <meta
       name="twitter:description"
-      content="A private workout journal for iPhone and iPad. Type or paste a session in your own words, review the sets marble finds, then save. Free, no account, works offline."
+      content="Type, paste or scan a workout, check the sets and track personal records on your iPhone or iPad. Free, offline and private, with Apple Watch controls."
     />
     <meta name="twitter:image" content="https://marble-fit.app/images/og/home.png" />
     <meta name="twitter:image:alt" content="Type your workout. marble logs it. A typed leg day turned into reviewed sets in marble, a free workout journal for iPhone." />
@@ -81,6 +81,16 @@
             "publisher": { "@id": "https://marble-fit.app/#organization" }
           },
           {
+            "@type": "WebPage",
+            "@id": "https://marble-fit.app/#webpage",
+            "url": "https://marble-fit.app/",
+            "name": "marble.fit — Free Workout Tracker for iPhone and iPad",
+            "isPartOf": { "@id": "https://marble-fit.app/#website" },
+            "mainEntity": { "@id": "https://marble-fit.app/#app" },
+            "hasPart": [{ "@id": "https://marble-fit.app/#faq" }, { "@id": "https://marble-fit.app/#film" }],
+            "inLanguage": "en"
+          },
+          {
             "@type": "MobileApplication",
             "@id": "https://marble-fit.app/#app",
             "name": "marble",
@@ -92,28 +102,28 @@
             },
             "sameAs": ["https://apps.apple.com/us/app/marble-fit/id6757725234", "https://github.com/enzo-prism/marble"],
             "operatingSystem": "iOS 26.0 or later, iPadOS 26.0 or later",
-            "softwareRequirements": "Requires iOS 26.0 or iPadOS 26.0 or later",
-            "availableOnDevice": "iPhone, iPad",
-            "softwareVersion": "2.7",
+            "softwareRequirements": "iOS 26 or iPadOS 26 or later. Optional companion requires a paired iPhone and watchOS 26 or later.",
+            "availableOnDevice": ["iPhone", "iPad", "Apple Watch (paired iPhone companion, watchOS 26 or later)"],
+            "softwareVersion": "2.7.1",
             "applicationCategory": "HealthApplication",
             "applicationSubCategory": "Workout Journal",
             "url": "https://marble-fit.app/",
             "downloadUrl": "https://apps.apple.com/us/app/marble-fit/id6757725234",
             "installUrl": "https://apps.apple.com/us/app/marble-fit/id6757725234",
             "inLanguage": "en",
-            "description": "marble is a private workout journal for iPhone and iPad. Paste or type a workout in your own words, gym notation, Notes, or a Hevy or Strong CSV; marble turns it into sets on your device and saves nothing until you review it. Log sets fast, see your top lifts and personal records, and keep your training on your device with no account, ads, or tracking.",
+            "description": "marble is a free, offline workout tracker for iPhone and iPad. Type, paste, scan or dictate a workout, review the sets and track personal records without an account. Control iPhone sessions from a paired Apple Watch.",
             "image": "https://marble-fit.app/images/og/home.png",
             "screenshot": [
-              "https://marble-fit.app/images/app-store-2.5/01-paste-or-type-review.png",
-              "https://marble-fit.app/images/app-store-2.5/02-workout-history.png",
-              "https://marble-fit.app/images/app-store-2.5/03-repeat-review.png",
-              "https://marble-fit.app/images/app-store-2.5/04-journal.png",
-              "https://marble-fit.app/images/app-store-2.5/05-strength-trends.png",
-              "https://marble-fit.app/images/app-store-2.5/06-fast-set-logger.png",
-              "https://marble-fit.app/images/app-store-2.5/07-active-workout.png",
-              "https://marble-fit.app/images/app-store-2.5/08-training-calendar.png",
-              "https://marble-fit.app/images/app-store-2.5/09-sprint-prescription.png",
-              "https://marble-fit.app/images/app-store-2.5/10-private-backup.png"
+              "https://marble-fit.app/images/app-store-2.7/screens/00-add-composer.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/01-journal.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/02-paste-or-type-review.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/03-fast-set-logger.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/04-active-workout.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/05-strength-trends.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/06-sprint-prescription.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/07-training-calendar.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/09-private-backup.png",
+              "https://marble-fit.app/images/app-store-2.7/screens/12-workout-history.png"
             ],
             "featureList": [
               "Paste or type workouts in natural language, gym notation, or multi-day Notes",
@@ -126,7 +136,9 @@
               "Rest timer with Live Activity and Dynamic Island",
               "Lifetime top exercises with all-time bests, estimated 1RM, and weekly goals",
               "Daily Highlights private evening recap",
-              "Apple Health import for Apple Watch and Garmin workouts",
+              "Apple Watch companion for starting and finishing iPhone workouts, repeating a confirmed set and managing rest",
+              "Apple Health workout imports, optional live strength tracking and completed session export",
+              "Handwriting recognition, share sheet imports and dictation on compatible devices",
               "Widgets, Siri and Shortcuts, Spotlight, and Control Center quick logging",
               "Portable JSON backup and restore with no account, ads, or third-party tracking"
             ],
@@ -164,6 +176,22 @@
             "mainEntity": [
               {
                 "@type": "Question",
+                "name": "What is marble.fit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "marble.fit is the App Store name for marble, a free workout tracker for iPhone and iPad. Type Squat 5x5 @ 225 lb and marble builds five sets of five reps at 225 lb. Review them, save and follow your personal records over time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I log a workout from a photo or by voice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can scan a notebook page or dictate a workout in marble on compatible devices. Check the text and review the sets before saving. For one set at a time, use Siri and Shortcuts."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Is marble free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -191,7 +219,7 @@
                 "name": "Can I import my history from Hevy or Strong?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Bring in a Hevy or Strong CSV export through Add, then review each workout, exercise match, and set before anything is saved."
+                  "text": "Yes. In Add, choose your Hevy or Strong CSV export, then review each workout, exercise match and set before saving."
                 }
               },
               {
@@ -199,7 +227,15 @@
                 "name": "Does marble work with Apple Watch or Garmin?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, through Apple Health. marble imports Apple Watch workouts and Garmin workouts that sync to Health, and can optionally send your strength sessions back to Health with an effort score. There is no separate Apple Watch app."
+                  "text": "Yes. The Apple Watch companion controls a paired iPhone workout. Start, repeat the last confirmed set, manage rest and finish from your wrist. Apple Health imports workout summaries recorded by Apple Watch or synced by Garmin Connect."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does marble sync my iPhone and iPad?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each device keeps its own journal. To move your workout history, export a JSON backup and restore it on the other device. Progress photos and videos stay on the original device."
                 }
               },
               {
@@ -308,7 +344,7 @@
           <img class="hero-icon" style="--i:0" src="/images/icon-192.png" alt="" width="88" height="88" />
           <p class="eyebrow hero-eyebrow" style="--i:1">marble for iPhone and iPad</p>
           <h1 id="hero-title" class="headline-hero hero-title" style="--i:2"><span class="line">Type your workout.</span> <span class="line">marble logs it.</span></h1>
-          <p class="intro hero-sub" style="--i:3">The free, private workout journal. Write it like a note, check the sets, save.</p>
+          <p class="intro hero-sub" style="--i:3">A free, private workout tracker. Turn notes into sets and track personal records offline.</p>
           <div class="cta-row" style="--i:4">
             <a
               class="button button-lg"
@@ -623,7 +659,7 @@
             </div>
             <div class="bento-copy">
               <h3 class="headline-tile">Apple Health</h3>
-              <p>Apple Watch and Garmin workouts come in.</p>
+              <p>Import Apple Watch and Garmin sessions.</p>
             </div>
           </li>
           <li class="bento-tile bento-wide" data-reveal>
@@ -774,15 +810,15 @@
         <div class="container">
           <div class="latest-release" data-reveal>
             <!-- marble:latest-release:start -->
-            <p class="release-label">marble 2.7 &middot; <time datetime="2026-11-13T03:26:34Z">November 13, 2026</time></p>
-            <p class="latest-release-summary">Marble 2.7 makes it easier to turn your workout notes into a complete training log.</p>
+            <p class="release-label">marble 2.7.1 &middot; <time datetime="2026-12-04T20:19:11Z">December 4, 2026</time></p>
+            <p class="latest-release-summary">Clearer progress, more ways to log, and the same review-before-save control.</p>
             <ul class="latest-release-points">
-              <li>Count-only drills keep every set without adding reps or weight you didn&#39;t enter.</li>
-              <li>Sprint and distance workouts preserve each effort, its distance, and your exercise order.</li>
-              <li>Improved reading of everyday notes, circuits, set ladders, and light kg loads.</li>
-              <li>Review workout totals and your original text before saving. Fix unrecognized lines or keep them in your workout notes.</li>
+              <li>Give a new exercise an emoji as you name it. Tap a suggestion, choose your own, or save with the category icon.</li>
+              <li>Progress Details is redesigned: a summary of your range, a training calendar, weekly volume with your best week marked, and lifts that say whether they&#39;re progressing, holding or building a baseline.</li>
+              <li>Charts lead with the takeaway and show honest numbers: daily totals as bars, rounded estimates and readable changes.</li>
+              <li>Use Siri and Shortcuts for strength, distance and timed sets, including sprint times to a tenth of a second.</li>
             </ul>
-            <a class="text-link" href="/releases/2-7/" data-analytics-event="Nav Click" data-analytics-location="home_latest_release" data-analytics-target="release_notes">Read the 2.7 release notes <span aria-hidden="true">&rarr;</span></a>
+            <a class="text-link" href="/releases/2-7-1/" data-analytics-event="Nav Click" data-analytics-location="home_latest_release" data-analytics-target="release_notes">Read the 2.7.1 release notes <span aria-hidden="true">&rarr;</span></a>
             
             <!-- marble:latest-release:end -->
           </div>
@@ -791,10 +827,18 @@
 
       <section id="faq" class="section" aria-labelledby="faq-title">
         <div class="container section-head" data-reveal>
-          <h2 id="faq-title" class="headline-section">Questions? Answers.</h2>
+          <h2 id="faq-title" class="headline-section">Questions about marble.</h2>
         </div>
         <div class="container">
           <div class="faq-list">
+            <details class="faq-item">
+              <summary>What is marble.fit?</summary>
+              <p>marble.fit is the App Store name for marble, a free workout tracker for iPhone and iPad. Type <code>Squat 5x5 @ 225 lb</code> and marble builds five sets of five reps at 225 lb. Review them, save and follow your personal records over time.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I log a workout from a photo or by voice?</summary>
+              <p>You can <a href="/guides/scan-handwritten-workouts/">scan a notebook page</a> or dictate a workout in marble on compatible devices. Check the text and review the sets before saving. For one set at a time, <a href="/guides/log-workouts-with-siri/">use Siri and Shortcuts</a>.</p>
+            </details>
             <details class="faq-item">
               <summary>Is marble free?</summary>
               <p>Yes. Every feature is free, with no subscription, no ads, and nothing to unlock.</p>
@@ -809,11 +853,15 @@
             </details>
             <details class="faq-item">
               <summary>Can I import my history from Hevy or Strong?</summary>
-              <p>Yes. Bring in a Hevy or Strong CSV export through Add, then review each workout, exercise match, and set before anything is saved.</p>
+              <p>Yes. In Add, choose your <a href="/guides/import-hevy-strong-workouts/">Hevy or Strong CSV export</a>, then review each workout, exercise match and set before saving.</p>
             </details>
             <details class="faq-item">
               <summary>Does marble work with Apple Watch or Garmin?</summary>
-              <p>Yes, through Apple Health. marble imports Apple Watch workouts and Garmin workouts that sync to Health, and can optionally send your strength sessions back to Health with an effort score. There is no separate Apple Watch app.</p>
+              <p>Yes. The <a href="/guides/apple-watch-strength-training-log/">Apple Watch companion</a> controls a paired iPhone workout. Start, repeat the last confirmed set, manage rest and finish from your wrist. Apple Health imports workout summaries recorded by Apple Watch or synced by Garmin Connect.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does marble sync my iPhone and iPad?</summary>
+              <p>Each device keeps its own journal. To <a href="/guides/private-offline-workout-tracker/#transfer">move your workout history</a>, export a JSON backup and restore it on the other device. Progress photos and videos stay on the original device.</p>
             </details>
             <details class="faq-item">
               <summary>How do I find marble on the App Store?</summary>

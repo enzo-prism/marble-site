@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { spawnSync } = require("node:child_process");
+const { renderFaq } = require("./build-faq");
 const { appStoreUrl, loadAppStore } = require("./build-app-store");
 
 const root = path.resolve(__dirname, "..");
@@ -389,7 +390,7 @@ const TITLE_MAX = 70;
 const DESCRIPTION_MIN = 50;
 const DESCRIPTION_MAX = 165;
 
-function validateHtml(file, idCache) {
+function validateHtml(file, idCache, graph) {
   const source = fs.readFileSync(file, "utf8");
   const withoutComments = source.replace(/<!--[\s\S]*?-->/g, "");
   const canonical = expectedCanonical(file);
@@ -570,8 +571,13 @@ function validateHtml(file, idCache) {
   }
   if (!noindex) check(jsonLdScripts.length > 0, file, source, 0, "must contain JSON-LD structured data");
 
-  // Every @id a page points at must be described on the same page, so search
-  // engines can resolve the author, publisher and breadcrumbs without guessing.
+  try {
+    check(renderFaq(source) === source, file, source, 0, "FAQ schema is stale. Run npm run build:faq");
+  } catch (error) {
+    fail(file, source, 0, error.message);
+  }
+
+  // Allow site and article references across pages, but resolve them after the crawl.
   const definedIds = new Set();
   const referencedIds = [];
   const collect = (node) => {
@@ -587,9 +593,12 @@ function validateHtml(file, idCache) {
       collect(JSON.parse(script[3]));
     } catch {}
   }
+  for (const id of definedIds) graph.ids.add(id);
   for (const id of new Set(referencedIds)) {
-    // The site-wide app, website and per-article ids are described on their own pages.
-    if (/#(app|website|article|webpage|breadcrumb|faq|film|calculator|glossary)$/.test(id)) continue;
+    if (/#(app|website|article)$/.test(id)) {
+      graph.references.push({ file, id });
+      continue;
+    }
     check(definedIds.has(id), file, source, 0, `JSON-LD references ${id} but doesn't describe it on this page`);
   }
 
@@ -836,8 +845,14 @@ function validateSitemap(htmlFiles) {
   const listed = [...source.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => ({ url: match[1].trim(), index: match.index }));
   const listedUrls = new Set(listed.map(({ url }) => url));
 
+  check(listed.length === listedUrls.size, sitemapFile, source, 0, "duplicate sitemap URL");
+  const routes = new Set(htmlFiles.map(expectedCanonical));
+  const shortText = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
   for (const file of htmlFiles) {
     const url = expectedCanonical(file);
+    if (relativeName(file).startsWith("guides/")) {
+      check(shortText.includes("(" + url + ")"), file, "", 0, "guide missing from llms.txt");
+    }
     const noindex = isNoindex(fs.readFileSync(file, "utf8"));
     if (noindex) {
       check(!listedUrls.has(url), sitemapFile, source, 0, `sitemap.xml lists a noindex page: ${url}`);
@@ -846,8 +861,7 @@ function validateSitemap(htmlFiles) {
     check(listedUrls.has(url), sitemapFile, source, 0, `sitemap.xml is missing ${url}`);
   }
   for (const { url, index } of listed) {
-    const target = url.startsWith(canonicalOrigin) ? findLocalFile(new URL(url).pathname) : null;
-    check(Boolean(target), sitemapFile, source, index, `sitemap.xml lists a URL with no page: ${url}`);
+    check(routes.has(url), sitemapFile, source, index, `sitemap.xml lists a noncanonical URL: ${url}`);
   }
 }
 
@@ -918,7 +932,11 @@ function main() {
   check(htmlFiles.length > 0, path.join(root, "index.html"), "", 0, "no HTML files found");
   check(fs.existsSync(analyticsFile), analyticsFile, "", 0, "scripts/analytics.js is required");
 
-  for (const file of htmlFiles) validateHtml(file, idCache);
+  const graph = { ids: new Set(), references: [] };
+  for (const file of htmlFiles) validateHtml(file, idCache, graph);
+  for (const { file, id } of graph.references) {
+    check(graph.ids.has(id), file, "", 0, `JSON-LD references an undefined entity: ${id}`);
+  }
   for (const file of cssFiles) validateCss(file, idCache);
   if (fs.existsSync(analyticsFile)) validateAnalyticsImplementation(analyticsFile);
   validateSitemap(htmlFiles);

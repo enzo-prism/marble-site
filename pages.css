@@ -105,7 +105,7 @@
   box-shadow: 0 0 0 1px var(--device-edge), 0 30px 60px -30px rgba(0, 0, 0, 0.35);
 }
 @media (max-width: 1068px) {
-  .guide-layout { grid-template-columns: 1fr; gap: 64px; }
+  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 64px; }
   .guide-shot { position: static; }
   .guide-shot .phone-shot { width: 260px; }
 }

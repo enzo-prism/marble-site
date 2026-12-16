@@ -298,4 +298,4 @@ if (require.main === module) {
   if (!check) console.log("Chrome up to date.");
 }
 
-module.exports = { header, footer, run, sectionFor };
+module.exports = { header, footer, run, sectionFor, chromePages };

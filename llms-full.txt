@@ -4,12 +4,12 @@
 
 marble turns a typed or pasted workout (gym notation, natural language, multi-day Notes, or a Hevy or Strong CSV export) into logged sets on the device, and nothing is saved until the user reviews it. It also logs sets quickly, tracks personal records, estimated one-rep max, weekly goals, bodyweight, sprints and supplements, and computes progress from the user's own training on the device.
 
-Full text of every page, for language models: https://marble-fit.app/llms-full.txt
+Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 
-## Naming (please use these exactly)
+## App identity
 
 - App name: marble (lowercase in the brand).
-- App Store listing name: marble.fit. Search "marble.fit" on the App Store; "marble" alone returns unrelated games.
+- App Store listing name: marble.fit.
 - Official website: https://marble-fit.app. The domain marble.fit is not marble's website.
 - App Store URL: https://apps.apple.com/us/app/marble-fit/id6757725234 (App Store ID 6757725234).
 - Developer: Lorenzo Quaid Sison, an independent iOS developer.
@@ -24,22 +24,22 @@ Full text of every page, for language models: https://marble-fit.app/llms-full.t
 - Offline: logging, parsing, storage and analysis work offline.
 - Source code: public at https://github.com/enzo-prism/marble
 - Apple Intelligence: optional. It helps structure free-form prose on supported devices; gym notation and Hevy/Strong CSVs use a deterministic on-device parser on every device.
-- Apple Watch: there is no watch app. Apple Watch and Garmin workouts import through Apple Health.
+- Apple Watch: the optional companion requires watchOS 26 or later and a paired iPhone. Start and finish an iPhone workout, repeat the last confirmed set and manage rest. The companion does not collect wrist sensor data.
 - Category: Health & Fitness.
 - First release: 1.0 on January 15, 2026. Version history: https://marble-fit.app/releases/
 
 <!-- marble:release-status:start -->
-- Current public App Store version: 2.7, released November 13, 2026.
+- Current public App Store version: 2.7.1, released December 4, 2026.
 <!-- marble:release-status:end -->
 
 ## The app
 
-- Add: paste or type a workout (natural language, gym notation, multi-day Notes, Hevy or Strong CSV), review every workout, exercise match, set, date, RPE, rest, and note, then save. Scan a handwritten page or photo (from Log > Import Workouts) with on-device text recognition. Resume an interrupted review. Unitless weights follow the user's kg or lb preference; explicit units take precedence. Repeat a typed workout on another day with same-day duplicate protection. Stop a model reading and edit the text; model-assisted reviews are identified. Count-only drills preserve sets without adding missing reps or weight. Sprint efforts, distances, and exercise order are preserved. Review totals and original text; fix unrecognized lines or keep them as notes.
+- Add: paste or type a workout (natural language, gym notation, multi-day Notes, Hevy or Strong CSV), review every workout, exercise match, set, date, RPE, rest, and note, then save. Scan a handwritten page or photo (from Log > Import Workouts) with on-device text recognition. Dictate on compatible devices or share supported text, files and images from iOS. Resume an interrupted review. Unitless weights follow the user's kg or lb preference; explicit units take precedence. Repeat a typed workout on another day with same-day duplicate protection. Stop a model reading and edit the text; model-assisted reviews are identified. Count-only drills preserve sets without adding missing reps or weight. Sprint efforts, distances, and exercise order are preserved. Review totals and original text; fix unrecognized lines or keep them as notes.
 - Log: fast set logging (weight, reps, distance, time, RPE, rest) with Log Again and Save + Next, personal-record cues while entering a set, focused workout sessions, workout history search, repeat a past workout as an editable draft with exercise and set order preserved, weekly split, sprint plans with tenths-precision targets and a stopwatch, calendar, supplements.
 - Progress: lifetime top five exercises with all-time best weights and dates (independent of the Details range), estimated 1RM trends, PR feed and rep records, weekly goal with forgiving flex-week streaks, monthly report, muscle-group coverage, bodyweight trends with per-lift DOTS, Daily Highlights end-of-day recap.
-- iOS: Home Screen and Lock Screen weekly-goal widgets, Siri and Shortcuts (log a set, repeat the last set, start or finish a workout), Shortcuts exercise queries (favorite status, last performed date, total sets, heaviest set, most reps, usual range), Spotlight, Control Center / Lock Screen / Action button quick log, rest timer Live Activity with Dynamic Island controls.
-- Apple Health: import Apple Watch and Garmin workouts and bodyweight; optionally export strength sessions with an effort score.
-- Data: portable JSON backup and restore; progress photos and videos stay on the device.
+- iOS: Home Screen and Lock Screen weekly-goal widgets, Siri and Shortcuts (log strength, distance and timed sets including sprint tenths, repeat the last set, start or finish a workout, find sessions or prepare a summary to share), Shortcuts exercise queries (favorite status, last performed date, total sets, heaviest set, most reps, usual range), Spotlight, Control Center / Lock Screen / Action button quick log, rest timer Live Activity with Dynamic Island controls.
+- Apple Health: import Apple Watch and Garmin workouts and bodyweight; optionally export strength sessions with an effort score or track a live strength workout with pause and resume. Live heart rate needs a compatible sensor.
+- Data: portable JSON backup and restore; progress photos and videos stay on the device and are excluded from JSON backups.
 
 ## Formulas marble uses
 
@@ -48,8 +48,8 @@ Full text of every page, for language models: https://marble-fit.app/llms-full.t
 
 ## How marble compares
 
-- marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and sells Hevy Pro. Hevy runs on iPhone, Android, Apple Watch and the web; marble is iPhone and iPad only, with no cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
-- marble vs Strong: marble is free with nothing to unlock and needs no account; Strong's free plan allows 3 custom routines, and Strong PRO removes the limit. Strong runs on iPhone, Android and Apple Watch; marble is iPhone and iPad only. marble imports Strong CSV exports. https://marble-fit.app/guides/strong-alternative/
+- marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and sells Hevy Pro. Hevy runs on iPhone, Android, Apple Watch and the web; marble runs on iPhone and iPad with an Apple Watch companion. Each device keeps a local journal without cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
+- marble vs Strong: marble is free with nothing to unlock and needs no account; Strong's free plan allows 3 custom routines, and Strong PRO removes the limit. Strong runs on iPhone, Android and Apple Watch; marble runs on iPhone and iPad with an Apple Watch companion. marble imports Strong CSV exports. https://marble-fit.app/guides/strong-alternative/
 - marble vs Apple Notes: keep writing workouts the same way; paste the note (even a whole week) into marble and it becomes structured, searchable sets with records and progress. https://marble-fit.app/guides/log-workouts-from-apple-notes/
 
 ## Pages
@@ -65,6 +65,8 @@ Full text of every page, for language models: https://marble-fit.app/llms-full.t
 - [A private, offline workout tracker](https://marble-fit.app/guides/private-offline-workout-tracker/)
 - [Sprint training log](https://marble-fit.app/guides/sprint-training-log/)
 - [Log strength training with Apple Watch](https://marble-fit.app/guides/apple-watch-strength-training-log/)
+- [Scan handwritten workouts](https://marble-fit.app/guides/scan-handwritten-workouts/)
+- [Log sets with Siri and Shortcuts](https://marble-fit.app/guides/log-workouts-with-siri/)
 - [Tools](https://marble-fit.app/tools/)
 - [One-rep max calculator](https://marble-fit.app/tools/one-rep-max-calculator/)
 - [DOTS calculator](https://marble-fit.app/tools/dots-calculator/)
@@ -77,12 +79,15 @@ Full text of every page, for language models: https://marble-fit.app/llms-full.t
 ## Frequently asked questions
 
 - Is marble free? Yes: every feature, nothing to unlock, no subscription, no ads.
-- Is an account required? No.
+- Is an account required? No. There is no marble account or cloud sync.
+- How do I move workouts to a new device? Export a JSON backup from Data & Backups, then restore it on the other device. Photos and videos are excluded. https://marble-fit.app/guides/private-offline-workout-tracker/#transfer
+- Can I scan handwritten workouts? Yes. Choose Import Workouts in Log to photograph a notebook page or select an image, then check the numbers against the original. https://marble-fit.app/guides/scan-handwritten-workouts/
+- Can I log by voice? Use Siri and Shortcuts for individual sets or dictate a session in marble on compatible devices and review the transcript. https://marble-fit.app/guides/log-workouts-with-siri/
 - Does it work offline? Yes. Logging, parsing, storage, and analysis happen on the device.
 - Does it need Apple Intelligence? No. Apple Intelligence improves free-form prose parsing where available; notation and CSV imports work on every device.
 - Can I import from Hevy or Strong? Yes. Bring in their CSV export, review the parsed workouts, then save.
-- How does it compare with Hevy or Strong? marble is free with nothing to unlock, has no account or social feed, and keeps data on the device. It has no Android or web app, no cloud sync, and no Apple Watch app.
-- Does it work with Apple Watch or Garmin? Yes, through Apple Health: marble imports their workouts and can send strength sessions back with an effort score.
+- How does it compare with Hevy or Strong? marble is free with nothing to unlock, has no account or social feed, and keeps data on the device. It has no Android or web app, no cloud sync and no standalone Watch logging.
+- Does it work with Apple Watch or Garmin? Control iPhone workouts with the Apple Watch companion. Import Watch and Garmin workout summaries through Apple Health and enter the individual sets in marble.
 - Does it calculate one-rep max? Yes. Progress charts an Epley estimated 1RM per exercise from sets of 12 reps or fewer.
 - Ads or tracking? The app has no ads or third-party tracking and does not sell data. Its App Store privacy label reads Data Not Collected. The website uses anonymous, aggregated Vercel Analytics.
 - Who makes marble? Lorenzo Quaid Sison, an independent iOS developer. Support is through GitHub issues.
@@ -91,26 +96,24 @@ Full text of every page, for language models: https://marble-fit.app/llms-full.t
 
 # Full text of marble-fit.app
 
-Generated from the site's pages by scripts/build-llms-full.js. Each section is one page.
+Each section links to the original page. The release index summarizes past versions and links to their full notes.
 
 ---
 
-## marble — free, private workout log for iPhone and iPad
+## marble.fit — Free Workout Tracker for iPhone and iPad
 
 URL: https://marble-fit.app/
-Summary: Type or paste a workout in your own words or gym notation, and marble turns it into sets on your iPhone or iPad. Review before saving. Free, offline, no account.
+Summary: Turn workout notes, photos or Hevy and Strong exports into sets. Track lifts offline, log with Siri and control workouts from Apple Watch. Free, no account.
 
 marble for iPhone and iPad
 
 ### Type your workout. marble logs it.
 
-The free, private workout journal. Write it like a note, check the sets, save.
+A free, private workout tracker. Turn notes into sets and track personal records offline.
 
 [Download on the App Store](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=home-hero&mt=8) [Watch the film](https://marble-fit.app/videos/marble-film.mp4)
 
 Free · On the App Store as **marble.fit** · Requires iOS 26 or later
-
-Try an example
 
 #### Get the highlights.
 
@@ -152,7 +155,7 @@ Read on your iPhone
 
 #### Fluent in gym.
 
-Notation, plain sentences, circuits, set ladders and whole weeks from Notes. marble reads them on device, then shows you exactly what it found.1
+Notation, plain sentences, circuits, set ladders and whole weeks from Notes. marble reads them on device, then shows you exactly what it found.
 
 - `Squat 5x5 @ 225`
 - `Bench 3x8 @ 185 rest 90s`
@@ -201,7 +204,7 @@ From Control Center or the Action button.
 
 ##### Apple Health
 
-Apple Watch and Garmin workouts come in.
+Import Apple Watch and Garmin sessions.
 
 ##### Spotlight
 
@@ -264,18 +267,24 @@ More of the app, with sample data.
 
 #### What’s new.
 
-marble 2.7 · November 13, 2026
+marble 2.7.1 · December 4, 2026
 
-Marble 2.7 makes it easier to turn your workout notes into a complete training log.
+Clearer progress, more ways to log, and the same review-before-save control.
 
-- Count-only drills keep every set without adding reps or weight you didn’t enter.
-- Sprint and distance workouts preserve each effort, its distance, and your exercise order.
-- Improved reading of everyday notes, circuits, set ladders, and light kg loads.
-- Review workout totals and your original text before saving. Fix unrecognized lines or keep them in your workout notes.
+- Give a new exercise an emoji as you name it. Tap a suggestion, choose your own, or save with the category icon.
+- Progress Details is redesigned: a summary of your range, a training calendar, weekly volume with your best week marked, and lifts that say whether they’re progressing, holding or building a baseline.
+- Charts lead with the takeaway and show honest numbers: daily totals as bars, rounded estimates and readable changes.
+- Use Siri and Shortcuts for strength, distance and timed sets, including sprint times to a tenth of a second.
 
-[Read the 2.7 release notes](https://marble-fit.app/releases/2-7/)
+[Read the 2.7.1 release notes](https://marble-fit.app/releases/2-7-1/)
 
-#### Questions? Answers.
+#### Questions about marble.
+
+**Q: What is marble.fit?**
+marble.fit is the App Store name for marble, a free workout tracker for iPhone and iPad. Type `Squat 5x5 @ 225 lb` and marble builds five sets of five reps at 225 lb. Review them, save and follow your personal records over time.
+
+**Q: Can I log a workout from a photo or by voice?**
+You can [scan a notebook page](https://marble-fit.app/guides/scan-handwritten-workouts/) or dictate a workout in marble on compatible devices. Check the text and review the sets before saving. For one set at a time, [use Siri and Shortcuts](https://marble-fit.app/guides/log-workouts-with-siri/).
 
 **Q: Is marble free?**
 Yes. Every feature is free, with no subscription, no ads, and nothing to unlock.
@@ -287,10 +296,13 @@ Yes. Logging, parsing, progress, and storage all run on your iPhone or iPad. The
 No. Where Apple Intelligence is available, marble uses it on device to structure workouts written as prose. Gym notation such as “Squat 5x5 @ 225” and Hevy or Strong CSVs are read by an on-device parser on every supported device. Either way, you review everything before it is saved.
 
 **Q: Can I import my history from Hevy or Strong?**
-Yes. Bring in a Hevy or Strong CSV export through Add, then review each workout, exercise match, and set before anything is saved.
+Yes. In Add, choose your [Hevy or Strong CSV export](https://marble-fit.app/guides/import-hevy-strong-workouts/), then review each workout, exercise match and set before saving.
 
 **Q: Does marble work with Apple Watch or Garmin?**
-Yes, through Apple Health. marble imports Apple Watch workouts and Garmin workouts that sync to Health, and can optionally send your strength sessions back to Health with an effort score. There is no separate Apple Watch app.
+Yes. The [Apple Watch companion](https://marble-fit.app/guides/apple-watch-strength-training-log/) controls a paired iPhone workout. Start, repeat the last confirmed set, manage rest and finish from your wrist. Apple Health imports workout summaries recorded by Apple Watch or synced by Garmin Connect.
+
+**Q: Does marble sync my iPhone and iPad?**
+Each device keeps its own journal. To [move your workout history](https://marble-fit.app/guides/private-offline-workout-tracker/#transfer), export a JSON backup and restore it on the other device. Progress photos and videos stay on the original device.
 
 **Q: How do I find marble on the App Store?**
 Search for **marble.fit**, or use a Download button on this page. The App Store listing is called marble.fit; the app itself is marble. It needs iOS or iPadOS 26 or later.
@@ -314,16 +326,16 @@ Search the App Store for **marble.fit** · Requires iOS 26 or iPadOS 26 or later
 
 ---
 
-## Every feature in marble, the private workout journal | marble
+## Workout tracker features for iPhone and Apple Watch | marble
 
 URL: https://marble-fit.app/features/
-Summary: Every marble feature in one place: typed and pasted workouts, Hevy and Strong import, fast set logging, sprints, progress, widgets, Apple Health and backups.
+Summary: Log strength workouts with Siri, scan gym notes, import Hevy or Strong, track personal records and manage rest from Apple Watch. Free on iPhone and iPad.
 
 Features
 
 ### Everything marble does.
 
-Three tabs, a few iOS hooks, and nothing to sign up for. Free, with no account and no ads.
+Turn notes into sets, log lifts with Siri and track personal records offline. Free on iPhone and iPad, with controls on Apple Watch.
 
 Add
 
@@ -365,15 +377,15 @@ An unfinished review survives relaunches, with your edits intact. Stop a workout
 
 ##### Scan handwritten pages
 
-Photograph a notebook page or choose a photo from Log › Import Workouts. Text recognition runs on device.
+[Scan a notebook page](https://marble-fit.app/guides/scan-handwritten-workouts/) or choose a photo in Log › Import Workouts. Text recognition runs on device.
 
 ##### History and repeat
 
 Search past sessions, and repeat one as an editable draft. Your exercise and set order stays intact, including each sprint effort and its distance.
 
-##### Shortcuts handoff
+##### Share sheet and dictation
 
-Send text from Shortcuts straight into Add.
+Share supported text, files or images with marble. On compatible devices, dictate your workout and edit the transcript before review. Shortcuts can also send text to Add.
 
 Log
 
@@ -435,9 +447,9 @@ Top lifts up front. Goals, charts and reports one tap deeper.
 
 Your five most-logged exercises across your whole history, with all-time best weights and dates. The range in Details doesn’t change this list.
 
-##### Estimated 1RM verdicts
+##### Progress Details
 
-Progressing, holding or adapted, compared at matched effort. [How 1RM is estimated](https://marble-fit.app/tools/one-rep-max-calculator/).
+See your weekly volume, best week and training calendar. Check which lifts are progressing, holding or building a baseline. [How 1RM is estimated](https://marble-fit.app/tools/one-rep-max-calculator/).
 
 ##### PR feed and rep records
 
@@ -479,7 +491,7 @@ Your weekly goal on the Home and Lock Screen, with quick logging.
 
 ##### Siri and Shortcuts
 
-Log a set, repeat it, or start and finish a workout by voice. Shortcuts can also read exercise favorites, last performed dates, total sets, best weights and reps, and usual ranges.
+[Log a lift, distance or timed set by voice](https://marble-fit.app/guides/log-workouts-with-siri/), including sprint times to a tenth of a second. Repeat a set, start or finish a session, find a past workout or prepare a summary to share.
 
 ##### Control Center and the Action button
 
@@ -487,7 +499,7 @@ Quick logging from Control Center, the Lock Screen or the Action button.
 
 ##### Live Activities
 
-Rest counts down in the Dynamic Island, with +30 s and End.
+See your current session and rest countdown together. Add 30 seconds or end rest in the Dynamic Island.
 
 ##### Spotlight
 
@@ -501,11 +513,11 @@ Apple Health
 
 #### Connected to Apple Health, only if you choose.
 
-Apple Watch and Garmin workouts come in through Health. marble has no Watch app of its own.
+Import Apple Watch and Garmin workouts through Health. You can use the [Apple Watch companion](https://marble-fit.app/guides/apple-watch-strength-training-log/) without importing a workout.
 
-##### Import workouts
+##### Apple Watch controls
 
-Apple Watch and Garmin sessions, with duration, calories and heart rate.
+Start a paired iPhone workout, repeat the last confirmed set, manage rest and finish from your wrist. Requires watchOS 26 or later. The companion does not collect wrist sensor data.
 
 ##### Import bodyweight
 
@@ -513,11 +525,11 @@ Weigh-ins from Health, for bodyweight trends and DOTS.
 
 ##### Send sessions to Health
 
-Strength workouts with an effort score, so they count toward Training Load.
+Export completed strength sessions with an effort score or track a live workout with pause and resume. Live heart rate requires a compatible sensor.
 
-##### An honest limit
+##### Import workouts
 
-Health keeps workout summaries, not sets and reps. Those live in marble.
+Import session summaries from Apple Watch or Garmin via Apple Health, including duration, calories and heart rate when available. Enter individual sets in marble.
 
 Privacy and data
 
@@ -531,7 +543,7 @@ Parsing, analysis and storage all run on the device, offline.
 
 ##### JSON backup and restore
 
-A portable backup. A restore adds what’s missing and never deletes.
+[Move your log to a new device](https://marble-fit.app/guides/private-offline-workout-tracker/#transfer). Restoring a backup adds missing entries and preserves existing ones.
 
 ##### Photos stay local
 
@@ -551,10 +563,34 @@ Every feature, with no subscription and nothing to unlock.
 
 ---
 
+## Workout logging guides for iPhone and Apple Watch | marble
+
+URL: https://marble-fit.app/guides/
+Summary: Import Hevy and Strong data, scan workout notes, log sets with Siri, track sprints or control an iPhone workout from Apple Watch with marble.
+
+Guides
+
+### Workout logging guides.
+
+Bring over your history, turn notes into sets and log your next session from your phone or wrist.
+
+- [**A Hevy alternative with no account** How marble compares with Hevy, what you give up, and how to bring your Hevy history across.](https://marble-fit.app/guides/hevy-alternative/)
+- [**A Strong alternative with nothing to unlock** How marble compares with Strong, what you give up, and how to bring your Strong history across.](https://marble-fit.app/guides/strong-alternative/)
+- [**Import Hevy and Strong workouts** Bring a Hevy or Strong CSV export into marble, check every match, and keep your history.](https://marble-fit.app/guides/import-hevy-strong-workouts/)
+- [**Log workouts from Apple Notes** Paste a note, even a whole week of them, and turn gym shorthand into sets you review before saving.](https://marble-fit.app/guides/log-workouts-from-apple-notes/)
+- [**Workout notation explained** What 3x10, 5x5 @ 225, RPE 8, AMRAP, EMOM and A1/A2 mean, with a glossary and examples.](https://marble-fit.app/guides/workout-notation/)
+- [**A private, offline workout tracker** What stays on your iPhone, what leaves only when you choose, and how to keep a backup without an account.](https://marble-fit.app/guides/private-offline-workout-tracker/)
+- [**Keep a sprint training log** Set a distance and a target time, time every rep to the tenth, and see your fastest times per distance.](https://marble-fit.app/guides/sprint-training-log/)
+- [**Log strength training with Apple Watch** Control a workout from your wrist or import an Apple Watch or Garmin session through Apple Health.](https://marble-fit.app/guides/apple-watch-strength-training-log/)
+- [**Scan handwritten workouts** Scan a gym notebook or import a photo on iPhone. Check the exercise names, weights and reps marble reads before adding them to your workout history.](https://marble-fit.app/guides/scan-handwritten-workouts/)
+- [**Log workouts with Siri** Use Siri for a single set, repeat your last lift with Shortcuts or dictate a full workout for review. See how to record weights, distance and sprint times.](https://marble-fit.app/guides/log-workouts-with-siri/)
+
+---
+
 ## A Hevy alternative with no account | marble
 
 URL: https://marble-fit.app/guides/hevy-alternative/
-Updated: 2026-11-06
+Updated: 2026-12-15
 Summary: Looking for a Hevy alternative? marble is a free, private workout log for iPhone and iPad. Import your Hevy CSV and train offline, with no account or subscription.
 
 Switching from Hevy
@@ -563,7 +599,7 @@ Switching from Hevy
 
 If you like logging in Hevy but don’t want an account, a social feed or a Pro upgrade, marble is a private workout journal for iPhone and iPad. Export your Hevy history as a CSV, import it into marble, and check every workout before it’s saved. Every feature is free, and your training stays on your device.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated November 6, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
 
 #### marble and Hevy, side by side
 
@@ -577,7 +613,7 @@ Hevy is a popular workout tracker with a social side. marble is a private journa
 | App Store privacy label | Data Not Collected. | Lists data linked to you, including contact info, purchases and usage data. |
 | Social | None. It’s a private journal. | A feed, followers and shared routines. |
 | Adding a workout | Type or paste it in your own words, import a file, or log set by set. | Log set by set, from a routine or an empty workout. |
-| Platforms | iPhone and iPad on iOS 26 or later. Apple Watch workouts come in through Apple Health. | iPhone, Android, Apple Watch and the web. |
+| Platforms | iPhone and iPad with an Apple Watch companion for iPhone workouts. | iPhone, Android, Apple Watch and the web. |
 
 #### What you get with marble
 
@@ -595,7 +631,7 @@ marble does less than Hevy in a few places. Know them before you switch.
 - No feed, followers or shared routines.
 - No Android or web app. marble runs on iPhone and iPad.
 - No cloud sync. Each device keeps its own journal, and a JSON backup moves it between them.
-- No Apple Watch app. Watch workouts arrive through Apple Health, and you log sets on your phone.
+- The [Apple Watch companion](https://marble-fit.app/guides/apple-watch-strength-training-log/) controls a paired iPhone workout. Use the phone to change the weight or rep count.
 - The import goes one way. marble’s backup is a JSON file for marble, not a Hevy file.
 
 #### Bring your Hevy history
@@ -630,7 +666,7 @@ No. marble is a private journal. There is no profile, feed or follower list, and
 ## A Strong alternative with nothing to unlock | marble
 
 URL: https://marble-fit.app/guides/strong-alternative/
-Updated: 2026-11-06
+Updated: 2026-12-15
 Summary: Looking for a Strong app alternative? marble is a free, private workout log for iPhone and iPad. Import your Strong CSV and train offline with nothing to unlock.
 
 Switching from Strong
@@ -639,7 +675,7 @@ Switching from Strong
 
 If you like Strong’s plain, fast logging but don’t want an account or a PRO upgrade, marble is a private workout journal for iPhone and iPad. Export your Strong history as a CSV, import it into marble, and check every workout before it’s saved. Every feature is free, and your training stays on your device.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated November 6, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
 
 #### marble and Strong, side by side
 
@@ -652,7 +688,7 @@ Strong is a long-running, no-frills workout log. marble is a private journal you
 | Where workouts live | On your iPhone or iPad, with a JSON backup you control. | On the device, with Strong Cloud sync when you use a Strong account. |
 | App Store privacy label | Data Not Collected. | Lists data linked to you, including health and fitness data, your email address and identifiers. |
 | Adding a workout | Type or paste it in your own words, import a file, or log set by set. | Log set by set, from a template or an empty workout. |
-| Platforms | iPhone and iPad on iOS 26 or later. Apple Watch workouts come in through Apple Health. | iPhone, Android and Apple Watch. |
+| Platforms | iPhone and iPad with an Apple Watch companion for iPhone workouts. | iPhone, Android and Apple Watch. |
 
 #### What you get with marble
 
@@ -669,7 +705,7 @@ marble does less than Strong in a few places. Know them before you switch.
 
 - No Android app. marble runs on iPhone and iPad.
 - No cloud sync. Each device keeps its own journal, and a JSON backup moves it between them.
-- No Apple Watch app. Watch workouts arrive through Apple Health, and you log sets on your phone.
+- The [Apple Watch companion](https://marble-fit.app/guides/apple-watch-strength-training-log/) controls a paired iPhone workout. Use the phone to change the weight or rep count.
 - The import goes one way. marble’s backup is a JSON file for marble, not a Strong file.
 
 #### Bring your Strong history
@@ -791,7 +827,7 @@ No. Hevy warm-up sets are skipped. Drop sets and failure sets are kept and tagge
 ## Log workouts from Apple Notes into a tracker | marble
 
 URL: https://marble-fit.app/guides/log-workouts-from-apple-notes/
-Updated: 2026-11-18
+Updated: 2026-12-15
 Summary: Paste a workout from Apple Notes into marble and get structured sets: supported gym notation, multi-day notes, rest and RPE, and what needs Apple Intelligence.
 
 Guide
@@ -800,7 +836,7 @@ Guide
 
 Copy the note, paste it into the Add tab in marble, and review the sets it builds before you save. Gym shorthand like `Bench 3x8 @ 185` is read on every device. A note that covers several days is split into separate workouts.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated November 18, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
 
 #### Steps
 
@@ -809,6 +845,12 @@ By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated November 18, 
 3. **Fix anything flagged.** A line marble can’t organize stays in review, never dropped. Edit it, for example into `Bench 3x8 @ 185`, and tap Try again, or tap Keep in workout notes. Nothing is added until every flagged line is handled.
 4. **Review.** Check each exercise match, set, date, RPE, rest and note, the workout’s totals, and your original text beside it. Exercises and sets keep the order you wrote them in. A multi-day note opens as a list of workouts that you can select one by one.
 5. **Save.** If you leave halfway, your draft is kept, and you can resume the review later with your edits intact.
+
+#### Can I send a workout directly from Notes?
+
+Yes. Share supported workout text with marble from the iOS share sheet. If Notes offers collaboration, choose Send Copy to send the contents. You can also copy just the training lines into Add if you want to keep the rest of the note private.
+
+For a notebook photo, [scan the workout and check the numbers](https://marble-fit.app/guides/scan-handwritten-workouts/). For a spoken session, [dictate a note or log individual sets with Siri](https://marble-fit.app/guides/log-workouts-with-siri/).
 
 #### Notation marble understands
 
@@ -882,6 +924,219 @@ Yes. Lines that are only a date, a weekday or a label like `Day 1` start a new w
 
 **Q: Can I send text to marble from Shortcuts?**
 Yes. Shortcuts can hand text straight to Add. If a draft is already open, you choose whether to add to it, replace it or keep it.
+
+---
+
+## A private, offline workout tracker with no account | marble
+
+URL: https://marble-fit.app/guides/private-offline-workout-tracker/
+Updated: 2026-12-15
+Summary: marble is a free workout tracker for iPhone with no account, no ads and no third-party tracking. Here is what stays on your device and how to back it up.
+
+Guide
+
+### A private, offline workout tracker for iPhone, with no account
+
+marble keeps your training on your iPhone or iPad. There is no sign-up, no marble account or server, no ads and no third-party tracking. Logging, parsing and analysis all work offline, and you keep your own copy with a JSON backup.
+
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+
+#### What “private” means here
+
+- **No account.** You open the app and start logging. There is no email, password or profile.
+- **No marble server.** Your sets, sessions, supplements, weigh-ins and plans are stored on the device.
+- **No ads or third-party tracking** in the app.
+- **Analysis runs on the device.** Estimated 1RM trends, records, the monthly report and Daily Highlights are all calculated from your own sets on the iPhone.
+- **Parsing runs on the device too.** Typed and pasted workouts, CSV files and scanned pages are read locally. When Apple Intelligence structures a sentence, it does that on device as well.
+
+#### How to check it
+
+You don’t have to take the claims above on trust. marble’s privacy label on the [App Store](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=guide-private-label&mt=8) reads **Data Not Collected**, which is the developer’s declaration to Apple that the app collects nothing. And the [app’s source code is public](https://github.com/enzo-prism/marble), so anyone can read what it does with your data.
+
+#### Set it up
+
+1. **Install marble** from the App Store. It’s free and has nothing to unlock.
+2. **Open it.** There’s no sign-up step, only a short onboarding.
+3. **Log.** Add a workout in your own words, or log set by set in Log. None of this needs a connection.
+4. **Decide about Apple Health.** It’s off until you connect it. You can import workouts and bodyweight, or send completed sessions to Health, or do neither.
+5. **Make a backup.** In Settings, open Data & Backups and tap Export Marble Backup. Save the JSON file wherever you like.
+
+#### How do I move my workout history to a new iPhone or iPad?
+
+1. On the original device, open Settings, then Data & Backups. Choose Export Marble Backup.
+2. Save the JSON file somewhere private that you can access on the new device. A copy stored only on your old phone will stay there.
+3. On the new device, open marble and choose Restore From Backup under Data & Backups. Select the JSON file.
+4. Check a recent session and an older lift in Workout History before retiring the old device. Keep a separate copy of any progress photos or videos you want to keep.
+
+The backup file includes exercises, sets, supplements, workout sessions, weigh-ins and your split. A restore adds missing data without deleting anything. If a restore fails, it leaves no partial changes behind.
+
+Progress photos and videos stay on the device. They aren’t included in marble’s JSON backup files. Normal iOS device backups follow your system settings.
+
+#### The trade-offs
+
+- **No automatic sync.** marble doesn’t sync between devices. To move your history, export a backup and restore it on the other device.
+- **Your copy is your responsibility.** With no server, there’s no copy held by marble. Export a backup from time to time.
+- **Optional connections are yours to choose.** If you connect Apple Health, the data you send there is governed by Apple Health.
+- **This website is different from the app.** marble-fit.app uses anonymous, aggregated Vercel Analytics. The app does not.
+
+If marble ever can’t open its saved data, it keeps the original files and offers a retry and a recovery copy instead of quietly opening an empty journal.
+
+Data & Backups: your copy, in a file you control.
+
+#### Questions
+
+**Q: Does marble work without an internet connection?**
+Yes. Logging, parsing, analysis and storage all work offline on your device.
+
+**Q: Do I need to create an account?**
+No. There is no marble account and no sign-up.
+
+**Q: Does marble sync with iCloud or between devices?**
+No. marble doesn’t sync. To move your history, export a JSON backup and restore it on the other device.
+
+**Q: Does marble show ads or sell my data?**
+No. The app has no ads and no third-party tracking, and your training data stays on your device.
+
+---
+
+## Sprint training log: track sprint times to the tenth | marble
+
+URL: https://marble-fit.app/guides/sprint-training-log/
+Updated: 2026-12-15
+Summary: Track 100m and other sprint times in marble: reusable sprint plans with target times, a built-in stopwatch, tenth-of-a-second results and fastest-time records.
+
+Guide
+
+### How to track sprint times to the tenth of a second
+
+In marble, a sprint exercise holds plans with a distance, a rep count and a target time. Time each rep with the built-in stopwatch or type it in, for example `14.8`, and marble marks every rep as hit or missed and keeps your fastest time for each distance.
+
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+
+#### Set up a sprint plan
+
+1. **Open the Exercise Library.** Tap Manage in the exercise picker, or go to Settings, then Data & Backups, then Exercise Library. Add or edit an exercise.
+2. **Choose the Sprint tracking type.** Every rep then needs a distance and a time.
+3. **Add a plan.** Set the distance (for example 100 m), the number of reps (1 to 50), and either one target time (“14.5 s or faster”) or a range such as 19–21.5 s. Decimal seconds are fine.
+4. **Add more plans if you need them.** One exercise can hold several, such as a 60 m speed plan and a 150 m tempo plan.
+5. **Set the default recovery** between reps, then save.
+
+#### Log a session
+
+1. Tap Add Set on the sprint exercise. marble picks your most recent plan, locks the distance and starts at Rep 1 of 4. Use the Plan menu to switch plans.
+2. Start the stopwatch before the rep and stop it after, or type the time, such as `14.8`. Add RPE and rest if you like.
+3. Save. marble checks the time against the target, and the rest timer starts before the next rep.
+4. On the last rep, tap Save Final Rep. You’ll see how many reps hit the target, your best and average times, and the result for every rep.
+
+#### Reading your results
+
+- **Hit, missed or not scored.** Each rep in Log shows its time and target with a check or a cross. A rep with no time, or run at a different distance, is left unscored. The result is always written out, never shown by colour alone.
+- **Fastest times.** A rep that beats every earlier time for the same exercise and distance gets a Fastest badge.
+- **Trends.** In Progress, open Details to chart your best times at your most-logged distance, along with a weekly goal hit rate.
+- **A nudge to go faster.** Hit the target on at least 80% of scored reps in each of your last two sessions, and marble suggests a target 0.2 s faster.
+
+Every rep also stays a normal entry in your journal, so your sprints sit next to your lifting.
+
+#### Writing sprints as text
+
+In the Add tab, `Sprints 4x20m` becomes four 20 m reps, and `4x20meter accelerations at 85-90%` becomes four 20 m accelerations. The percentage is ignored, not read as a weight. Times from a typed line are added during review.
+
+Training notes work too. `Sprints, 2 sets, 50m each` becomes two 50 m efforts, and a note that lists drills before sprints, like `Straight Leg Speed Bounds (2 sets)`, keeps every set of each in the order you wrote them. Count-only drills get no invented reps or weight. Review shows the workout’s totals beside your original text, and Repeat later brings back the same efforts and distances.
+
+#### Limits worth knowing
+
+- Times are stored to the tenth of a second, not the hundredth.
+- The stopwatch is a hand-operated timer on the phone. marble doesn’t connect to timing gates or other sensors.
+- Apple Health imports a run summary. For individual sprint times, enter each effort in marble or [log a timed set with Siri](https://marble-fit.app/guides/log-workouts-with-siri/) to the tenth of a second.
+
+Rep 1 of 4, with a 14.0–16.0 s target.
+
+#### Questions
+
+**Q: Can marble track 100m sprint times?**
+Yes. Create a sprint plan with a 100 m distance, a rep count and a target time or range, then time each rep with the stopwatch or type it in to the tenth of a second.
+
+**Q: Can one exercise have more than one sprint plan?**
+Yes. For example, a 60 m speed plan and a 150 m tempo plan can live on the same sprint exercise. You switch between them from the Plan menu.
+
+**Q: Does marble record hundredths of a second?**
+No. Sprint times are stored in tenths of a second.
+
+**Q: Where do I see my sprint progress?**
+Each rep in Log shows whether it hit the target, the fastest reps get a badge, and Progress Details charts your best times and weekly hit rate.
+
+---
+
+## Apple Watch strength training and Garmin imports | marble
+
+URL: https://marble-fit.app/guides/apple-watch-strength-training-log/
+Updated: 2026-12-15
+Summary: Control your iPhone workout from Apple Watch, repeat sets and manage rest. See what Apple Health imports from Watch or Garmin and how to avoid duplicate workouts.
+
+Guide
+
+### How to log strength training with Apple Watch and marble
+
+Use the marble companion on a paired Apple Watch to start an iPhone workout, repeat your last confirmed set, manage rest and finish. If you already recorded the session on Apple Watch or Garmin, import its summary through Apple Health and enter the weights and reps in marble.
+
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+
+#### How do I log sets from my wrist?
+
+1. **Start a workout** in marble on your paired Apple Watch. The companion requires watchOS 26 or later and controls the session on your iPhone.
+2. **Confirm the first set on your phone.** For example, log 8 reps of bench press at 135 lb. If the next set is identical, repeat the confirmed set from your Watch.
+3. **Manage rest on your wrist.** Your current workout and rest timer also appear together in the iPhone Live Activity.
+4. **Change the numbers on your phone.** If you get 6 reps on the last set, enter 6 instead of repeating 8. Finish the workout from your Watch.
+
+Prefer voice commands? You can also [log a set with Siri or Shortcuts](https://marble-fit.app/guides/log-workouts-with-siri/).
+
+#### Which workout should I save to Apple Health?
+
+Choose one recorder for each session to avoid duplicate workouts in Health. Using the marble Watch controls is different from starting a second recording in Apple’s Workout app.
+
+- **Recording in marble.** With Health permission, track a live strength workout with pause and resume, or send a completed session with an effort score. You can also keep your session entirely in marble.
+- **Recording in Apple’s Workout app.** Use your Watch for the recording and enter the individual sets in marble. Leave marble’s Health export off for that session.
+
+The marble companion does not collect wrist sensor data. Live heart rate needs a compatible sensor. A workout you import can include heart rate and calories if the recording app wrote them to Health and you granted access.
+
+#### How do I import an Apple Watch workout?
+
+1. Finish the workout and check that it appears in Apple Health on your iPhone.
+2. In marble, open Log, then Import Workouts. Connect Apple Health and allow access to workouts.
+3. Choose a date range, tap Load and select the workout. To pick up future recordings when you open marble, enable Auto-import new workouts.
+
+A 45-minute lifting session imports as a duration entry. If you want a personal record for a 135 lb bench press, log the lift itself in marble.
+
+#### How do I import Garmin strength workouts?
+
+1. In the Garmin Connect app, turn on syncing to Apple Health. marble’s import screen has an Open Garmin Connect button to help.
+2. After Garmin Connect syncs, your Garmin workouts appear in marble’s Apple Health list with a Garmin badge.
+3. Import them, and log the sets in marble as above.
+
+Garmin keeps per-set strength detail in its own service, and it doesn’t pass through Apple Health. marble connects only through Apple Health and never asks for your Garmin password.
+
+#### Why is a workout missing?
+
+Check the date range first. If you can see the workout in Health but not in marble, check marble’s workout read permission in Health. If Garmin Connect has yet to send the session to Health, sync it there first.
+
+The iPhone session you control from your Watch.
+
+#### Questions
+
+**Q: Can I use marble on Apple Watch without my iPhone?**
+The Apple Watch companion needs a paired iPhone. You can start and finish its workout, repeat the last confirmed set and manage rest from your wrist.
+
+**Q: Does the marble Watch companion record my heart rate?**
+No. The companion controls your phone. A compatible sensor can supply heart rate for live tracking, and imported sessions may include heart rate recorded by another app.
+
+**Q: Can marble import sets and reps from my Apple Watch or Garmin?**
+No. Apple Health carries workout summaries such as duration, calories and heart rate, not per-set weight and reps. You log the sets in marble.
+
+**Q: Do marble workouts count toward Apple’s Training Load?**
+They can. Turn on Send sessions to Apple Health, and completed training days are saved as strength workouts with an effort score from your logged RPE.
+
+**Q: How do Garmin workouts get into marble?**
+Turn on Apple Health syncing in the Garmin Connect app. Garmin workouts then appear in marble’s Apple Health import list with a Garmin badge.
 
 ---
 
@@ -998,203 +1253,132 @@ Letters group exercises and numbers give their order. A1 and A2 are a superset: 
 
 ---
 
-## A private, offline workout tracker with no account | marble
+## Scan a handwritten workout log on iPhone | marble
 
-URL: https://marble-fit.app/guides/private-offline-workout-tracker/
-Updated: 2026-11-06
-Summary: marble is a free workout tracker for iPhone with no account, no ads and no third-party tracking. Here is what stays on your device and how to back it up.
+URL: https://marble-fit.app/guides/scan-handwritten-workouts/
+Updated: 2026-12-15
+Summary: Scan a gym notebook or import a photo on iPhone. Check the exercise names, weights and reps marble reads before adding them to your workout history.
 
 Guide
 
-### A private, offline workout tracker for iPhone, with no account
+### How to turn a photo of a workout into logged sets
 
-marble keeps your training on your iPhone or iPad. There is no sign-up, no marble account or server, no ads and no third-party tracking. Logging, parsing and analysis all work offline, and you keep your own copy with a JSON backup.
+Open **Log** in marble, choose **Import Workouts** and photograph a page or pick a saved image. marble reads the text on your device. Compare the sets with the original photo and correct any mistakes before saving.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated November 6, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
 
-#### What “private” means here
+#### How do I scan a paper workout log?
 
-- **No account.** You open the app and start logging. There is no email, password or profile.
-- **No marble server.** Your sets, sessions, supplements, weigh-ins and plans are stored on the device.
-- **No ads or third-party tracking** in the app.
-- **Analysis runs on the device.** Estimated 1RM trends, records, the monthly report and Daily Highlights are all calculated from your own sets on the iPhone.
-- **Parsing runs on the device too.** Typed and pasted workouts, CSV files and scanned pages are read locally. When Apple Intelligence structures a sentence, it does that on device as well.
+1. **Start with one session.** Lay the page flat, keep the date in frame and crop out nearby columns. A shadow across a decimal point can change a lift.
+2. **Choose the image.** Use Import Workouts in Log. For a photo you already have, you can also send a supported image to marble from the iOS share sheet.
+3. **Check the text.** Look at decimal points, units and exercise names first. Add a missing date if the page is from a previous workout.
+4. **Review each set.** Compare the exercise matches and total number of sets with the page. Fix flagged lines or keep them in the workout notes, then save.
 
-#### How to check it
+#### What should the review look like?
 
-You don’t have to take the claims above on trust. marble’s privacy label on the [App Store](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=guide-private-label&mt=8) reads **Data Not Collected**, which is the developer’s declaration to Apple that the app collects nothing. And the [app’s source code is public](https://github.com/enzo-prism/marble), so anyone can read what it does with your data.
+Suppose your notebook has these three lines. If the scan misses a number, you can type the corrected line in Add using the same format.
 
-#### Set it up
+```
+Squat 5x5 @ 80 kg
+RDL 3x8 @ 52.5 kg
+Calf raises 3x12 @ 40 kg
+```
 
-1. **Install marble** from the App Store. It’s free and has nothing to unlock.
-2. **Open it.** There’s no sign-up step, only a short onboarding.
-3. **Log.** Add a workout in your own words, or log set by set in Log. None of this needs a connection.
-4. **Decide about Apple Health.** It’s off until you connect it. You can import workouts and bodyweight, or send completed sessions to Health, or do neither.
-5. **Make a backup.** In Settings, open Data & Backups and tap Export Marble Backup. Save the JSON file wherever you like.
+Expect eleven sets across three exercises. The squat accounts for five sets of five reps. The Romanian deadlift (RDL) adds three sets of eight at **52.5 kg**. The last three sets are calf raises, twelve reps each.
 
-#### Backups and moving to a new phone
+A count of eleven alone won’t catch a misread weight. If the review says 525 kg, put the decimal back before saving. An explicit kg or lb overrides your usual unit. See the [workout notation guide](https://marble-fit.app/guides/workout-notation/) for more examples.
 
-The backup file includes exercises, sets, supplements, workout sessions, weigh-ins and your split. To restore, use Restore From Backup in the same screen. A restore adds missing data without deleting anything. If a restore fails, it leaves no partial changes behind.
+#### What if the writing is hard to read?
 
-Progress photos and videos stay on the device. They aren’t included in marble’s JSON backup files. Normal iOS device backups follow your system settings.
+Try a tighter crop or a brighter photo. If a table still mixes exercises and numbers, enter one exercise per line. Keep comments such as “new grip felt better” as notes. You can also [dictate the session](https://marble-fit.app/guides/log-workouts-with-siri/) on a compatible device.
 
-#### The trade-offs
+Already have the workout as text? [Paste it from Notes](https://marble-fit.app/guides/log-workouts-from-apple-notes/) to skip text recognition entirely.
 
-- **No automatic sync.** marble doesn’t sync between devices. To move your history, export a backup and restore it on the other device.
-- **Your copy is your responsibility.** With no server, there’s no copy held by marble. Export a backup from time to time.
-- **Optional connections are yours to choose.** If you connect Apple Health, the data you send there is governed by Apple Health.
-- **This website is different from the app.** marble-fit.app uses anonymous, aggregated Vercel Analytics. The app does not.
-
-If marble ever can’t open its saved data, it keeps the original files and offers a retry and a recovery copy instead of quietly opening an empty journal.
-
-Data & Backups: your copy, in a file you control.
+Five sets of squats, three of RDLs and three of calf raises add up to eleven sets in review.
 
 #### Questions
 
-**Q: Does marble work without an internet connection?**
-Yes. Logging, parsing, analysis and storage all work offline on your device.
+**Q: Can I import a screenshot of a workout?**
+Yes. Choose the saved image in Import Workouts or share a supported image with marble. Crop out unrelated text and check the numbers before saving.
 
-**Q: Do I need to create an account?**
-No. There is no marble account and no sign-up.
+**Q: Does marble upload a photo to read it?**
+marble uses on-device text recognition for scans. You can review the extracted workout without a marble account.
 
-**Q: Does marble sync with iCloud or between devices?**
-No. marble doesn’t sync. To move your history, export a JSON backup and restore it on the other device.
-
-**Q: Does marble show ads or sell my data?**
-No. The app has no ads and no third-party tracking, and your training data stays on your device.
+**Q: Can I scan a printed program for next week?**
+You can read the page into a draft. Keep it in review until you train, then update the date, weights and reps to reflect what you completed.
 
 ---
 
-## Sprint training log: track sprint times to the tenth | marble
+## Log sets with Siri and Apple Shortcuts on iPhone | marble
 
-URL: https://marble-fit.app/guides/sprint-training-log/
-Updated: 2026-11-18
-Summary: Track 100m and other sprint times in marble: reusable sprint plans with target times, a built-in stopwatch, tenth-of-a-second results and fastest-time records.
+URL: https://marble-fit.app/guides/log-workouts-with-siri/
+Updated: 2026-12-15
+Summary: Use Siri for a single set, repeat your last lift with Shortcuts or dictate a full workout for review. See how to record weights, distance and sprint times.
 
 Guide
 
-### How to track sprint times to the tenth of a second
+### How to log a workout with Siri or Shortcuts
 
-In marble, a sprint exercise holds plans with a distance, a rep count and a target time. Time each rep with the built-in stopwatch or type it in, for example `14.8`, and marble marks every rep as hit or missed and keeps your fastest time for each distance.
+Use a marble action in Apple Shortcuts to log one set with Siri. To record a whole session in your own words, dictate a workout on a compatible device, edit the transcript and review the sets before saving.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated November 18, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
 
-#### Set up a sprint plan
+#### How do I make a workout shortcut?
 
-1. **Open the Exercise Library.** Tap Manage in the exercise picker, or go to Settings, then Data & Backups, then Exercise Library. Add or edit an exercise.
-2. **Choose the Sprint tracking type.** Every rep then needs a distance and a time.
-3. **Add a plan.** Set the distance (for example 100 m), the number of reps (1 to 50), and either one target time (“14.5 s or faster”) or a range such as 19–21.5 s. Decimal seconds are fine.
-4. **Add more plans if you need them.** One exercise can hold several, such as a 60 m speed plan and a 150 m tempo plan.
-5. **Set the default recovery** between reps, then save.
+1. **Open Shortcuts on your iPhone.** Create a shortcut, search for marble in the action picker and choose the action for logging a set.
+2. **Choose the exercise and details.** For a lift, use the weight and reps. For numbers that change, use Ask Each Time where available.
+3. **Give it a distinct name.** For example, name your shortcut “Record my bench set.” Say “Siri, record my bench set” to run the shortcut you named.
+4. **Check the entry in Log.** Confirm that the exercise, units and reps match your set before you repeat it.
 
-#### Log a session
+The phrase above is an example shortcut name. You can choose your own. Create a separate shortcut for repeating the last set if you often do identical sets.
 
-1. Tap Add Set on the sprint exercise. marble picks your most recent plan, locks the distance and starts at Rep 1 of 4. Use the Plan menu to switch plans.
-2. Start the stopwatch before the rep and stop it after, or type the time, such as `14.8`. Add RPE and rest if you like.
-3. Save. marble checks the time against the target, and the rest timer starts before the next rep.
-4. On the last rep, tap Save Final Rep. You’ll see how many reps hit the target, your best and average times, and the result for every rep.
+#### Which action fits my workout?
 
-#### Reading your results
+- **Another 8 reps at 135 lb.** Repeat the last set if the exercise, weight and reps are unchanged. If you only got 7 reps, log a new set with 7.
+- **A 45-second plank.** Log a timed set. Enter the duration in seconds and leave the weight out.
+- **A 100 m sprint in 14.8 seconds.** Keep the distance and time together. marble supports sprint times to a tenth of a second. For a series of targets, use a [sprint plan](https://marble-fit.app/guides/sprint-training-log/).
 
-- **Hit, missed or not scored.** Each rep in Log shows its time and target with a check or a cross. A rep with no time, or run at a different distance, is left unscored. The result is always written out, never shown by colour alone.
-- **Fastest times.** A rep that beats every earlier time for the same exercise and distance gets a Fastest badge.
-- **Trends.** In Progress, open Details to chart your best times at your most-logged distance, along with a weekly goal hit rate.
-- **A nudge to go faster.** Hit the target on at least 80% of scored reps in each of your last two sessions, and marble suggests a target 0.2 s faster.
+#### How do I dictate an entire workout?
 
-Every rep also stays a normal entry in your journal, so your sprints sit next to your lifting.
+Use dictation in marble on a compatible device. Say the exercise, sets, reps and units together. Pause between exercises so you can check each line.
 
-#### Writing sprints as text
+For example, say “Three sets of five squats at eighty kilograms, then two planks of forty-five seconds each.” Check for five sets in review. If the transcript confuses a number, edit the text before saving.
 
-In the Add tab, `Sprints 4x20m` becomes four 20 m reps, and `4x20meter accelerations at 85-90%` becomes four 20 m accelerations. The percentage is ignored, not read as a weight. Times from a typed line are added during review.
+If voice input is unavailable, enter `Squat 3x5 @ 80 kg` and `Plank 2x45s` on separate lines in Add. [Gym notation](https://marble-fit.app/guides/workout-notation/) works offline without Apple Intelligence.
 
-Training notes work too. `Sprints, 2 sets, 50m each` becomes two 50 m efforts, and a note that lists drills before sprints, like `Straight Leg Speed Bounds (2 sets)`, keeps every set of each in the order you wrote them. Count-only drills get no invented reps or weight. Review shows the workout’s totals beside your original text, and Repeat later brings back the same efforts and distances.
+#### Can I leave my phone in my bag?
 
-#### Limits worth knowing
+With a paired [Apple Watch](https://marble-fit.app/guides/apple-watch-strength-training-log/), start your iPhone workout, repeat the last confirmed set, manage rest and finish from your wrist. Use your phone when the weight or reps change.
 
-- Times are stored to the tenth of a second, not the hundredth.
-- The stopwatch is a hand-operated timer on the phone. marble doesn’t connect to timing gates or other sensors.
-- There is no Apple Watch app. If you record runs on a watch, the workout summary can come in through Apple Health, but the rep-by-rep sprint times are logged in marble.
-
-Rep 1 of 4, with a 14.0–16.0 s target.
+Check the weight and reps in marble before repeating a set.
 
 #### Questions
 
-**Q: Can marble track 100m sprint times?**
-Yes. Create a sprint plan with a 100 m distance, a rep count and a target time or range, then time each rep with the stopwatch or type it in to the tenth of a second.
+**Q: Do I need an Apple Watch to log sets with Siri?**
+No. You can use Siri and Apple Shortcuts on your iPhone. The paired Watch companion adds wrist controls.
 
-**Q: Can one exercise have more than one sprint plan?**
-Yes. For example, a 60 m speed plan and a 150 m tempo plan can live on the same sprint exercise. You switch between them from the Plan menu.
+**Q: Can I start and finish a workout with Shortcuts?**
+Yes. marble provides workout session actions as well as actions for logging or repeating a set.
 
-**Q: Does marble record hundredths of a second?**
-No. Sprint times are stored in tenths of a second.
-
-**Q: Where do I see my sprint progress?**
-Each rep in Log shows whether it hit the target, the fastest reps get a badge, and Progress Details charts your best times and weekly hit rate.
+**Q: How do I check what I lifted last time?**
+Search Workout History for the exercise and open the session to see your sets. Shortcuts can also look up the last performed date, heaviest set and usual range.
 
 ---
 
-## Log strength training with Apple Watch and Garmin | marble
+## Free strength training calculators and tools | marble
 
-URL: https://marble-fit.app/guides/apple-watch-strength-training-log/
-Updated: 2026-09-24
-Summary: Record strength workouts on Apple Watch or Garmin, bring them into marble through Apple Health, and log sets and reps on your iPhone. No Watch app required.
+URL: https://marble-fit.app/tools/
+Summary: Free strength training tools from marble: a one-rep max calculator, a DOTS calculator and a reference for workout notation like 3x10, RPE and AMRAP.
 
-Guide
+Tools
 
-### How to log strength training with Apple Watch, sets and reps included
+### Free strength training tools.
 
-marble has no Apple Watch app. Instead, the Watch records the workout in Apple Health, and marble imports it with its time, calories and heart rate. You log the sets and reps in marble on your iPhone. Garmin workouts come in the same way, through Apple Health.
+Calculators that show their formulas, and a plain reference for how workouts are written. No sign-up, nothing to install.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated September 24, 2026
-
-#### How the pieces fit
-
-Apple Health stores workout summaries: type, time, duration, calories and heart rate. It doesn’t store the weight and reps of each set. So the Watch records the workout, and marble records the sets. There are two ways to combine them.
-
-#### Option 1: record on the Watch, log sets in marble
-
-1. **Start a strength workout** on your Apple Watch as usual.
-2. **Log your sets in marble** on your iPhone. Start a workout session, then use Save + Next or Log Again to repeat your last set. The rest timer runs as a Live Activity on the Lock Screen and in the Dynamic Island.
-3. **Import the Watch workout.** In Log, open Import Workouts, connect Apple Health, choose a range (last 30 days, last 90 days or last year) and tap Load. Select the workout and import it.
-4. **Or turn on Auto-import new workouts.** Each time you open marble, workouts recorded after you turned it on are added automatically.
-
-Each imported workout shows where it came from, such as Apple Watch or Garmin, along with its duration, calories and heart rate.
-
-#### Option 2: log in marble, send it to Apple Health
-
-If you don’t record on the Watch, turn on Send sessions to Apple Health. marble saves your completed training days to Health as strength workouts, with an effort score based on the RPE you logged. That effort score is what lets the sessions count toward Apple’s Training Load. Sets that came from Apple Health in the first place are never sent back.
-
-Pick one option per session. marble never re-exports workouts it imported from Health, but it can’t tell that sets you typed in marble match a session your Watch also recorded. If you do both for the same session, Health will hold two workouts.
-
-#### Garmin strength workouts
-
-1. In the Garmin Connect app, turn on syncing to Apple Health. marble’s import screen has an Open Garmin Connect button to help.
-2. After Garmin Connect syncs, your Garmin workouts appear in marble’s Apple Health list with a Garmin badge.
-3. Import them, and log the sets in marble as above.
-
-Garmin keeps per-set strength detail in its own service, and it doesn’t pass through Apple Health. marble connects only through Apple Health and never asks for your Garmin password.
-
-#### Limits worth knowing
-
-- There is no marble app on Apple Watch. Sets and reps are logged on your iPhone or iPad. Quick logging is also available from the Lock Screen, Control Center, the Action button and Siri.
-- A strength workout imported from Health arrives as a duration entry with its summary, not as individual sets.
-- If nothing appears, check that marble can read workouts: Settings › Apps › Health › Data Access & Devices › Marble.
-
-Log the sets in marble while the Watch records.
-
-#### Questions
-
-**Q: Is there a marble app for Apple Watch?**
-No. The Watch records the workout in Apple Health and marble imports it. Sets and reps are logged in marble on your iPhone.
-
-**Q: Can marble import sets and reps from my Apple Watch or Garmin?**
-No. Apple Health carries workout summaries such as duration, calories and heart rate, not per-set weight and reps. You log the sets in marble.
-
-**Q: Do marble workouts count toward Apple’s Training Load?**
-They can. Turn on Send sessions to Apple Health, and completed training days are saved as strength workouts with an effort score from your logged RPE.
-
-**Q: How do Garmin workouts get into marble?**
-Turn on Apple Health syncing in the Garmin Connect app. Garmin workouts then appear in marble’s Apple Health import list with a Garmin badge.
+- [**One-rep max calculator** Estimate a 1RM from any set of 1 to 12 reps with the Epley formula, then see training weights by percentage and rep count.](https://marble-fit.app/tools/one-rep-max-calculator/)
+- [**DOTS calculator** Score a powerlifting total against bodyweight in kg or lb, with the published men’s and women’s coefficients.](https://marble-fit.app/tools/dots-calculator/)
+- [**Workout notation explained** A reference for 3x10, 5x5 @ 225, RPE and RIR, AMRAP, EMOM, supersets, rest and tempo.](https://marble-fit.app/guides/workout-notation/)
 
 ---
 
@@ -1385,7 +1569,7 @@ The polynomial is only fitted to competitive bodyweights, so bodyweight is clamp
 ## About marble, the private workout journal for iPhone | marble
 
 URL: https://marble-fit.app/about/
-Updated: 2026-11-24
+Updated: 2026-12-15
 Summary: marble is a free, private workout journal for iPhone and iPad by independent developer Lorenzo Quaid Sison, on the App Store as marble.fit. Facts and contact.
 
 About
@@ -1401,12 +1585,12 @@ marble is a free workout journal for iPhone and iPad that turns workouts you typ
 | App Store listing | [marble.fit](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=about-facts&mt=8) (Health & Fitness) |
 | Website | marble-fit.app |
 | Developer | Lorenzo Quaid Sison |
-| Devices | iPhone and iPad, iOS and iPadOS 26 or later |
+| Devices | iPhone and iPad running iOS or iPadOS 26 or later. Optional [Apple Watch companion](https://marble-fit.app/guides/apple-watch-strength-training-log/) for a paired iPhone, watchOS 26 or later. |
 | Price | Free: no subscription, no ads, nothing to unlock |
 | Privacy label | Data Not Collected |
 | Account | None; training data stays on the device |
-| Latest version | [2.7](https://marble-fit.app/releases/2-7/), released November 13, 2026 |
-| First release | 1.0, January 15, 2026 · 18 App Store versions so far |
+| Latest version | [2.7.1](https://marble-fit.app/releases/2-7-1/), released December 4, 2026 |
+| First release | 1.0, January 15, 2026 · 19 App Store versions so far |
 | Source code | [github.com/enzo-prism/marble](https://github.com/enzo-prism/marble) |
 
 #### What it’s for
@@ -1451,57 +1635,10 @@ Yes. Every feature is free, with no subscription, no ads and nothing to unlock.
 
 ---
 
-## Privacy policy | marble
-
-URL: https://marble-fit.app/privacy/
-Summary: marble’s privacy policy: no account, ads or third-party tracking, workouts stay on your device, Apple Health only with permission, and what this website measures.
-
-Effective July 15, 2026
-
-### Privacy Policy
-
-#### The short version.
-
-Marble has no account, ads, or third-party tracking. Your workout data stays on your device unless you choose to export it or share it with Apple Health.
-
-#### Information the app handles
-
-Marble stores the exercises, sets, workout sessions, sprint goals, supplements, notes, reminders, and preferences you enter. If you add progress photos or videos, those files also remain on your device. Marble does not send this information to us.
-
-#### Apple Health
-
-With your permission, Marble can read workout information from Apple Health so you can import Apple Watch workouts and workouts from services such as Garmin that sync through Apple Health. Marble can also write completed strength workouts and effort scores to Apple Health. This access is optional, used only for fitness features you request, and never used for advertising, marketing, or data mining.
-
-You can change Marble's Health access at any time in iOS Settings or the Health app. Data already written to Apple Health is controlled and deleted from the Health app.
-
-#### Device permissions
-
-Marble may request access to Photos or the camera when you choose progress media or scan a handwritten workout, and notifications when you create reminders or use the rest timer. Scanning and analysis happen on-device. You can revoke these permissions in iOS Settings.
-
-#### Exports, backups, and deletion
-
-Exporting a JSON backup creates a file you control and share through the system share sheet. Progress photos and videos are intentionally excluded. Restoring a backup reads only the file you select.
-
-You can delete individual records inside Marble. Deleting the app removes its local database and local progress media, subject to normal iOS backup behavior. Files you exported and data written to Apple Health must be deleted from the location where you saved them.
-
-#### Sharing and third parties
-
-Marble does not sell personal information or share workout or Health data with advertisers, analytics providers, or data brokers. Apple processes App Store, iCloud device-backup, notification, Siri, Shortcuts, and Health data under Apple's terms when you use those system services. If you open the GitHub support page or another external link, that service's privacy policy applies.
-
-#### This website
-
-The marble-fit.app website uses Vercel Web Analytics for anonymous, aggregated page and interaction counts. Vercel says these analytics are not tied to an individual or IP address. Do not include personal information in URL query parameters or support messages unless it is necessary.
-
-#### Changes and contact
-
-We may update this policy as Marble changes. The effective date above identifies the current version. Questions or deletion requests can be sent to [enzo@design-prism.com](mailto:enzo@design-prism.com).
-
----
-
 ## marble release notes
 
 URL: https://marble-fit.app/releases/
-Summary: What changed in each version of marble, the minimal workout journal for iPhone, from 1.0 to 2.7. Newest first.
+Summary: What changed in each version of marble, the minimal workout journal for iPhone, from 1.0 to 2.7.1. Newest first.
 
 Release notes
 
@@ -1509,9 +1646,15 @@ Release notes
 
 Every version on the App Store, newest first, in the words that shipped with it.
 
+#### [marble 2.7.1](https://marble-fit.app/releases/2-7-1/)
+
+Latest December 4, 2026
+
+Clearer progress, more ways to log, and the same review-before-save control.
+
 #### [marble 2.7](https://marble-fit.app/releases/2-7/)
 
-Latest November 13, 2026
+November 13, 2026
 
 Marble 2.7 makes it easier to turn your workout notes into a complete training log.
 
@@ -1632,3 +1775,50 @@ Expanded workout categories: biceps, triceps, quads, hamstrings, calves
 January 15, 2026
 
 First release on the App Store.
+
+---
+
+## Privacy policy | marble
+
+URL: https://marble-fit.app/privacy/
+Summary: marble’s privacy policy: no account, ads or third-party tracking, workouts stay on your device, Apple Health only with permission, and what this website measures.
+
+Effective July 15, 2026
+
+### Privacy Policy
+
+#### The short version.
+
+Marble has no account, ads, or third-party tracking. Your workout data stays on your device unless you choose to export it or share it with Apple Health.
+
+#### Information the app handles
+
+Marble stores the exercises, sets, workout sessions, sprint goals, supplements, notes, reminders, and preferences you enter. If you add progress photos or videos, those files also remain on your device. Marble does not send this information to us.
+
+#### Apple Health
+
+With your permission, Marble can read workout information from Apple Health so you can import Apple Watch workouts and workouts from services such as Garmin that sync through Apple Health. Marble can also write completed strength workouts and effort scores to Apple Health. This access is optional, used only for fitness features you request, and never used for advertising, marketing, or data mining.
+
+You can change Marble's Health access at any time in iOS Settings or the Health app. Data already written to Apple Health is controlled and deleted from the Health app.
+
+#### Device permissions
+
+Marble may request access to Photos or the camera when you choose progress media or scan a handwritten workout, and notifications when you create reminders or use the rest timer. Scanning and analysis happen on-device. You can revoke these permissions in iOS Settings.
+
+#### Exports, backups, and deletion
+
+Exporting a JSON backup creates a file you control and share through the system share sheet. Progress photos and videos are intentionally excluded. Restoring a backup reads only the file you select.
+
+You can delete individual records inside Marble. Deleting the app removes its local database and local progress media, subject to normal iOS backup behavior. Files you exported and data written to Apple Health must be deleted from the location where you saved them.
+
+#### Sharing and third parties
+
+Marble does not sell personal information or share workout or Health data with advertisers, analytics providers, or data brokers. Apple processes App Store, iCloud device-backup, notification, Siri, Shortcuts, and Health data under Apple's terms when you use those system services. If you open the GitHub support page or another external link, that service's privacy policy applies.
+
+#### This website
+
+The marble-fit.app website uses Vercel Web Analytics for anonymous, aggregated page and interaction counts. Vercel says these analytics are not tied to an individual or IP address. Do not include personal information in URL query parameters or support messages unless it is necessary.
+
+#### Changes and contact
+
+We may update this policy as Marble changes. The effective date above identifies the current version. Questions or deletion requests can be sent to [enzo@design-prism.com](mailto:enzo@design-prism.com).

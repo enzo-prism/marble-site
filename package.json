@@ -5,7 +5,9 @@
     "dev": "node server.js",
     "build:chrome": "node scripts/chrome.js",
     "build:releases": "node scripts/build-releases.js",
+    "check:listing": "node scripts/build-app-store.js --check-listing",
     "check:releases": "node scripts/build-releases.js --check",
+    "build:faq": "node scripts/build-faq.js",
     "build:llms": "node scripts/build-llms-full.js",
     "build:app-store": "node scripts/build-app-store.js",
     "refresh:ratings": "node scripts/build-app-store.js --refresh-ratings",
@@ -13,6 +15,6 @@
     "crop:screens": "python3 scripts/crop-screens.py images/app-store-2.5",
     "indexnow": "node scripts/indexnow.js",
     "validate": "node scripts/validate-site.js",
-    "build": "node scripts/chrome.js && node scripts/build-releases.js && node scripts/build-app-store.js && node scripts/build-llms-full.js"
+    "build": "node scripts/chrome.js && node scripts/build-releases.js && node scripts/build-app-store.js && node scripts/build-faq.js && node scripts/build-llms-full.js"
   }
 }

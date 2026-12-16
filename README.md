@@ -36,9 +36,11 @@ then open: http://127.0.0.1:5173
 - `pnpm run dev` starts a lightweight local static server
 - `pnpm run validate` checks local links, assets, metadata, share images, structured data, accessibility labels, App Store links, and required product copy
 - `pnpm run build:app-store` rewrites every App Store link and the home page rating from `data/app-store.json`
+- `pnpm run check:listing` checks the public App Store name, ID and version against the local data before publishing. This read-only network check runs separately from offline validation.
 - `pnpm run refresh:ratings` fetches the current US App Store rating first, then rebuilds
-- `pnpm run build` regenerates everything derived from data: the shared chrome, release pages, App Store links, then `llms-full.txt` (run it after any data or page change)
+- `pnpm run build` regenerates everything derived from data: the shared chrome, release pages, App Store links, FAQ schema, then `llms-full.txt` (run it after any data or page change)
 - `pnpm run build:chrome` rewrites only the nav and footer regions from `scripts/chrome.js`
+- `pnpm run build:faq` updates FAQPage structured data from the visible questions and answers in each page’s FAQ section. Edit the HTML details elements and keep the FAQPage block in place. Validation checks that they agree.
 - `pnpm run build:llms` regenerates `llms-full.txt` from `llms.txt` and the pages' `<main>` content
 - `pnpm run build:og` renders the share cards in `images/og/` with headless Chromium
 - `pnpm run crop:screens` crops the App Store screenshots to the phone (needs Python with Pillow)
@@ -50,7 +52,7 @@ then open: http://127.0.0.1:5173
 - `icons.svg` the icon sprite; `scripts/site.js` global and local nav, footer accordions, reveals, hero demo, highlights gallery, closer-look paddles, film dialog and rest timer
 - `scripts/chrome.js` writes the global nav, local nav and footer into every page (`--check` reports stale pages)
 - `features/` every feature, grouped by the app's tabs
-- `guides/` search-intent guides (Hevy and Strong alternatives, Hevy/Strong import, Apple Notes, workout notation, private offline tracker, sprint log, Apple Watch via Apple Health); shared styles in `pages.css`
+- `guides/` search-intent guides (Hevy and Strong alternatives, Hevy/Strong import, Apple Notes, workout notation, private offline tracker, sprint log, Apple Watch controls and Health imports, scanning handwritten workouts, Siri and Shortcuts); shared styles in `pages.css`
 - `tools/` free calculators: one-rep max (Epley, the same formula as the app) and DOTS (OpenPowerlifting's published coefficients). `scripts/tools.js` recalculates as you type; the HTML already shows a worked example, so the answer is there without JS
 - `about/` the developer, key facts, principles and contact; its "Latest version" and "First release" rows are a generated region (`<!-- marble:about-release -->`) written by `build-releases.js`
 - `404.html` not-found page (`noindex`, no canonical, links to the main pages); Vercel serves it for unknown paths
@@ -70,7 +72,7 @@ then open: http://127.0.0.1:5173
 
 1. Add the new version to the top of `data/releases.json` with the App Store "What's New" text and release timestamp. The public App Store page's version history is the source.
 2. Run `npm run build`. Its `build:releases` step writes `releases/<version>/`, updates `releases/index.html`, and rewrites the home page's `<!-- marble:latest-release -->` region, the JSON-LD `softwareVersion`, the about page's release rows and the `llms.txt` release status; the last step then regenerates `llms-full.txt` to match.
-3. Add the new `releases/<version>/` URL to `sitemap.xml`.
+3. Add the new `releases/<version>/` URL to `sitemap.xml`. Update `lastmod` for pages with substantive changes. The Markdown build reads routes from the sitemap and summarizes releases through their index. For a new guide, also add its URL to `llms.txt`, the guide index and its structured lists before building.
 4. If the App Store screenshots changed: add the 1320 × 2868 set as `images/app-store-<version>/NN-name.png`, run `python3 scripts/crop-screens.py images/app-store-<version>`, point the pages and `scripts/build-og.js` at the new folder, and run `npm run build:og`.
 5. Run `npm run refresh:ratings` so the home page shows the current rating (it stays hidden below `minRatingsToShow`).
 6. Run `npm run validate`. It fails if the generated pages are stale, if a version number is hard-coded elsewhere on the home page, if a page is missing from the sitemap, or if an App Store link lacks its `ct` campaign token.
@@ -99,10 +101,10 @@ The canonical domain is **https://marble-fit.app**. URLs end in a slash (`vercel
 - `robots.txt` allows every crawler, names the AI search and answer bots explicitly, and points to the sitemap
 - `sitemap.xml` lists every indexable page. The validator fails if a page is missing, a listed URL has no page, or a `noindex` page is listed.
 - `llms.txt` a hand-written summary for language models: exact naming (marble, listed as marble.fit, website marble-fit.app; the marble.fit domain is not ours), key facts, the formulas the app uses, comparisons, page list and FAQ. Its release status is a generated region.
-- `llms-full.txt` **generated** by `npm run build:llms`: `llms.txt` followed by every page's main content as Markdown, so an answer engine can read the whole site in one request
+- `llms-full.txt` **generated** by `npm run build:llms`: `llms.txt` followed by the canonical pages as Markdown, with release summaries and links, so an answer engine can read the whole site in one request
 - `*.vercel.app` deployment hosts send `X-Robots-Tag: noindex, nofollow`, so preview URLs never compete with the canonical site
 
-Every indexable page ships a canonical link, a title of at most 70 characters, a description of 50–165, Open Graph and Twitter Card tags pointing at its own 1200 × 630 card in `images/og/` (the validator checks the file exists), the Smart App Banner (`apple-itunes-app`), and one JSON-LD `@graph`. The validator checks all of that, and that every `@id` a page references is defined on the same page.
+Every indexable page ships a canonical link, a title of at most 70 characters, a description of 50–165, Open Graph and Twitter Card tags pointing at its own 1200 × 630 card in `images/og/` (the validator checks the file exists), the Smart App Banner (`apple-itunes-app`), and one JSON-LD `@graph`. The validator checks all of that, and that every referenced `@id` is defined. App, website and article references can resolve on another page.
 
 Structured data:
 
@@ -112,7 +114,7 @@ Structured data:
 - **Tools:** `WebApplication` + `FAQPage` + `BreadcrumbList`; `/tools/` is a `CollectionPage`.
 - **About:** `AboutPage`; features, releases and privacy: `WebPage` + `BreadcrumbList`.
 
-Visible FAQs mirror their `FAQPage` schema, so edit both together.
+Edit visible FAQs in the HTML and run `npm run build` to regenerate the matching `FAQPage` questions and answers.
 
 Writing for answer engines: open each page with a self-contained answer paragraph (`.guide-answer`) that names marble and states the fact plainly, keep numbers checkable (worked examples, formulas, sources), and use the same names everywhere.
 

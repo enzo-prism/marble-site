@@ -771,6 +771,9 @@ a.ln-title:hover { text-decoration: none; }
 .hero-eyebrow { margin-bottom: 10px; color: var(--text); }
 .hero-title { max-width: 900px; margin-inline: auto; }
 .hero-title .line { display: block; }
+@media (max-width: 480px) {
+  .hero-title { font-size: clamp(32px, 10vw, 48px); }
+}
 .hero-sub { max-width: 600px; margin: 20px auto 0; }
 .hero .cta-row { margin-top: 32px; font-size: 19px; }
 .hero-fine { margin-top: 18px; }

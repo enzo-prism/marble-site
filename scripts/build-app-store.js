@@ -14,6 +14,7 @@
 // Usage:
 //   node scripts/build-app-store.js                    rewrite links and ratings
 //   node scripts/build-app-store.js --refresh-ratings  fetch current US ratings first
+//   node scripts/build-app-store.js --check-listing    compare app ID, name and version with Apple
 //   node scripts/build-app-store.js --check            write nothing; exit 1 if stale
 //
 // Output is deterministic: the same app-store.json always produces the same files.
@@ -124,13 +125,27 @@ function buildOutputs(data = loadAppStore()) {
   return outputs;
 }
 
-async function refreshRatings(data) {
+async function lookupListing(data) {
   const storefront = data.ratings?.storefront || "us";
-  const response = await fetch(`https://itunes.apple.com/lookup?id=${data.appId}&country=${storefront}`);
+  const response = await fetch(`https://itunes.apple.com/lookup?id=${data.appId}&country=${storefront}`, { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`iTunes lookup failed with HTTP ${response.status}`);
   const result = (await response.json()).results?.[0];
   if (!result) throw new Error(`iTunes lookup found no app ${data.appId} in the ${storefront} storefront`);
 
+  return { result, storefront };
+}
+
+async function checkListing(data) {
+  const { result, storefront } = await lookupListing(data);
+  const latest = JSON.parse(fs.readFileSync(path.join(root, "data/releases.json"), "utf8")).releases[0];
+  if (String(result.trackId) !== data.appId || result.trackName !== data.listingName || result.version !== latest.version) {
+    throw new Error(`Public ${storefront} listing is ${result.trackName} ${result.version} (ID ${result.trackId}). Review release notes, features and guides before publishing ${data.listingName} ${latest.version}.`);
+  }
+  console.log(`✓ Public ${storefront} listing matches ${data.listingName} ${latest.version}.`);
+}
+
+async function refreshRatings(data) {
+  const { result, storefront } = await lookupListing(data);
   data.ratings = {
     storefront,
     checkedAt: new Date().toISOString().slice(0, 10),
@@ -151,6 +166,7 @@ function rel(file) {
 async function main() {
   const checkOnly = process.argv.includes("--check");
   const data = loadAppStore();
+  if (process.argv.includes("--check-listing")) return checkListing(data);
   if (!checkOnly && process.argv.includes("--refresh-ratings")) await refreshRatings(data);
 
   const outputs = buildOutputs(data);

@@ -36,6 +36,8 @@ const cards = [
   { id: "guide-private", kicker: "Guide", title: "A private, offline workout tracker.", screen: "09-private-backup" },
   { id: "guide-sprint", kicker: "Guide", title: "Keep a sprint training log.", screen: "06-sprint-prescription" },
   { id: "guide-watch", kicker: "Guide", title: "Log strength training with Apple Watch.", screen: "04-active-workout" },
+  { id: "guide-scan", kicker: "Guide", title: "Scan handwritten workouts.", screen: "s02-typed-review" },
+  { id: "guide-siri", kicker: "Guide", title: "Log sets with Siri.", screen: "03-fast-set-logger" },
   { id: "guide-hevy-alternative", kicker: "Switching from Hevy", title: "A Hevy alternative with no account.", screen: "05-strength-trends" },
   { id: "guide-strong-alternative", kicker: "Switching from Strong", title: "A Strong alternative with nothing to unlock.", screen: "03-fast-set-logger" },
   { id: "guide-notation", kicker: "Guide", title: "Workout notation, explained.", screen: "s01-typed-note" },

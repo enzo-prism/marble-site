@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Log strength training with Apple Watch and Garmin | marble</title>
-    <meta name="description" content="Record strength workouts on Apple Watch or Garmin, bring them into marble through Apple Health, and log sets and reps on your iPhone. No Watch app required." />
+    <title>Apple Watch strength training and Garmin imports | marble</title>
+    <meta name="description" content="Control your iPhone workout from Apple Watch, repeat sets and manage rest. See what Apple Health imports from Watch or Garmin and how to avoid duplicate workouts." />
     <link rel="canonical" href="https://marble-fit.app/guides/apple-watch-strength-training-log/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="application-name" content="marble" />
@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:title" content="Log strength training with Apple Watch and Garmin | marble" />
-    <meta property="og:description" content="Record strength workouts on Apple Watch or Garmin, bring them into marble through Apple Health, and log sets and reps on your iPhone. No Watch app required." />
+    <meta property="og:title" content="Apple Watch strength training and Garmin imports | marble" />
+    <meta property="og:description" content="Control your iPhone workout from Apple Watch, repeat sets and manage rest. See what Apple Health imports from Watch or Garmin and how to avoid duplicate workouts." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://marble-fit.app/guides/apple-watch-strength-training-log/" />
     <meta property="og:site_name" content="marble" />
@@ -27,8 +27,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Log strength training with Apple Watch and marble, connected through Apple Health." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Log strength training with Apple Watch and Garmin | marble" />
-    <meta name="twitter:description" content="Record strength workouts on Apple Watch or Garmin, bring them into marble through Apple Health, and log sets and reps on your iPhone. No Watch app required." />
+    <meta name="twitter:title" content="Apple Watch strength training and Garmin imports | marble" />
+    <meta name="twitter:description" content="Control your iPhone workout from Apple Watch, repeat sets and manage rest. See what Apple Health imports from Watch or Garmin and how to avoid duplicate workouts." />
     <meta name="twitter:image" content="https://marble-fit.app/images/og/guide-watch.png" />
     <meta name="twitter:image:alt" content="Log strength training with Apple Watch and marble, connected through Apple Health." />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
@@ -41,13 +41,13 @@
           {
             "@type": "TechArticle",
             "@id": "https://marble-fit.app/guides/apple-watch-strength-training-log/#article",
-            "headline": "How to log strength training with Apple Watch, sets and reps included",
-            "description": "Record strength workouts on Apple Watch or Garmin, bring them into marble through Apple Health, and log sets and reps on your iPhone. No Watch app required.",
+            "headline": "How to log strength training with Apple Watch and marble",
+            "description": "Control your iPhone workout from Apple Watch, repeat sets and manage rest. See what Apple Health imports from Watch or Garmin and how to avoid duplicate workouts.",
             "url": "https://marble-fit.app/guides/apple-watch-strength-training-log/",
             "mainEntityOfPage": "https://marble-fit.app/guides/apple-watch-strength-training-log/",
             "inLanguage": "en",
             "datePublished": "2026-09-24",
-            "dateModified": "2026-09-24",
+            "dateModified": "2026-12-15",
             "image": "https://marble-fit.app/images/og/guide-watch.png",
             "author": {
               "@id": "https://marble-fit.app/about/#lorenzo"
@@ -114,10 +114,18 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Is there a marble app for Apple Watch?",
+                "name": "Can I use marble on Apple Watch without my iPhone?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. The Watch records the workout in Apple Health and marble imports it. Sets and reps are logged in marble on your iPhone."
+                  "text": "The Apple Watch companion needs a paired iPhone. You can start and finish its workout, repeat the last confirmed set and manage rest from your wrist."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the marble Watch companion record my heart rate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The companion controls your phone. A compatible sensor can supply heart rate for live tracking, and imported sessions may include heart rate recorded by another app."
                 }
               },
               {
@@ -226,31 +234,40 @@
         <header class="page-hero">
           <div class="container guide-container">
             <p class="page-kicker">Guide</p>
-            <h1 style="view-transition-name: guide-apple-watch-strength-training-log">How to log strength training with Apple Watch, sets and reps included</h1>
-            <p class="guide-answer">marble has no Apple Watch app. Instead, the Watch records the workout in Apple Health, and marble imports it with its time, calories and heart rate. You log the sets and reps in marble on your iPhone. Garmin workouts come in the same way, through Apple Health.</p>
-            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-09-24">September 24, 2026</time></p>
+            <h1 style="view-transition-name: guide-apple-watch-strength-training-log">How to log strength training with Apple Watch and marble</h1>
+            <p class="guide-answer">Use the marble companion on a paired Apple Watch to start an iPhone workout, repeat your last confirmed set, manage rest and finish. If you already recorded the session on Apple Watch or Garmin, import its summary through Apple Health and enter the weights and reps in marble.</p>
+            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-12-15">December 15, 2026</time></p>
           </div>
         </header>
 
         <div class="container guide-container guide-layout">
           <div class="prose">
-            <h2>How the pieces fit</h2>
-            <p>Apple Health stores workout summaries: type, time, duration, calories and heart rate. It doesn&rsquo;t store the weight and reps of each set. So the Watch records the workout, and marble records the sets. There are two ways to combine them.</p>
-
-            <h2>Option 1: record on the Watch, log sets in marble</h2>
+            <h2 id="watch-controls">How do I log sets from my wrist?</h2>
             <ol class="steps">
-              <li><strong>Start a strength workout</strong> on your Apple Watch as usual.</li>
-              <li><strong>Log your sets in marble</strong> on your iPhone. Start a workout session, then use <em>Save + Next</em> or <em>Log Again</em> to repeat your last set. The rest timer runs as a Live Activity on the Lock Screen and in the Dynamic Island.</li>
-              <li><strong>Import the Watch workout.</strong> In Log, open <em>Import Workouts</em>, connect Apple Health, choose a range (last 30 days, last 90 days or last year) and tap <em>Load</em>. Select the workout and import it.</li>
-              <li><strong>Or turn on <em>Auto-import new workouts</em>.</strong> Each time you open marble, workouts recorded after you turned it on are added automatically.</li>
+              <li><strong>Start a workout</strong> in marble on your paired Apple Watch. The companion requires watchOS 26 or later and controls the session on your iPhone.</li>
+              <li><strong>Confirm the first set on your phone.</strong> For example, log 8 reps of bench press at 135 lb. If the next set is identical, repeat the confirmed set from your Watch.</li>
+              <li><strong>Manage rest on your wrist.</strong> Your current workout and rest timer also appear together in the iPhone Live Activity.</li>
+              <li><strong>Change the numbers on your phone.</strong> If you get 6 reps on the last set, enter 6 instead of repeating 8. Finish the workout from your Watch.</li>
             </ol>
-            <p>Each imported workout shows where it came from, such as Apple Watch or Garmin, along with its duration, calories and heart rate.</p>
+            <p>Prefer voice commands? You can also <a href="/guides/log-workouts-with-siri/">log a set with Siri or Shortcuts</a>.</p>
 
-            <h2>Option 2: log in marble, send it to Apple Health</h2>
-            <p>If you don&rsquo;t record on the Watch, turn on <em>Send sessions to Apple Health</em>. marble saves your completed training days to Health as strength workouts, with an effort score based on the RPE you logged. That effort score is what lets the sessions count toward Apple&rsquo;s Training Load. Sets that came from Apple Health in the first place are never sent back.</p>
-            <p>Pick one option per session. marble never re-exports workouts it imported from Health, but it can’t tell that sets you typed in marble match a session your Watch also recorded. If you do both for the same session, Health will hold two workouts.</p>
+            <h2 id="health">Which workout should I save to Apple Health?</h2>
+            <p>Choose one recorder for each session to avoid duplicate workouts in Health. Using the marble Watch controls is different from starting a second recording in Apple&rsquo;s Workout app.</p>
+            <ul>
+              <li><strong>Recording in marble.</strong> With Health permission, track a live strength workout with pause and resume, or send a completed session with an effort score. You can also keep your session entirely in marble.</li>
+              <li><strong>Recording in Apple&rsquo;s Workout app.</strong> Use your Watch for the recording and enter the individual sets in marble. Leave marble&rsquo;s Health export off for that session.</li>
+            </ul>
+            <p>The marble companion does not collect wrist sensor data. Live heart rate needs a compatible sensor. A workout you import can include heart rate and calories if the recording app wrote them to Health and you granted access.</p>
 
-            <h2>Garmin strength workouts</h2>
+            <h2 id="import">How do I import an Apple Watch workout?</h2>
+            <ol class="steps">
+              <li>Finish the workout and check that it appears in Apple Health on your iPhone.</li>
+              <li>In marble, open <em>Log</em>, then <em>Import Workouts</em>. Connect Apple Health and allow access to workouts.</li>
+              <li>Choose a date range, tap <em>Load</em> and select the workout. To pick up future recordings when you open marble, enable <em>Auto-import new workouts</em>.</li>
+            </ol>
+            <p>A 45-minute lifting session imports as a duration entry. If you want a personal record for a 135 lb bench press, log the lift itself in marble.</p>
+
+            <h2 id="garmin">How do I import Garmin strength workouts?</h2>
             <ol class="steps">
               <li>In the Garmin Connect app, turn on syncing to Apple Health. marble&rsquo;s import screen has an <em>Open Garmin Connect</em> button to help.</li>
               <li>After Garmin Connect syncs, your Garmin workouts appear in marble&rsquo;s Apple Health list with a Garmin badge.</li>
@@ -258,19 +275,15 @@
             </ol>
             <p>Garmin keeps per-set strength detail in its own service, and it doesn&rsquo;t pass through Apple Health. marble connects only through Apple Health and never asks for your Garmin password.</p>
 
-            <h2>Limits worth knowing</h2>
-            <ul>
-              <li>There is no marble app on Apple Watch. Sets and reps are logged on your iPhone or iPad. Quick logging is also available from the Lock Screen, Control Center, the Action button and Siri.</li>
-              <li>A strength workout imported from Health arrives as a duration entry with its summary, not as individual sets.</li>
-              <li>If nothing appears, check that marble can read workouts: Settings &rsaquo; Apps &rsaquo; Health &rsaquo; Data Access &amp; Devices &rsaquo; Marble.</li>
-            </ul>
+            <h2>Why is a workout missing?</h2>
+            <p>Check the date range first. If you can see the workout in Health but not in marble, check marble&rsquo;s workout read permission in Health. If Garmin Connect has yet to send the session to Health, sync it there first.</p>
           </div>
           <figure class="guide-shot">
             <picture>
               <source type="image/webp" srcset="/images/app-store-2.7/screens/04-active-workout.webp" />
               <img class="phone-shot" src="/images/app-store-2.7/screens/04-active-workout.png" alt="marble Active Workout screen for a live Leg Day session with Add Set and Finish controls" width="720" height="1564" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>Log the sets in marble while the Watch records.</figcaption>
+            <figcaption>The iPhone session you control from your Watch.</figcaption>
           </figure>
         </div>
       </article>
@@ -280,8 +293,12 @@
           <h2 id="faq-title">Questions</h2>
           <div class="page-faq-list">
             <details class="page-faq-item">
-              <summary>Is there a marble app for Apple Watch?</summary>
-              <p>No. The Watch records the workout in Apple Health and marble imports it. Sets and reps are logged in marble on your iPhone.</p>
+              <summary>Can I use marble on Apple Watch without my iPhone?</summary>
+              <p>The Apple Watch companion needs a paired iPhone. You can start and finish its workout, repeat the last confirmed set and manage rest from your wrist.</p>
+            </details>
+            <details class="page-faq-item">
+              <summary>Does the marble Watch companion record my heart rate?</summary>
+              <p>No. The companion controls your phone. A compatible sensor can supply heart rate for live tracking, and imported sessions may include heart rate recorded by another app.</p>
             </details>
             <details class="page-faq-item">
               <summary>Can marble import sets and reps from my Apple Watch or Garmin?</summary>

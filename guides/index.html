@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Guides: import, log and track workouts with marble | marble</title>
-    <meta name="description" content="Guides for marble: switch from Hevy or Strong, log workouts from Apple Notes, read workout notation, keep a private offline log, track sprints, use Apple Watch." />
+    <title>Workout logging guides for iPhone and Apple Watch | marble</title>
+    <meta name="description" content="Import Hevy and Strong data, scan workout notes, log sets with Siri, track sprints or control an iPhone workout from Apple Watch with marble." />
     <link rel="canonical" href="https://marble-fit.app/guides/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="application-name" content="marble" />
@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:title" content="Guides: import, log and track workouts with marble | marble" />
-    <meta property="og:description" content="Guides for marble: switch from Hevy or Strong, log workouts from Apple Notes, read workout notation, keep a private offline log, track sprints, use Apple Watch." />
+    <meta property="og:title" content="Workout logging guides for iPhone and Apple Watch | marble" />
+    <meta property="og:description" content="Import Hevy and Strong data, scan workout notes, log sets with Siri, track sprints or control an iPhone workout from Apple Watch with marble." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://marble-fit.app/guides/" />
     <meta property="og:site_name" content="marble" />
@@ -27,8 +27,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Guides to importing, logging and tracking your training with marble." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Guides: import, log and track workouts with marble | marble" />
-    <meta name="twitter:description" content="Guides for marble: switch from Hevy or Strong, log workouts from Apple Notes, read workout notation, keep a private offline log, track sprints, use Apple Watch." />
+    <meta name="twitter:title" content="Workout logging guides for iPhone and Apple Watch | marble" />
+    <meta name="twitter:description" content="Import Hevy and Strong data, scan workout notes, log sets with Siri, track sprints or control an iPhone workout from Apple Watch with marble." />
     <meta name="twitter:image" content="https://marble-fit.app/images/og/guides.png" />
     <meta name="twitter:image:alt" content="Guides to importing, logging and tracking your training with marble." />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
@@ -60,6 +60,7 @@
             "breadcrumb": {
               "@id": "https://marble-fit.app/guides/#breadcrumb"
             },
+            "mainEntity": { "@id": "https://marble-fit.app/guides/#list" },
             "hasPart": [
               {
                 "@id": "https://marble-fit.app/guides/hevy-alternative/#article"
@@ -84,6 +85,12 @@
               },
               {
                 "@id": "https://marble-fit.app/guides/apple-watch-strength-training-log/#article"
+              },
+              {
+                "@id": "https://marble-fit.app/guides/scan-handwritten-workouts/#article"
+              },
+              {
+                "@id": "https://marble-fit.app/guides/log-workouts-with-siri/#article"
               }
             ]
           },
@@ -107,6 +114,7 @@
           },
           {
             "@type": "ItemList",
+            "@id": "https://marble-fit.app/guides/#list",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -155,6 +163,18 @@
                 "position": 8,
                 "url": "https://marble-fit.app/guides/apple-watch-strength-training-log/",
                 "name": "Log strength training with Apple Watch"
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "url": "https://marble-fit.app/guides/scan-handwritten-workouts/",
+                "name": "Scan handwritten workouts"
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "url": "https://marble-fit.app/guides/log-workouts-with-siri/",
+                "name": "Log workouts with Siri"
               }
             ]
           },
@@ -250,8 +270,8 @@
       <section class="page-hero">
         <div class="container">
           <p class="page-kicker">Guides</p>
-          <h1>Guides to training with marble.</h1>
-          <p class="page-lede">Practical, specific walkthroughs: moving your history in, writing workouts the way you already do, and connecting the devices you train with.</p>
+          <h1>Workout logging guides.</h1>
+          <p class="page-lede">Bring over your history, turn notes into sets and log your next session from your phone or wrist.</p>
         </div>
       </section>
 
@@ -303,7 +323,19 @@
             <li>
               <a href="/guides/apple-watch-strength-training-log/" data-analytics-event="Nav Click" data-analytics-location="guides_index" data-analytics-target="guide_watch">
                 <strong style="view-transition-name: guide-apple-watch-strength-training-log">Log strength training with Apple Watch</strong>
-                <span>Record the workout on Apple Watch or Garmin, log the sets in marble, and connect the two through Apple Health.</span>
+                <span>Control a workout from your wrist or import an Apple Watch or Garmin session through Apple Health.</span>
+              </a>
+            </li>
+            <li>
+              <a href="/guides/scan-handwritten-workouts/" data-analytics-event="Nav Click" data-analytics-location="guides_index" data-analytics-target="guide_scan">
+                <strong style="view-transition-name: guide-scan-handwritten-workouts">Scan handwritten workouts</strong>
+                <span>Scan a gym notebook or import a photo on iPhone. Check the exercise names, weights and reps marble reads before adding them to your workout history.</span>
+              </a>
+            </li>
+            <li>
+              <a href="/guides/log-workouts-with-siri/" data-analytics-event="Nav Click" data-analytics-location="guides_index" data-analytics-target="guide_siri">
+                <strong style="view-transition-name: guide-log-workouts-with-siri">Log workouts with Siri</strong>
+                <span>Use Siri for a single set, repeat your last lift with Shortcuts or dictate a full workout for review. See how to record weights, distance and sprint times.</span>
               </a>
             </li>
           </ul>
