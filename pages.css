@@ -519,3 +519,43 @@
   .calc-value { font-size: 44px; }
   .calc-tables { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* Apple Notes example and notebook scan */
+.note-preview {
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: var(--radius-md);
+  background: var(--tile);
+  overflow-wrap: anywhere;
+}
+.note-preview label { display: block; font-weight: 600; }
+.note-preview textarea {
+  display: block;
+  width: 100%;
+  margin: 12px 0 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+  background: var(--bg);
+  font: 16px/1.55 var(--font-mono);
+  resize: vertical;
+  min-height: 9em;
+}
+.note-actions:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.note-actions button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 500;
+  cursor: pointer;
+}
+.note-actions button:hover { text-decoration: underline; }
+.note-preview [aria-live] { margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--hairline); }
+.note-preview #note-result { margin-top: 12px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.note-preview #note-result li { font-size: 16px; }
+.notebook img { width: 100%; height: auto; border-radius: var(--radius-md); }
+.notebook figcaption { color: var(--text-2); font-size: 15px; margin-top: 10px; }
+.prose h2[id] { scroll-margin-top: calc(var(--ln-h) + 24px); }

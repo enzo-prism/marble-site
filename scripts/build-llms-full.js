@@ -55,7 +55,7 @@ const SKIP_CLASSES = [
   "hero-actions",
 ];
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
-const BLOCK = new Set(["p", "h1", "h2", "h3", "h4", "li", "tr", "pre", "summary", "figcaption", "blockquote", "dt", "dd", "caption"]);
+const BLOCK = new Set(["p", "h1", "h2", "h3", "h4", "li", "tr", "pre", "textarea", "summary", "figcaption", "blockquote", "dt", "dd", "caption"]);
 
 function decode(text) {
   return text
@@ -154,7 +154,7 @@ function toMarkdown(html) {
         if (name === "li" && list.length) list[list.length - 1].n += 1;
         if (name === "table") tableRows = [];
         if (name === "tr") row = [];
-        if (name === "pre") inPre = true;
+        if (name === "pre" || name === "textarea") inPre = true;
         if (name === "code" && !inPre) buffer += "`";
         if (name === "strong" || name === "b") buffer += "**";
         if (name === "a") {
@@ -194,7 +194,7 @@ function toMarkdown(html) {
         if (tableRows.length) blocks.push({ kind: "table", rows: tableRows });
         tableRows = null;
       }
-      if (name === "pre") {
+      if (name === "pre" || name === "textarea") {
         flush("pre");
         inPre = false;
       }

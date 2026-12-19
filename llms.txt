@@ -46,6 +46,13 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 - Estimated one-rep max: Epley, 1RM = weight × (1 + reps / 30), from the best set each day, counting only sets of 12 reps or fewer, not adjusted for RPE. Example: 100 kg × 5 = 116.7 kg. Calculator: https://marble-fit.app/tools/one-rep-max-calculator/
 - Relative strength: DOTS = total × 500 / (A·bw⁴ + B·bw³ + C·bw² + D·bw + E), bodyweight in kg, clamped to 40–210 kg (men) or 40–150 kg (women). marble applies it to one lift's estimated 1RM against the nearest weigh-in. Calculator with the published coefficients: https://marble-fit.app/tools/dots-calculator/
 
+## Worked examples
+
+- Apple Notes and handwriting: Squat 5x5 @ 80 kg, RDL 3x8 @ 52.5 kg and calf raises 3x12 @ 40 kg yield 11 sets. Edit the example locally at https://marble-fit.app/guides/log-workouts-from-apple-notes/#try
+- CSV migration: the sample Hevy file drops one warm-up and preserves two working sets. The Strong example preserves two squat sets in kg. https://marble-fit.app/guides/import-hevy-strong-workouts/
+- Garmin Connect writes summaries through Apple Health. Log individual lifts separately for records. https://marble-fit.app/guides/import-garmin-workouts/
+- Progressive overload: compare reps at a fixed weight or weight at a fixed rep count. https://marble-fit.app/guides/track-progressive-overload/
+
 ## How marble compares
 
 - marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and sells Hevy Pro. Hevy runs on iPhone, Android, Apple Watch and the web; marble runs on iPhone and iPad with an Apple Watch companion. Each device keeps a local journal without cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
@@ -57,9 +64,9 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 - [Home](https://marble-fit.app/): what marble is, the type-to-log demo, FAQ
 - [Every feature](https://marble-fit.app/features/): Add, Log, Progress, iOS integrations, Apple Health, privacy
 - [Guides](https://marble-fit.app/guides/)
-- [A Hevy alternative with no account](https://marble-fit.app/guides/hevy-alternative/)
-- [A Strong alternative with nothing to unlock](https://marble-fit.app/guides/strong-alternative/)
-- [Import Hevy and Strong workouts](https://marble-fit.app/guides/import-hevy-strong-workouts/)
+- [A free Hevy alternative with no account](https://marble-fit.app/guides/hevy-alternative/)
+- [A free Strong alternative for iPhone](https://marble-fit.app/guides/strong-alternative/)
+- [Import a Hevy or Strong CSV on iPhone](https://marble-fit.app/guides/import-hevy-strong-workouts/)
 - [Log workouts from Apple Notes](https://marble-fit.app/guides/log-workouts-from-apple-notes/): every supported notation format
 - [Workout notation explained](https://marble-fit.app/guides/workout-notation/): 3x10, 5x5 @ 225, RPE and RIR, AMRAP, EMOM, supersets, tempo
 - [A private, offline workout tracker](https://marble-fit.app/guides/private-offline-workout-tracker/)
@@ -67,6 +74,10 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 - [Log strength training with Apple Watch](https://marble-fit.app/guides/apple-watch-strength-training-log/)
 - [Scan handwritten workouts](https://marble-fit.app/guides/scan-handwritten-workouts/)
 - [Log sets with Siri and Shortcuts](https://marble-fit.app/guides/log-workouts-with-siri/)
+- [Import Garmin workouts](https://marble-fit.app/guides/import-garmin-workouts/)
+- [Track progressive overload](https://marble-fit.app/guides/track-progressive-overload/)
+- [Free workout trackers compared](https://marble-fit.app/guides/free-workout-tracker/)
+- [AI and workout notes](https://marble-fit.app/guides/ai-workout-notes/)
 - [Tools](https://marble-fit.app/tools/)
 - [One-rep max calculator](https://marble-fit.app/tools/one-rep-max-calculator/)
 - [DOTS calculator](https://marble-fit.app/tools/dots-calculator/)

@@ -7,9 +7,8 @@
 //   every App Store link   the listing URL with its campaign token, plus the
 //                          App Store Connect provider token once it is set:
 //                          …/id6757725234?pt=<providerToken>&ct=<campaign>&mt=8
-//   /index.html            the marble:rating region under the hero button and
-//                          the JSON-LD aggregateRating. Both stay empty until
-//                          the US storefront has minRatingsToShow ratings.
+//   /index.html            show a credited US App Store rating after the threshold.
+//                          Third-party ratings stay out of structured data.
 //
 // Usage:
 //   node scripts/build-app-store.js                    rewrite links and ratings
@@ -74,22 +73,10 @@ function ratingRegion(rating) {
               ${RATING_END}`;
 }
 
-function aggregateRatingLine(rating, indent) {
-  return `${indent}"aggregateRating": { "@type": "AggregateRating", "ratingValue": "${rating.average}", "ratingCount": "${rating.count}", "bestRating": "5", "worstRating": "1" },\n`;
-}
-
 function updateHome(source, data) {
   if (!ratingRegionPattern.test(source)) throw new Error("index.html is missing the marble:rating markers");
   const rating = ratingToShow(data);
-  let next = source.replace(ratingRegionPattern, ratingRegion(rating));
-
-  next = next.replace(aggregateRatingLinePattern, "");
-  if (rating) {
-    const offers = next.match(/^([ \t]*)"offers": \{/m);
-    if (!offers) throw new Error("index.html JSON-LD has no offers block to place aggregateRating before");
-    next = `${next.slice(0, offers.index)}${aggregateRatingLine(rating, offers[1])}${next.slice(offers.index)}`;
-  }
-  return next;
+  return source.replace(ratingRegionPattern, ratingRegion(rating)).replace(aggregateRatingLinePattern, "");
 }
 
 function rewriteLinks(source, data) {

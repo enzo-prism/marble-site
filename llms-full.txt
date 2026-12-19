@@ -46,6 +46,13 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 - Estimated one-rep max: Epley, 1RM = weight × (1 + reps / 30), from the best set each day, counting only sets of 12 reps or fewer, not adjusted for RPE. Example: 100 kg × 5 = 116.7 kg. Calculator: https://marble-fit.app/tools/one-rep-max-calculator/
 - Relative strength: DOTS = total × 500 / (A·bw⁴ + B·bw³ + C·bw² + D·bw + E), bodyweight in kg, clamped to 40–210 kg (men) or 40–150 kg (women). marble applies it to one lift's estimated 1RM against the nearest weigh-in. Calculator with the published coefficients: https://marble-fit.app/tools/dots-calculator/
 
+## Worked examples
+
+- Apple Notes and handwriting: Squat 5x5 @ 80 kg, RDL 3x8 @ 52.5 kg and calf raises 3x12 @ 40 kg yield 11 sets. Edit the example locally at https://marble-fit.app/guides/log-workouts-from-apple-notes/#try
+- CSV migration: the sample Hevy file drops one warm-up and preserves two working sets. The Strong example preserves two squat sets in kg. https://marble-fit.app/guides/import-hevy-strong-workouts/
+- Garmin Connect writes summaries through Apple Health. Log individual lifts separately for records. https://marble-fit.app/guides/import-garmin-workouts/
+- Progressive overload: compare reps at a fixed weight or weight at a fixed rep count. https://marble-fit.app/guides/track-progressive-overload/
+
 ## How marble compares
 
 - marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and sells Hevy Pro. Hevy runs on iPhone, Android, Apple Watch and the web; marble runs on iPhone and iPad with an Apple Watch companion. Each device keeps a local journal without cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
@@ -57,9 +64,9 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 - [Home](https://marble-fit.app/): what marble is, the type-to-log demo, FAQ
 - [Every feature](https://marble-fit.app/features/): Add, Log, Progress, iOS integrations, Apple Health, privacy
 - [Guides](https://marble-fit.app/guides/)
-- [A Hevy alternative with no account](https://marble-fit.app/guides/hevy-alternative/)
-- [A Strong alternative with nothing to unlock](https://marble-fit.app/guides/strong-alternative/)
-- [Import Hevy and Strong workouts](https://marble-fit.app/guides/import-hevy-strong-workouts/)
+- [A free Hevy alternative with no account](https://marble-fit.app/guides/hevy-alternative/)
+- [A free Strong alternative for iPhone](https://marble-fit.app/guides/strong-alternative/)
+- [Import a Hevy or Strong CSV on iPhone](https://marble-fit.app/guides/import-hevy-strong-workouts/)
 - [Log workouts from Apple Notes](https://marble-fit.app/guides/log-workouts-from-apple-notes/): every supported notation format
 - [Workout notation explained](https://marble-fit.app/guides/workout-notation/): 3x10, 5x5 @ 225, RPE and RIR, AMRAP, EMOM, supersets, tempo
 - [A private, offline workout tracker](https://marble-fit.app/guides/private-offline-workout-tracker/)
@@ -67,6 +74,10 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 - [Log strength training with Apple Watch](https://marble-fit.app/guides/apple-watch-strength-training-log/)
 - [Scan handwritten workouts](https://marble-fit.app/guides/scan-handwritten-workouts/)
 - [Log sets with Siri and Shortcuts](https://marble-fit.app/guides/log-workouts-with-siri/)
+- [Import Garmin workouts](https://marble-fit.app/guides/import-garmin-workouts/)
+- [Track progressive overload](https://marble-fit.app/guides/track-progressive-overload/)
+- [Free workout trackers compared](https://marble-fit.app/guides/free-workout-tracker/)
+- [AI and workout notes](https://marble-fit.app/guides/ai-workout-notes/)
 - [Tools](https://marble-fit.app/tools/)
 - [One-rep max calculator](https://marble-fit.app/tools/one-rep-max-calculator/)
 - [DOTS calculator](https://marble-fit.app/tools/dots-calculator/)
@@ -103,17 +114,19 @@ Each section links to the original page. The release index summarizes past versi
 ## marble.fit — Free Workout Tracker for iPhone and iPad
 
 URL: https://marble-fit.app/
-Summary: Turn workout notes, photos or Hevy and Strong exports into sets. Track lifts offline, log with Siri and control workouts from Apple Watch. Free, no account.
+Summary: Turn Apple Notes, handwritten workouts or Hevy and Strong exports into sets with marble.fit. Track personal records offline on iPhone and iPad. Free, no account.
 
 marble for iPhone and iPad
 
 ### Type your workout. marble logs it.
 
-A free, private workout tracker. Turn notes into sets and track personal records offline.
+Turn Apple Notes, handwritten workouts and training logs into sets, personal records and progress charts. Free, private and offline. No account required.
 
 [Download on the App Store](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=home-hero&mt=8) [Watch the film](https://marble-fit.app/videos/marble-film.mp4)
 
 Free · On the App Store as **marble.fit** · Requires iOS 26 or later
+
+[Try your own workout note](https://marble-fit.app/guides/log-workouts-from-apple-notes/#try)
 
 #### Get the highlights.
 
@@ -196,7 +209,7 @@ Your weekly goal on the Home Screen.
 
 ##### Siri and Shortcuts
 
-Log a set by voice.
+[Log a set by voice with Siri.](https://marble-fit.app/guides/log-workouts-with-siri/)
 
 ##### Quick log
 
@@ -204,7 +217,7 @@ From Control Center or the Action button.
 
 ##### Apple Health
 
-Import Apple Watch and Garmin sessions.
+Import [Apple Watch](https://marble-fit.app/guides/apple-watch-strength-training-log/#import) and [Garmin](https://marble-fit.app/guides/import-garmin-workouts/) sessions.
 
 ##### Spotlight
 
@@ -257,7 +270,7 @@ More of the app, with sample data.
 
 **Your rhythm.** Every training day on one calendar.
 
-**Every sprint has a target.** Reps, distance and time to hit.
+**Every sprint has a target.** [Track sprint times](https://marble-fit.app/guides/sprint-training-log/) to the tenth.
 
 **Your exercises, your way.** An emoji, a muscle group and a default rest.
 
@@ -281,19 +294,19 @@ Clearer progress, more ways to log, and the same review-before-save control.
 #### Questions about marble.
 
 **Q: What is marble.fit?**
-marble.fit is the App Store name for marble, a free workout tracker for iPhone and iPad. Type `Squat 5x5 @ 225 lb` and marble builds five sets of five reps at 225 lb. Review them, save and follow your personal records over time.
+marble.fit is a free workout tracker for iPhone and iPad by [Lorenzo Quaid Sison](https://marble-fit.app/about/). Type `Squat 5x5 @ 225 lb` and marble builds five sets of five reps at 225 lb. Review them, save and [compare your lifts over time](https://marble-fit.app/guides/track-progressive-overload/).
 
 **Q: Can I log a workout from a photo or by voice?**
 You can [scan a notebook page](https://marble-fit.app/guides/scan-handwritten-workouts/) or dictate a workout in marble on compatible devices. Check the text and review the sets before saving. For one set at a time, [use Siri and Shortcuts](https://marble-fit.app/guides/log-workouts-with-siri/).
 
 **Q: Is marble free?**
-Yes. Every feature is free, with no subscription, no ads, and nothing to unlock.
+Yes. Every feature is free, with no subscription, no ads, and nothing to unlock. [Compare free workout trackers](https://marble-fit.app/guides/free-workout-tracker/).
 
 **Q: Does marble work offline?**
 Yes. Logging, parsing, progress, and storage all run on your iPhone or iPad. There is no marble account or server to connect to.
 
 **Q: Does marble need Apple Intelligence?**
-No. Where Apple Intelligence is available, marble uses it on device to structure workouts written as prose. Gym notation such as “Squat 5x5 @ 225” and Hevy or Strong CSVs are read by an on-device parser on every supported device. Either way, you review everything before it is saved.
+No. Where available, [Apple Intelligence helps structure workout notes](https://marble-fit.app/guides/ai-workout-notes/) on your device. Gym notation such as “Squat 5x5 @ 225” and Hevy or Strong CSVs are read by an on-device parser on every supported device. Either way, you review everything before it is saved.
 
 **Q: Can I import my history from Hevy or Strong?**
 Yes. In Add, choose your [Hevy or Strong CSV export](https://marble-fit.app/guides/import-hevy-strong-workouts/), then review each workout, exercise match and set before saving.
@@ -349,7 +362,7 @@ Gym notation like `Squat 5x5 @ 225`, everyday notes, circuits, or set ladders. C
 
 ##### On-device parsing
 
-Notation and CSV parsing on every supported device. Apple Intelligence can help with prose on compatible devices, in supported languages, when available. Its readings are checked against your original notes before you review them.
+Notation and CSV parsing on every supported device. [Apple Intelligence can help with prose](https://marble-fit.app/guides/ai-workout-notes/) on compatible devices, in supported languages, when available. Its readings are checked against your original notes before you review them.
 
 ##### Your preferred units
 
@@ -361,11 +374,11 @@ Log the same typed workout on different days. Same-day duplicate protection keep
 
 ##### Multi-day Notes
 
-Paste a week. Dates, weekdays and `Day 1` labels split it into workouts.
+[Paste a week from Apple Notes.](https://marble-fit.app/guides/log-workouts-from-apple-notes/#try) Dates, weekdays and `Day 1` labels split it into workouts.
 
 ##### Hevy and Strong CSV
 
-RPE, notes, failure sets and session times come across. Warm-ups are skipped.
+Import a [Hevy CSV](https://marble-fit.app/guides/import-hevy-strong-workouts/#hevy) or [Strong CSV](https://marble-fit.app/guides/import-hevy-strong-workouts/#strong). Check weights, reps and notes before saving. Hevy warm-ups are skipped.
 
 ##### Review before saving
 
@@ -419,7 +432,7 @@ Give each training day a plan.
 
 ##### Sprints to the tenth
 
-Distance, reps and a target time, timed to 0.1 seconds.
+[Track sprint times](https://marble-fit.app/guides/sprint-training-log/) to 0.1 seconds alongside distance, reps and a target time.
 
 ##### Rest timer
 
@@ -453,7 +466,7 @@ See your weekly volume, best week and training calendar. Check which lifts are p
 
 ##### PR feed and rep records
 
-Every real record, and your best weight at each rep count.
+See your best weight at each rep count and [track progressive overload](https://marble-fit.app/guides/track-progressive-overload/) across sessions.
 
 ##### Progression hints
 
@@ -529,7 +542,7 @@ Export completed strength sessions with an effort score or track a live workout 
 
 ##### Import workouts
 
-Import session summaries from Apple Watch or Garmin via Apple Health, including duration, calories and heart rate when available. Enter individual sets in marble.
+Import session summaries from Apple Watch or [Garmin via Apple Health](https://marble-fit.app/guides/import-garmin-workouts/), including duration, calories and heart rate when available. Enter individual sets in marble.
 
 Privacy and data
 
@@ -572,11 +585,11 @@ Guides
 
 ### Workout logging guides.
 
-Bring over your history, turn notes into sets and log your next session from your phone or wrist.
+Compare free trackers, bring over your history and turn handwritten or typed notes into sets. See how to track progress on iPhone.
 
-- [**A Hevy alternative with no account** How marble compares with Hevy, what you give up, and how to bring your Hevy history across.](https://marble-fit.app/guides/hevy-alternative/)
-- [**A Strong alternative with nothing to unlock** How marble compares with Strong, what you give up, and how to bring your Strong history across.](https://marble-fit.app/guides/strong-alternative/)
-- [**Import Hevy and Strong workouts** Bring a Hevy or Strong CSV export into marble, check every match, and keep your history.](https://marble-fit.app/guides/import-hevy-strong-workouts/)
+- [**A free Hevy alternative with no account** How marble compares with Hevy, what you give up, and how to bring your Hevy history across.](https://marble-fit.app/guides/hevy-alternative/)
+- [**A free Strong alternative for iPhone** How marble compares with Strong, what you give up, and how to bring your Strong history across.](https://marble-fit.app/guides/strong-alternative/)
+- [**Import a Hevy or Strong CSV on iPhone** Bring a Hevy or Strong CSV export into marble, check every match, and keep your history.](https://marble-fit.app/guides/import-hevy-strong-workouts/)
 - [**Log workouts from Apple Notes** Paste a note, even a whole week of them, and turn gym shorthand into sets you review before saving.](https://marble-fit.app/guides/log-workouts-from-apple-notes/)
 - [**Workout notation explained** What 3x10, 5x5 @ 225, RPE 8, AMRAP, EMOM and A1/A2 mean, with a glossary and examples.](https://marble-fit.app/guides/workout-notation/)
 - [**A private, offline workout tracker** What stays on your iPhone, what leaves only when you choose, and how to keep a backup without an account.](https://marble-fit.app/guides/private-offline-workout-tracker/)
@@ -584,22 +597,26 @@ Bring over your history, turn notes into sets and log your next session from you
 - [**Log strength training with Apple Watch** Control a workout from your wrist or import an Apple Watch or Garmin session through Apple Health.](https://marble-fit.app/guides/apple-watch-strength-training-log/)
 - [**Scan handwritten workouts** Scan a gym notebook or import a photo on iPhone. Check the exercise names, weights and reps marble reads before adding them to your workout history.](https://marble-fit.app/guides/scan-handwritten-workouts/)
 - [**Log workouts with Siri** Use Siri for a single set, repeat your last lift with Shortcuts or dictate a full workout for review. See how to record weights, distance and sprint times.](https://marble-fit.app/guides/log-workouts-with-siri/)
+- [**Import Garmin workouts** Connect Garmin to Apple Health and import workout summaries into marble. Check permissions, troubleshoot a missing session and see which lifting details transfer.](https://marble-fit.app/guides/import-garmin-workouts/)
+- [**Track progressive overload** Compare reps, weights and estimated one-rep max across workouts with a three-session example. Learn which records to check in marble on iPhone.](https://marble-fit.app/guides/track-progressive-overload/)
+- [**Free workout trackers compared** Compare marble.fit, Apple Notes, Hevy and Strong on iPhone. See which features are free, where routine limits apply and how to keep your workout history.](https://marble-fit.app/guides/free-workout-tracker/)
+- [**AI and workout notes** See how marble.fit reads workout notes on iPhone, when Apple Intelligence helps, and how to catch missing reps or wrong weights before saving.](https://marble-fit.app/guides/ai-workout-notes/)
 
 ---
 
-## A Hevy alternative with no account | marble
+## Free Hevy Alternative for iPhone With No Account | marble
 
 URL: https://marble-fit.app/guides/hevy-alternative/
-Updated: 2026-12-15
-Summary: Looking for a Hevy alternative? marble is a free, private workout log for iPhone and iPad. Import your Hevy CSV and train offline, with no account or subscription.
+Updated: 2026-12-19
+Summary: Switch from Hevy to marble.fit on iPhone. See a real CSV example, which sets carry over and what you give up without cloud sync or a social feed.
 
 Switching from Hevy
 
-### A Hevy alternative with no account
+### A free Hevy alternative with no account
 
-If you like logging in Hevy but don’t want an account, a social feed or a Pro upgrade, marble is a private workout journal for iPhone and iPad. Export your Hevy history as a CSV, import it into marble, and check every workout before it’s saved. Every feature is free, and your training stays on your device.
+marble is a free workout tracker for iPhone and iPad that imports your Hevy history without a marble account. Review each workout before saving it offline. Stay with Hevy if you rely on a social feed, Android or automatic sync between devices.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
 
 #### marble and Hevy, side by side
 
@@ -615,6 +632,8 @@ Hevy is a popular workout tracker with a social side. marble is a private journa
 | Adding a workout | Type or paste it in your own words, import a file, or log set by set. | Log set by set, from a routine or an empty workout. |
 | Platforms | iPhone and iPad with an Apple Watch companion for iPhone workouts. | iPhone, Android, Apple Watch and the web. |
 
+[Compare free workout trackers](https://marble-fit.app/guides/free-workout-tracker/) if you also log workouts in Apple Notes.
+
 #### What you get with marble
 
 - **Write a workout the way you’d text it.** Type `Squat 5x5 @ 225`, or paste a whole week from Notes, and marble turns it into sets on your device.
@@ -624,7 +643,7 @@ Hevy is a popular workout tracker with a social side. marble is a private journa
 - **Built into iOS.** Widgets, Siri and Shortcuts, a rest timer in the Dynamic Island, and Apple Health.
 - **Private by design.** No account, ads or marble server. The App Store privacy label reads Data Not Collected, and [the source code is public](https://github.com/enzo-prism/marble).
 
-#### What you give up
+#### When should I keep Hevy?
 
 marble does less than Hevy in a few places. Know them before you switch.
 
@@ -634,14 +653,18 @@ marble does less than Hevy in a few places. Know them before you switch.
 - The [Apple Watch companion](https://marble-fit.app/guides/apple-watch-strength-training-log/) controls a paired iPhone workout. Use the phone to change the weight or rep count.
 - The import goes one way. marble’s backup is a JSON file for marble, not a Hevy file.
 
-#### Bring your Hevy history
+#### How do I move my Hevy workouts to marble?
 
-1. **Export a CSV from Hevy.** Look for the export option in Hevy’s settings, and save the file to Files.
+The sample Push Day has three bench press rows. marble skips the 135 lb warm-up and keeps eight reps at 185 lb and six at 155 lb. The second set is marked as a drop set.
+
+[Download the sample Hevy CSV](https://marble-fit.app/samples/hevy.csv) to try the steps below. Leave the example in review to keep it out of your history.
+
+1. In [Hevy on iPhone](https://help.hevyapp.com/hc/en-us/articles/43708290987415-Exporting-Your-Data-from-Hevy), open **Profile → Settings → Export & Import Data → Export Data**. Choose workout data. Save the CSV to Files.
 2. **Open Add in marble** and tap Choose File, then pick the export.
 3. **Review the workouts.** Each Hevy workout becomes one marble workout, with RPE, notes, session times, drop sets and failure sets. Warm-up sets are skipped.
 4. **Choose what to add, then save.** Workouts already in your journal stay unselected, so a newer export can be imported later without duplicates.
 
-The [import guide](https://marble-fit.app/guides/import-hevy-strong-workouts/) lists exactly which Hevy columns come across and what to check.
+The [Hevy import guide](https://marble-fit.app/guides/import-hevy-strong-workouts/#hevy) lists exactly which Hevy columns come across and what to check.
 
 Hevy details from its [App Store listing](https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350) and [help centre](https://help.hevyapp.com/hc/en-us/articles/34462203494679-Login-Options-Explained-Email-Password-Google-and-Apple-Sign-In), checked November 6, 2026. Plans and prices change, so check there for the current details. marble isn’t affiliated with Hevy.
 
@@ -663,19 +686,19 @@ No. marble is a private journal. There is no profile, feed or follower list, and
 
 ---
 
-## A Strong alternative with nothing to unlock | marble
+## Free Strong App Alternative With Unlimited Workout Logging | marble
 
 URL: https://marble-fit.app/guides/strong-alternative/
-Updated: 2026-12-15
-Summary: Looking for a Strong app alternative? marble is a free, private workout log for iPhone and iPad. Import your Strong CSV and train offline with nothing to unlock.
+Updated: 2026-12-19
+Summary: Move your Strong workout history to marble.fit on iPhone. See how kilogram exports, session duration and set notes carry over. No account or subscription.
 
 Switching from Strong
 
-### A Strong alternative with nothing to unlock
+### A free Strong alternative for iPhone
 
-If you like Strong’s plain, fast logging but don’t want an account or a PRO upgrade, marble is a private workout journal for iPhone and iPad. Export your Strong history as a CSV, import it into marble, and check every workout before it’s saved. Every feature is free, and your training stays on your device.
+marble is a free alternative to Strong for iPhone and iPad. Log as many workouts as you like, import your Strong CSV and track records offline without an account. If you need Android or automatic cloud sync, Strong is a better fit.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
 
 #### marble and Strong, side by side
 
@@ -690,6 +713,8 @@ Strong is a long-running, no-frills workout log. marble is a private journal you
 | Adding a workout | Type or paste it in your own words, import a file, or log set by set. | Log set by set, from a template or an empty workout. |
 | Platforms | iPhone and iPad with an Apple Watch companion for iPhone workouts. | iPhone, Android and Apple Watch. |
 
+[Compare free workout trackers](https://marble-fit.app/guides/free-workout-tracker/) if you also log workouts in Apple Notes.
+
 #### What you get with marble
 
 - **Write a workout the way you’d text it.** Type `Squat 5x5 @ 225`, or paste a whole week from Notes, and marble turns it into sets on your device.
@@ -699,7 +724,7 @@ Strong is a long-running, no-frills workout log. marble is a private journal you
 - **Built into iOS.** Widgets, Siri and Shortcuts, a rest timer in the Dynamic Island, and Apple Health.
 - **Private by design.** No account, ads or marble server. The App Store privacy label reads Data Not Collected, and [the source code is public](https://github.com/enzo-prism/marble).
 
-#### What you give up
+#### When should I keep Strong?
 
 marble does less than Strong in a few places. Know them before you switch.
 
@@ -708,14 +733,18 @@ marble does less than Strong in a few places. Know them before you switch.
 - The [Apple Watch companion](https://marble-fit.app/guides/apple-watch-strength-training-log/) controls a paired iPhone workout. Use the phone to change the weight or rep count.
 - The import goes one way. marble’s backup is a JSON file for marble, not a Strong file.
 
-#### Bring your Strong history
+#### How do I move my Strong workouts to marble?
 
-1. **Export your data from Strong** as a CSV, and save the file to Files.
+The sample Leg Day becomes a 60-minute workout. You get two sets of five squats at 80 kg and 82.5 kg. The belt note stays with the first set, and “Heavy day” stays with the workout.
+
+[Download the sample Strong CSV](https://marble-fit.app/samples/strong.csv) to try the steps below. Leave the example in review to keep it out of your history.
+
+1. In [Strong on iPhone](https://help.strongapp.io/article/235-export-workout-data), open **Settings → Export Strong Data**. Save the CSV to Files.
 2. **Open Add in marble** and tap Choose File, then pick the export.
 3. **Review the workouts.** The date, workout name, duration, set order, weight, reps, distance, seconds, notes and RPE come across. Squat (Barbell) and Squat (Dumbbell) stay separate exercises.
 4. **Choose what to add, then save.** Workouts already in your journal stay unselected, so a newer export can be imported later without duplicates.
 
-Exports in kilograms, with semicolons and decimal commas, work too. The [import guide](https://marble-fit.app/guides/import-hevy-strong-workouts/) has the details.
+Exports in kilograms, with semicolons and decimal commas, work too. The [Strong import guide](https://marble-fit.app/guides/import-hevy-strong-workouts/#strong) has the details.
 
 Strong details from its [App Store listing](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577) and [help centre](https://help.strongapp.io/article/143-strong-account), checked November 6, 2026. Plans and prices change, so check there for the current details. marble isn’t affiliated with Strong.
 
@@ -737,33 +766,57 @@ Yes. Import a CSV, use marble for a while, and import a newer export later. Work
 
 ---
 
-## Import Hevy and Strong workouts into marble | marble
+## How to Import Hevy or Strong CSV Files on iPhone | marble
 
 URL: https://marble-fit.app/guides/import-hevy-strong-workouts/
-Updated: 2026-09-24
-Summary: How to import a Hevy or Strong CSV export into marble on iPhone: what carries over, what to check in review, and what stays behind. On-device, no account.
+Updated: 2026-12-19
+Summary: Export from Hevy or Strong, open the CSV in marble.fit and review your workouts offline. Try sample files and see what happens to warm-ups, units and notes.
 
 Guide
 
-### How to import Hevy and Strong workouts into marble
+### How to import a Hevy or Strong CSV on iPhone
 
-Export your workouts as a CSV from Hevy or Strong, open the Add tab in marble, tap Choose File, and review the workouts it finds before you save. The file is read by marble’s own parser on your iPhone. Nothing is uploaded, and you don’t need an account.
+Save your workout export to Files. Open **Add** in marble, tap **Choose File** and select the CSV. Check the workouts before saving. The file stays on your iPhone or iPad and works without Apple Intelligence or a marble account.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated September 24, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
 
-#### Before you start
+Jump to Hevy, Strong or reviewing your import. You need iOS or iPadOS 26 or later.
 
-You need marble on an iPhone or iPad running iOS or iPadOS 26 or later, and a CSV export from Hevy or Strong saved somewhere the Files app can reach. Both apps can export your workout history as a CSV file. Look for the export option in each app’s settings.
+#### How do I export workouts from Hevy?
 
-CSV import doesn’t use Apple Intelligence. These files are tables, so marble reads them with a deterministic parser that works the same way on every supported device.
+In [Hevy](https://help.hevyapp.com/hc/en-us/articles/43708290987415-Exporting-Your-Data-from-Hevy), open **Profile → Settings → Export & Import Data → Export Data**. Choose workout data instead of measurements. Save the file to Files, then choose it in marble’s Add tab.
 
-#### Steps
+[Download a sample Hevy CSV](https://marble-fit.app/samples/hevy.csv). The three bench press rows below give you two working sets.
 
-1. **Export a CSV** from Hevy or Strong and save it to Files.
-2. **Open Add in marble** and tap Choose File. Pick the export. You can select more than one file, and if they have the same header row, marble merges them into one import. You can also paste the CSV text straight into the composer.
-3. **Let marble split it into workouts.** Each workout title and start time becomes one workout. A long history shows up as a list on Review Workouts, with counts of library matches, new exercises and weak matches for each one.
-4. **Check the exercise matches.** Exact and strong name matches link to exercises already in your library. Weak matches stay as suggestions and default to creating a new exercise, so a movement is never quietly merged into the wrong one.
-5. **Choose what to add, then save.** Workouts that are already in your journal stay unselected, so importing the same file twice doesn’t create duplicates. Until you confirm, nothing is logged.
+*Push Day · Hevy import*
+
+| Row | Reps × load | In review |
+| --- | --- | --- |
+| Warm-up | 8 × 135 lb | Skipped |
+| Normal | 8 × 185 lb | Set 1, RPE 8 |
+| Drop set | 6 × 155 lb | Set 2, RPE 9, drop set note |
+
+#### How do I export workouts from Strong?
+
+In [Strong on iPhone](https://help.strongapp.io/article/235-export-workout-data), open **Settings → Export Strong Data**. Save the CSV to Files. In marble, choose the file in Add and check the weight unit against your original workout.
+
+[Download a sample Strong CSV](https://marble-fit.app/samples/strong.csv). Look for Leg Day, a 60-minute session. Its `Weight (kg)` column fixes both squat sets in kilograms.
+
+*Leg Day · Strong import*
+
+| Squat | Reps × load | In review |
+| --- | --- | --- |
+| Set 1 | 5 × 80 kg | RPE 7, belt note |
+| Set 2 | 5 × 82.5 kg | RPE 8 |
+
+#### How do I check the import?
+
+These samples contain fictional training data. [Get marble for iPhone or iPad](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=guide-csv-example&mt=8) and stop at review if you are trying a sample. Save only your own sessions.
+
+1. **Open Add in marble** and tap Choose File. Pick the export. You can select more than one file, and if they have the same header row, marble merges them into one import. You can also paste the CSV text straight into the composer.
+2. **Let marble split it into workouts.** Each workout title and start time becomes one workout. A long history shows up as a list on Review Workouts, with counts of library matches, new exercises and weak matches for each one.
+3. **Check the exercise matches.** Exact and strong name matches link to exercises already in your library. Weak matches stay as suggestions and default to creating a new exercise, so a movement is never quietly merged into the wrong one.
+4. **Choose what to add, then save.** Workouts that are already in your journal stay unselected, so importing the same file twice doesn’t create duplicates. Until you confirm, nothing is logged.
 
 #### What carries over
 
@@ -785,16 +838,19 @@ CSV import doesn’t use Apple Intelligence. These files are tables, so marble r
 
 #### What the files look like
 
-marble recognises each app from the header row. For example:
+The first row tells marble which app wrote the file. These are the opening lines of the two examples.
 
 ```
 title,start_time,end_time,exercise_title,set_index,set_type,weight_lbs,reps,rpe
-Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,0,normal,185,8,8
+Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,0,warmup,135,8,
+Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,1,normal,185,8,8
+Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,2,dropset,155,6,9
 ```
 
 ```
-Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE
-2025-01-15 18:00:00,Leg Day,60m,Squat,1,225,5,0,0,belt,Heavy day,7
+Date,Workout Name,Duration,Exercise Name,Set Order,Weight (kg),Reps,Distance,Seconds,Notes,Workout Notes,RPE
+2025-01-15 18:00:00,Leg Day,60m,Squat,1,80,5,0,0,belt,Heavy day,7
+2025-01-15 18:00:00,Leg Day,60m,Squat,2,82.5,5,0,0,,Heavy day,8
 ```
 
 If you shared a single workout as text rather than a file, paste that too. Lines such as `Set 1: 60 kg x 10` under an exercise name are read as sets.
@@ -827,7 +883,7 @@ No. Hevy warm-up sets are skipped. Drop sets and failure sets are kept and tagge
 ## Log workouts from Apple Notes into a tracker | marble
 
 URL: https://marble-fit.app/guides/log-workouts-from-apple-notes/
-Updated: 2026-12-15
+Updated: 2026-12-19
 Summary: Paste a workout from Apple Notes into marble and get structured sets: supported gym notation, multi-day notes, rest and RPE, and what needs Apple Intelligence.
 
 Guide
@@ -836,7 +892,29 @@ Guide
 
 Copy the note, paste it into the Add tab in marble, and review the sets it builds before you save. Gym shorthand like `Bench 3x8 @ 185` is read on every device. A note that covers several days is split into separate workouts.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
+
+#### Try a workout note
+
+Edit a weight or paste a few lines using the format below. This small browser demo reads sets, reps and a weight in kg or lb. Your text stays in this tab. The app also reads other formats and multi-day notes.
+
+Workout note
+
+```
+Squat 5x5 @ 80 kg
+RDL 3x8 @ 52.5 kg
+Calf raises 3x12 @ 40 kg
+```
+
+**3 exercises · 11 sets**
+
+- Squat · 5 × 5 · 80 kg
+- RDL · 3 × 8 · 52.5 kg
+- Calf raises · 3 × 12 · 40 kg
+
+Copy the note, then paste it into Add in [marble for iPhone or iPad](https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&ct=guide-notes-demo&mt=8). Check the numbers, especially decimal weights, before saving a real workout.
+
+Writing in sentences? See [when Apple Intelligence helps read workout notes](https://marble-fit.app/guides/ai-workout-notes/).
 
 #### Steps
 
@@ -930,7 +1008,7 @@ Yes. Shortcuts can hand text straight to Add. If a draft is already open, you ch
 ## A private, offline workout tracker with no account | marble
 
 URL: https://marble-fit.app/guides/private-offline-workout-tracker/
-Updated: 2026-12-15
+Updated: 2026-12-19
 Summary: marble is a free workout tracker for iPhone with no account, no ads and no third-party tracking. Here is what stays on your device and how to back it up.
 
 Guide
@@ -939,7 +1017,7 @@ Guide
 
 marble keeps your training on your iPhone or iPad. There is no sign-up, no marble account or server, no ads and no third-party tracking. Logging, parsing and analysis all work offline, and you keep your own copy with a JSON backup.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
 
 #### What “private” means here
 
@@ -948,6 +1026,10 @@ By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 
 - **No ads or third-party tracking** in the app.
 - **Analysis runs on the device.** Estimated 1RM trends, records, the monthly report and Daily Highlights are all calculated from your own sets on the iPhone.
 - **Parsing runs on the device too.** Typed and pasted workouts, CSV files and scanned pages are read locally. When Apple Intelligence structures a sentence, it does that on device as well.
+
+#### Can I track workouts without a subscription?
+
+Yes. All marble features are free. You can keep a local history, import a CSV and see your records without paying for a plan. If you need shared routines or automatic syncing, [compare the free options in marble, Hevy, Strong and Apple Notes](https://marble-fit.app/guides/free-workout-tracker/).
 
 #### How to check it
 
@@ -1070,7 +1152,7 @@ Each rep in Log shows whether it hit the target, the fastest reps get a badge, a
 ## Apple Watch strength training and Garmin imports | marble
 
 URL: https://marble-fit.app/guides/apple-watch-strength-training-log/
-Updated: 2026-12-15
+Updated: 2026-12-19
 Summary: Control your iPhone workout from Apple Watch, repeat sets and manage rest. See what Apple Health imports from Watch or Garmin and how to avoid duplicate workouts.
 
 Guide
@@ -1079,7 +1161,7 @@ Guide
 
 Use the marble companion on a paired Apple Watch to start an iPhone workout, repeat your last confirmed set, manage rest and finish. If you already recorded the session on Apple Watch or Garmin, import its summary through Apple Health and enter the weights and reps in marble.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
 
 #### How do I log sets from my wrist?
 
@@ -1115,6 +1197,8 @@ A 45-minute lifting session imports as a duration entry. If you want a personal 
 
 Garmin keeps per-set strength detail in its own service, and it doesn’t pass through Apple Health. marble connects only through Apple Health and never asks for your Garmin password.
 
+See [Garmin setup and troubleshooting](https://marble-fit.app/guides/import-garmin-workouts/) for the two permissions to check and a worked example.
+
 #### Why is a workout missing?
 
 Check the date range first. If you can see the workout in Health but not in marble, check marble’s workout read permission in Health. If Garmin Connect has yet to send the session to Health, sync it there first.
@@ -1143,7 +1227,7 @@ Turn on Apple Health syncing in the Garmin Connect app. Garmin workouts then app
 ## Workout notation explained: 3x10, 5x5, @, RPE, AMRAP | marble
 
 URL: https://marble-fit.app/guides/workout-notation/
-Updated: 2026-11-24
+Updated: 2026-12-19
 Summary: What gym notation means: 3x10 and 5x5, weight after @, RPE and RIR, AMRAP, EMOM, supersets like A1/A2, rest and tempo, with examples and a glossary.
 
 Guide
@@ -1152,7 +1236,7 @@ Guide
 
 In gym notation, sets come before reps: `3x10` means 3 sets of 10 reps. A load follows `@`, so `Squat 5x5 @ 225` is five sets of five at 225. `RPE 8` rates effort out of 10, about two reps short of failure, and `AMRAP` means as many reps as possible.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Published November 24, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
 
 #### Sets and reps
 
@@ -1215,6 +1299,10 @@ Tempo gives the seconds for each phase of a rep. In `tempo 3-0-1`, you lower for
 | Rounds | A circuit repeated a number of times. | `3 rounds: 10 pushups + 15 squats` |
 | Tempo | Seconds for each phase of a rep. | `tempo 3-0-1` |
 
+#### What does 5x5 @ 80 kg look like in a log?
+
+`Squat 5x5 @ 80 kg` gives five entries of five reps each, or 25 reps in total. Change the weight to 82.5 kg in the [interactive workout note](https://marble-fit.app/guides/log-workouts-from-apple-notes/#try) and the rep count stays the same. See how to [compare those sessions over time](https://marble-fit.app/guides/track-progressive-overload/).
+
 #### How marble reads it
 
 Paste notation like this into marble and it becomes sets you review before saving, on the device, without Apple Intelligence. A few specifics:
@@ -1256,7 +1344,7 @@ Letters group exercises and numbers give their order. A1 and A2 are a superset: 
 ## Scan a handwritten workout log on iPhone | marble
 
 URL: https://marble-fit.app/guides/scan-handwritten-workouts/
-Updated: 2026-12-15
+Updated: 2026-12-19
 Summary: Scan a gym notebook or import a photo on iPhone. Check the exercise names, weights and reps marble reads before adding them to your workout history.
 
 Guide
@@ -1265,7 +1353,7 @@ Guide
 
 Open **Log** in marble, choose **Import Workouts** and photograph a page or pick a saved image. marble reads the text on your device. Compare the sets with the original photo and correct any mistakes before saving.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
 
 #### How do I scan a paper workout log?
 
@@ -1276,7 +1364,11 @@ By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 15, 
 
 #### What should the review look like?
 
-Suppose your notebook has these three lines. If the scan misses a number, you can type the corrected line in Add using the same format.
+Start with this example. Check the three lines against the original, especially the decimal in the second line.
+
+AI-generated sample notebook. [Download the practice image](https://marble-fit.app/images/workout-notebook.webp) to try a scan.
+
+After correcting any recognition errors, these are the lines to review.
 
 ```
 Squat 5x5 @ 80 kg
@@ -1284,9 +1376,9 @@ RDL 3x8 @ 52.5 kg
 Calf raises 3x12 @ 40 kg
 ```
 
-Expect eleven sets across three exercises. The squat accounts for five sets of five reps. The Romanian deadlift (RDL) adds three sets of eight at **52.5 kg**. The last three sets are calf raises, twelve reps each.
+The corrected text produces eleven sets across three exercises. The squat accounts for five sets of five reps. The Romanian deadlift (RDL) adds three sets of eight at **52.5 kg**. The last three sets are calf raises, twelve reps each.
 
-A count of eleven alone won’t catch a misread weight. If the review says 525 kg, put the decimal back before saving. An explicit kg or lb overrides your usual unit. See the [workout notation guide](https://marble-fit.app/guides/workout-notation/) for more examples.
+A count of eleven alone won’t catch a misread weight. If the review says 525 kg, put the decimal back before saving. An explicit kg or lb overrides your usual unit. See the [workout notation guide](https://marble-fit.app/guides/workout-notation/) for more examples. You can also [edit these three lines and check the counts](https://marble-fit.app/guides/log-workouts-from-apple-notes/#try).
 
 #### What if the writing is hard to read?
 
@@ -1294,7 +1386,7 @@ Try a tighter crop or a brighter photo. If a table still mixes exercises and num
 
 Already have the workout as text? [Paste it from Notes](https://marble-fit.app/guides/log-workouts-from-apple-notes/) to skip text recognition entirely.
 
-Five sets of squats, three of RDLs and three of calf raises add up to eleven sets in review.
+Example review screen for a typed leg day with the same set counts. The sample photo above illustrates what to check.
 
 #### Questions
 
@@ -1362,6 +1454,228 @@ Yes. marble provides workout session actions as well as actions for logging or r
 
 **Q: How do I check what I lifted last time?**
 Search Workout History for the exercise and open the session to see your sets. Shortcuts can also look up the last performed date, heaviest set and usual range.
+
+---
+
+## Import Garmin Workouts on iPhone via Apple Health | marble
+
+URL: https://marble-fit.app/guides/import-garmin-workouts/
+Updated: 2026-12-19
+Summary: Connect Garmin to Apple Health and import workout summaries into marble. Check permissions, troubleshoot a missing session and see which lifting details transfer.
+
+Guide
+
+### How to import Garmin workouts on iPhone
+
+Garmin Connect can send workouts to Apple Health. On your iPhone, open **Log → Import Workouts** in marble and load Apple Health to see them. A strength session brings over a summary. Enter individual lifts in marble to track sets, reps and personal records.
+
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
+
+#### How do I connect Garmin to marble?
+
+1. **Let Garmin write workouts.** Pair your watch in Garmin Connect. Open Health on your iPhone, tap your profile picture, then Apps and Services → Garmin Connect. Allow it to write Workouts. See [Garmin’s sharing instructions](https://support.garmin.com/en-US/?faq=lK5FPB9iPF5PXFkIpFlFPA).
+2. **Sync the watch.** Open Garmin Connect and wait for the latest activity. Check the workout date and duration in Apple Health before switching to marble.
+3. **Let marble read workouts.** In Log → Import Workouts, connect Apple Health and allow workout access. Select a date range that includes the session and tap Load.
+4. **Check the source.** Look for the Garmin badge. Select the session and import it once. If the same workout was recorded by a second device, compare the start times before selecting both.
+
+#### What does a Garmin strength workout look like?
+
+Suppose you recorded 45 minutes of strength training on your watch, including three sets of eight bench presses at 135 lb. The Health entry can give marble the 45 minutes. The bench sets stay in Garmin Connect.
+
+For a lift history, enter `Bench 3x8 @ 135 lb` in Add and check the date. If you also send strength sessions from marble to Health, choose one recording for that session to avoid counting it twice. See [how to choose a Health recording](https://marble-fit.app/guides/apple-watch-strength-training-log/#health).
+
+#### Why is my workout missing?
+
+- **Missing from Health.** Sync with Garmin Connect open and check its permission to write Workouts. Confirm that the activity actually reached Health.
+- **In Health but missing from marble.** Check marble’s read permission, widen the date range and load again. Check Recently Imported before trying another import.
+- **Missing the individual sets.** A session summary is expected. You can [paste your lifting notes](https://marble-fit.app/guides/log-workouts-from-apple-notes/) for set-level progress.
+
+The journal shows the entries you save. Add individual lifts to follow records over time.
+
+#### Questions
+
+**Q: Does marble need my Garmin password?**
+No. Garmin Connect writes to Apple Health, and marble reads the workouts you permit through Health.
+
+**Q: Will my entire Garmin history appear?**
+Only sessions available in Apple Health can appear through this route. Check the oldest workout in Health and the date range you loaded in marble.
+
+**Q: Do I need an Apple Watch?**
+No. A compatible iPhone with Garmin Connect and Apple Health is enough for this import.
+
+---
+
+## How to Track Progressive Overload in a Workout Log | marble
+
+URL: https://marble-fit.app/guides/track-progressive-overload/
+Updated: 2026-12-19
+Summary: Compare reps, weights and estimated one-rep max across workouts with a three-session example. Learn which records to check in marble on iPhone.
+
+Guide
+
+### How to track progressive overload
+
+To track progressive overload, compare the same exercise across sessions. Record the load and reps of each set, then check what changed at a similar effort. In marble, use Workout History for the exact sets and Progress for rep records and estimated strength.
+
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
+
+#### What does progress look like in a log?
+
+Here are three example bench press sessions. Each uses three working sets, the same bench setup and a similar effort. The last column multiplies sets by reps by weight.
+
+*Bench press · three comparable sessions*
+
+| Session | Sets × reps | Load | Volume |
+| --- | --- | --- | --- |
+| First | 3 × 8 | 60 kg | 1,440 kg |
+| Second | 3 × 9 | 60 kg | 1,620 kg |
+| Third | 3 × 8 | 62.5 kg | 1,500 kg |
+
+The second session adds three reps. The third beats the first by 2.5 kg at the same rep count, even though its volume is lower than the second. Looking only at weekly volume would hide the heavier set.
+
+#### Where can I see that in marble?
+
+1. Use the same exercise name and unit each time. In Add, enter `Bench 3x8 @ 60 kg` for the first example. Check the three sets and date before saving.
+2. Search Workout History for Bench. Compare the weights, reps, rest and effort of the working sets. Keep different machine or barbell variations separate.
+3. Open Progress and check your best weight at eight reps. In Details, compare the exercise trend with weekly volume for the same period.
+
+#### How can I compare sets with different rep counts?
+
+For sets of up to 12 reps, marble estimates a one-rep max using the Epley formula. The first example gives 60 × (1 + 8 ÷ 30) = 76 kg. The second gives 78 kg and the third about 79.2 kg. These are estimates from logged sets. They do not adjust for effort.
+
+Try your own numbers in the [one-rep max calculator](https://marble-fit.app/tools/one-rep-max-calculator/) or check [how to write RPE and rest times](https://marble-fit.app/guides/workout-notation/).
+
+Top Exercises shows your most frequently logged lifts. Open Details to examine the trend.
+
+#### Questions
+
+**Q: Can I track progress without adding weight?**
+Yes. Compare reps at a fixed weight or record the same sets at a lower perceived effort. Keep the exercise variation and rest period consistent for a useful comparison.
+
+**Q: Is a higher weekly volume a personal record?**
+A volume total can grow because you did more sets. Check the load at a specific rep count to see whether you lifted more for the same number of reps.
+
+**Q: Does a Garmin import include my bench press records?**
+A Garmin workout imported through Health provides a session summary. Log the individual sets in marble to compare weights and reps.
+
+---
+
+## Free Workout Trackers for iPhone Without a Subscription | marble
+
+URL: https://marble-fit.app/guides/free-workout-tracker/
+Updated: 2026-12-19
+Summary: Compare marble.fit, Apple Notes, Hevy and Strong on iPhone. See which features are free, where routine limits apply and how to keep your workout history.
+
+Guide
+
+### Which workout tracker can I use without a subscription?
+
+You can track workouts for free on iPhone with marble, Apple Notes, Hevy or Strong. Choose marble for offline records without an account, Notes for a plain journal, Hevy for shared routines or Strong for a template-based log.
+
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
+
+#### What can I do for free?
+
+Logging a session and saving a reusable routine are different things. A limit on templates doesn’t mean you have to stop recording workouts.
+
+*Free options on iPhone · December 2026*
+
+| App | Good for | Trade-off |
+| --- | --- | --- |
+| marble.fit | Paste notes, review sets and chart records offline | iOS 26 or later. Move journals by backup, without automatic sync. |
+| Apple Notes | Write in your own format | Count reps and compare personal records yourself. |
+| Hevy | Follow friends and share routines | Up to four routines on the free plan. |
+| Strong | Repeat a small rotation of workouts | Three custom routines on the free plan. Unlimited workouts. |
+
+Check the [Hevy free plan](https://help.hevyapp.com/hc/en-us/articles/38279350428695-What-will-happen-to-my-account-if-I-switch-from-Pro-to-the-free-version) and [Strong listing](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577) for current limits. This comparison is written by marble’s developer.
+
+#### Which app fits my training?
+
+- **I already write everything down.** Keep using Notes if you just want to reread past workouts. To see records for each lift, [try converting a note into sets](https://marble-fit.app/guides/log-workouts-from-apple-notes/#try).
+- **I use a training partner’s routines.** A shared routine can be more useful than a private journal. Check the [Hevy comparison](https://marble-fit.app/guides/hevy-alternative/) before moving.
+- **I repeat the same three workouts.** Those three custom routines fit Strong’s free plan. For offline training with no sign-up, [see how Strong compares to marble](https://marble-fit.app/guides/strong-alternative/).
+
+#### How do I try another tracker without losing history?
+
+Keep your original log. Export one copy and [review the CSV in marble](https://marble-fit.app/guides/import-hevy-strong-workouts/) before saving. Compare dates, weights, unit labels and the final set of an exercise you know. Hevy warm-ups are skipped. A marble backup restores into marble only.
+
+A portable backup moves a marble journal to another device. Keep progress photos separately.
+
+#### Questions
+
+**Q: Does marble charge for progression charts?**
+No. Progress, personal records, CSV imports and backups are all included. There is no subscription or paid unlock.
+
+**Q: Can I use marble without an account?**
+Yes. Your journal stays on your iPhone or iPad. Export a JSON backup before changing devices. Save progress photos and videos separately.
+
+**Q: Which app works on Android too?**
+Hevy and Strong have Android apps. marble is available on iPhone and iPad, with a paired Apple Watch companion.
+
+---
+
+## Can AI Turn Workout Notes Into a Training Log? | marble
+
+URL: https://marble-fit.app/guides/ai-workout-notes/
+Updated: 2026-12-19
+Summary: See how marble.fit reads workout notes on iPhone, when Apple Intelligence helps, and how to catch missing reps or wrong weights before saving.
+
+Guide
+
+### Can AI turn workout notes into a training log?
+
+Yes. On supported devices, marble can use Apple Intelligence to turn a description of a workout into editable sets. You review the result before saving. Gym shorthand and Hevy or Strong CSV files work offline without Apple Intelligence.
+
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
+
+#### What does a sentence become?
+
+Suppose you wrote this after training.
+
+I did two sets of five squats at 100 kg, then three planks of 45 seconds each.
+
+Check for five sets across two exercises. The squat has a load and a rep count. Each plank has a duration. If you see 45 reps instead of 45 seconds, correct the line before saving.
+
+*What to check in review*
+
+| Exercise | Sets | Per set |
+| --- | --- | --- |
+| Squat | 2 | 5 reps at 100 kg |
+| Plank | 3 | 45 seconds |
+
+#### How can I enter it without AI?
+
+In Add, paste one exercise per line. These two lines describe the same workout in [gym notation](https://marble-fit.app/guides/workout-notation/).
+
+```
+Squat 2x5 @ 100 kg
+            Plank 3x45s
+```
+
+Review the date, exercise matches and units. If you omit kg or lb, marble uses your preferred unit. For a strength example you can change in your browser, [edit this Apple Notes workout](https://marble-fit.app/guides/log-workouts-from-apple-notes/#try).
+
+#### Which parts use Apple Intelligence?
+
+- **Free-form prose.** Where available, Apple Intelligence can help interpret sentences on your device. Model-assisted reviews are identified. Results vary with the text.
+- **Shorthand and CSV.** Built-in rules handle supported notation and [structured exports](https://marble-fit.app/guides/import-hevy-strong-workouts/) on every supported device.
+- **Notebook photos.** [Text recognition](https://marble-fit.app/guides/scan-handwritten-workouts/#example) reads the writing first. A missed decimal can change the weight even if all the sets are present.
+
+#### What if a line is unclear?
+
+Compare the review with your original text. Edit a flagged line and try again, or keep a comment such as “felt easier today” in workout notes. You can return to an unfinished review before adding it to your journal.
+
+Keep the original note handy while you verify exercise names, units and sets.
+
+#### Questions
+
+**Q: Do I need a paid AI service?**
+No. marble has no subscription. Apple Intelligence availability depends on your device, language and settings. Supported notation works without it.
+
+**Q: Will marble read all my Apple Notes?**
+No. Choose the workout text to paste or share. You control what reaches marble.
+
+**Q: Does the browser demo run Apple Intelligence?**
+No. The demo handles a small set of written formats locally. Review full workouts in the iPhone or iPad app.
 
 ---
 

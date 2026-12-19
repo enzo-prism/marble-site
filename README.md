@@ -52,7 +52,9 @@ then open: http://127.0.0.1:5173
 - `icons.svg` the icon sprite; `scripts/site.js` global and local nav, footer accordions, reveals, hero demo, highlights gallery, closer-look paddles, film dialog and rest timer
 - `scripts/chrome.js` writes the global nav, local nav and footer into every page (`--check` reports stale pages)
 - `features/` every feature, grouped by the app's tabs
-- `guides/` search-intent guides (Hevy and Strong alternatives, Hevy/Strong import, Apple Notes, workout notation, private offline tracker, sprint log, Apple Watch controls and Health imports, scanning handwritten workouts, Siri and Shortcuts); shared styles in `pages.css`
+- `guides/` search-intent guides (Hevy and Strong alternatives, Hevy/Strong import, Apple Notes, workout notation, private offline tracker, sprint log, Apple Watch controls and Health imports, scanning handwritten workouts, Siri and Shortcuts, Garmin, free tracker comparisons, Apple Intelligence and progressive overload); shared styles in `pages.css`
+- `scripts/note-preview.js` previews explicit sets × reps @ weight lines locally in the Apple Notes guide. Keep the static fallback in sync with the three-line example.
+- `samples/` contains synthetic CSV fixtures tested against Marble 2.7.1 (92). The import guide includes the same rows for readers without a download.
 - `tools/` free calculators: one-rep max (Epley, the same formula as the app) and DOTS (OpenPowerlifting's published coefficients). `scripts/tools.js` recalculates as you type; the HTML already shows a worked example, so the answer is there without JS
 - `about/` the developer, key facts, principles and contact; its "Latest version" and "First release" rows are a generated region (`<!-- marble:about-release -->`) written by `build-releases.js`
 - `404.html` not-found page (`noindex`, no canonical, links to the main pages); Vercel serves it for unknown paths
@@ -130,7 +132,7 @@ The App Store listing is named **marble.fit** and searching "marble" returns gam
 
 ### getting indexed
 
-- **Google:** add `marble-fit.app` as a Domain property in Search Console (DNS verification) and submit `https://marble-fit.app/sitemap.xml`.
+- **Google:** the `marble-fit.app` Domain property already tracks `https://marble-fit.app/sitemap.xml`. Verify the submitted page count and inspect new guides in Search Console.
 - **Bing and friends:** after a production deploy that adds pages, run `npm run indexnow`. The key file is `<key>.txt` at the repo root; it has to be live before the ping.
 
 `/changelog/` (the old commit feed) permanently redirects to `/releases/`.

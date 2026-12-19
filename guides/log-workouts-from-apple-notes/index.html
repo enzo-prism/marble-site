@@ -47,7 +47,7 @@
             "mainEntityOfPage": "https://marble-fit.app/guides/log-workouts-from-apple-notes/",
             "inLanguage": "en",
             "datePublished": "2026-09-24",
-            "dateModified": "2026-12-15",
+            "dateModified": "2026-12-19",
             "image": "https://marble-fit.app/images/og/guide-notes.png",
             "author": {
               "@id": "https://marble-fit.app/about/#lorenzo"
@@ -179,6 +179,7 @@
     <link rel="stylesheet" href="/pages.css" />
     <script src="/scripts/analytics.js" defer></script>
     <script src="/scripts/site.js" defer></script>
+    <script src="/scripts/note-preview.js" defer></script>
   </head>
   <body data-page="guide-notes" data-crumb="Log workouts from Apple Notes">
     <!-- marble:chrome-header:start -->
@@ -228,12 +229,37 @@
             <p class="page-kicker">Guide</p>
             <h1 style="view-transition-name: guide-log-workouts-from-apple-notes">How to log workouts from Apple Notes</h1>
             <p class="guide-answer">Copy the note, paste it into the Add tab in marble, and review the sets it builds before you save. Gym shorthand like <code>Bench 3x8 @ 185</code> is read on every device. A note that covers several days is split into separate workouts.</p>
-            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-12-15">December 15, 2026</time></p>
+            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-12-19">December 19, 2026</time></p>
           </div>
         </header>
 
         <div class="container guide-container guide-layout">
           <div class="prose">
+            <h2 id="try">Try a workout note</h2>
+            <p>Edit a weight or paste a few lines using the format below. This small browser demo reads sets, reps and a weight in kg or lb. Your text stays in this tab. The app also reads other formats and multi-day notes.</p>
+            <div class="note-preview">
+              <label for="note-input">Workout note</label>
+              <textarea id="note-input" rows="4" maxlength="1800" autocomplete="off" spellcheck="false" readonly>Squat 5x5 @ 80 kg
+RDL 3x8 @ 52.5 kg
+Calf raises 3x12 @ 40 kg</textarea>
+              <div class="note-actions" hidden>
+                <button type="button" id="note-copy">Copy note</button>
+                <button type="button" id="note-reset">Reset example</button>
+                <span role="status" id="copy-status"></span>
+              </div>
+              <noscript>Enable JavaScript to edit the example and recalculate the sets.</noscript>
+              <div aria-live="polite" aria-atomic="true">
+                <strong id="note-total">3 exercises · 11 sets</strong>
+                <ul id="note-result">
+                  <li>Squat · 5 × 5 · 80 kg</li>
+                  <li>RDL · 3 × 8 · 52.5 kg</li>
+                  <li>Calf raises · 3 × 12 · 40 kg</li>
+                </ul>
+              </div>
+            </div>
+            <p>Copy the note, then paste it into Add in <a href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=guide-notes-demo&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="guide_notes_demo" data-analytics-target="app_store">marble for iPhone or iPad</a>. Check the numbers, especially decimal weights, before saving a real workout.</p>
+            <p>Writing in sentences? See <a href="/guides/ai-workout-notes/">when Apple Intelligence helps read workout notes</a>.</p>
+
             <h2>Steps</h2>
             <ol class="steps">
               <li><strong>Copy your workout</strong> from Notes. It can be one session or a whole week.</li>

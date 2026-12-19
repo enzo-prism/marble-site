@@ -836,6 +836,20 @@ function validateCss(file, idCache) {
   }
 }
 
+// Keep the downloadable imports consistent with the worked examples.
+function checkImportSamples() {
+  const page = path.join(root, "guides/import-hevy-strong-workouts/index.html");
+  const html = fs.readFileSync(page, "utf8");
+  for (const app of ["hevy", "strong"]) {
+    const route = `/samples/${app}.csv`;
+    const csv = fs.readFileSync(path.join(root, route), "utf8").trim();
+    check(html.includes(`href="${route}"`), page, html, 0, `missing link to ${route}`);
+    check(html.includes(`<code>${csv}</code>`), page, html, 0, `example differs from ${route}`);
+  }
+}
+
+checkImportSamples();
+
 // Every page is listed in sitemap.xml, and every listed URL exists.
 function validateSitemap(htmlFiles) {
   const sitemapFile = path.join(root, "sitemap.xml");

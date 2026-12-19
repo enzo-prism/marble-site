@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Import Hevy and Strong workouts into marble | marble</title>
-    <meta name="description" content="How to import a Hevy or Strong CSV export into marble on iPhone: what carries over, what to check in review, and what stays behind. On-device, no account." />
+    <title>How to Import Hevy or Strong CSV Files on iPhone | marble</title>
+    <meta name="description" content="Export from Hevy or Strong, open the CSV in marble.fit and review your workouts offline. Try sample files and see what happens to warm-ups, units and notes." />
     <link rel="canonical" href="https://marble-fit.app/guides/import-hevy-strong-workouts/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="application-name" content="marble" />
@@ -15,8 +15,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta property="og:title" content="Import Hevy and Strong workouts into marble | marble" />
-    <meta property="og:description" content="How to import a Hevy or Strong CSV export into marble on iPhone: what carries over, what to check in review, and what stays behind. On-device, no account." />
+    <meta property="og:title" content="How to Import Hevy or Strong CSV Files on iPhone | marble" />
+    <meta property="og:description" content="Export from Hevy or Strong, open the CSV in marble.fit and review your workouts offline. Try sample files and see what happens to warm-ups, units and notes." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://marble-fit.app/guides/import-hevy-strong-workouts/" />
     <meta property="og:site_name" content="marble" />
@@ -27,8 +27,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Import Hevy and Strong workouts into marble, reviewed on your iPhone before saving." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Import Hevy and Strong workouts into marble | marble" />
-    <meta name="twitter:description" content="How to import a Hevy or Strong CSV export into marble on iPhone: what carries over, what to check in review, and what stays behind. On-device, no account." />
+    <meta name="twitter:title" content="How to Import Hevy or Strong CSV Files on iPhone | marble" />
+    <meta name="twitter:description" content="Export from Hevy or Strong, open the CSV in marble.fit and review your workouts offline. Try sample files and see what happens to warm-ups, units and notes." />
     <meta name="twitter:image" content="https://marble-fit.app/images/og/guide-hevy-strong.png" />
     <meta name="twitter:image:alt" content="Import Hevy and Strong workouts into marble, reviewed on your iPhone before saving." />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
@@ -41,13 +41,13 @@
           {
             "@type": "TechArticle",
             "@id": "https://marble-fit.app/guides/import-hevy-strong-workouts/#article",
-            "headline": "How to import Hevy and Strong workouts into marble",
-            "description": "How to import a Hevy or Strong CSV export into marble on iPhone: what carries over, what to check in review, and what stays behind. On-device, no account.",
+            "headline": "How to import a Hevy or Strong CSV on iPhone",
+            "description": "Export from Hevy or Strong, open the CSV in marble.fit and review your workouts offline. Try sample files and see what happens to warm-ups, units and notes.",
             "url": "https://marble-fit.app/guides/import-hevy-strong-workouts/",
             "mainEntityOfPage": "https://marble-fit.app/guides/import-hevy-strong-workouts/",
             "inLanguage": "en",
             "datePublished": "2026-09-24",
-            "dateModified": "2026-09-24",
+            "dateModified": "2026-12-19",
             "image": "https://marble-fit.app/images/og/guide-hevy-strong.png",
             "author": {
               "@id": "https://marble-fit.app/about/#lorenzo"
@@ -226,21 +226,45 @@
         <header class="page-hero">
           <div class="container guide-container">
             <p class="page-kicker">Guide</p>
-            <h1 style="view-transition-name: guide-import-hevy-strong-workouts">How to import Hevy and Strong workouts into marble</h1>
-            <p class="guide-answer">Export your workouts as a CSV from Hevy or Strong, open the Add tab in marble, tap Choose File, and review the workouts it finds before you save. The file is read by marble&rsquo;s own parser on your iPhone. Nothing is uploaded, and you don&rsquo;t need an account.</p>
-            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-09-24">September 24, 2026</time></p>
+            <h1 style="view-transition-name: guide-import-hevy-strong-workouts">How to import a Hevy or Strong CSV on iPhone</h1>
+            <p class="guide-answer">Save your workout export to Files. Open <strong>Add</strong> in marble, tap <strong>Choose File</strong> and select the CSV. Check the workouts before saving. The file stays on your iPhone or iPad and works without Apple Intelligence or a marble account.</p>
+            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-12-19">December 19, 2026</time></p>
           </div>
         </header>
 
         <div class="container guide-container guide-layout">
           <div class="prose">
-            <h2>Before you start</h2>
-            <p>You need marble on an iPhone or iPad running iOS or iPadOS 26 or later, and a CSV export from Hevy or Strong saved somewhere the Files app can reach. Both apps can export your workout history as a CSV file. Look for the export option in each app&rsquo;s settings.</p>
-            <p>CSV import doesn&rsquo;t use Apple Intelligence. These files are tables, so marble reads them with a deterministic parser that works the same way on every supported device.</p>
-
-            <h2>Steps</h2>
+            <p>Jump to <a href="#hevy">Hevy</a>, <a href="#strong">Strong</a> or <a href="#review">reviewing your import</a>. You need iOS or iPadOS 26 or later.</p>
+            <h2 id="hevy">How do I export workouts from Hevy?</h2>
+            <p>In <a href="https://help.hevyapp.com/hc/en-us/articles/43708290987415-Exporting-Your-Data-from-Hevy">Hevy</a>, open <strong>Profile → Settings → Export &amp; Import Data → Export Data</strong>. Choose workout data instead of measurements. Save the file to Files, then choose it in marble’s Add tab.</p>
+            <p><a download href="/samples/hevy.csv">Download a sample Hevy CSV</a>. The three bench press rows below give you two working sets.</p>
+            <div class="table-wrap">
+              <table class="format-table">
+                <caption>Push Day · Hevy import</caption>
+                <thead><tr><th scope="col">Row</th><th scope="col">Reps × load</th><th scope="col">In review</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Warm-up</th><td>8 × 135 lb</td><td>Skipped</td></tr>
+                  <tr><th scope="row">Normal</th><td>8 × 185 lb</td><td>Set 1, RPE 8</td></tr>
+                  <tr><th scope="row">Drop set</th><td>6 × 155 lb</td><td>Set 2, RPE 9, drop set note</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h2 id="strong">How do I export workouts from Strong?</h2>
+            <p>In <a href="https://help.strongapp.io/article/235-export-workout-data">Strong on iPhone</a>, open <strong>Settings → Export Strong Data</strong>. Save the CSV to Files. In marble, choose the file in Add and check the weight unit against your original workout.</p>
+            <p><a download href="/samples/strong.csv">Download a sample Strong CSV</a>. Look for Leg Day, a 60-minute session. Its <code>Weight (kg)</code> column fixes both squat sets in kilograms.</p>
+            <div class="table-wrap">
+              <table class="format-table">
+                <caption>Leg Day · Strong import</caption>
+                <thead><tr><th scope="col">Squat</th><th scope="col">Reps × load</th><th scope="col">In review</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Set 1</th><td>5 × 80 kg</td><td>RPE 7, belt note</td></tr>
+                  <tr><th scope="row">Set 2</th><td>5 × 82.5 kg</td><td>RPE 8</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h2 id="review">How do I check the import?</h2>
+            <p>These samples contain fictional training data. <a href="https://apps.apple.com/us/app/marble-fit/id6757725234?pt=127913515&amp;ct=guide-csv-example&amp;mt=8" data-analytics-event="App Store Click" data-analytics-location="guide_csv_example" data-analytics-target="app_store">Get marble for iPhone or iPad</a> and stop at review if you are trying a sample. Save only your own sessions.</p>
             <ol class="steps">
-              <li><strong>Export a CSV</strong> from Hevy or Strong and save it to Files.</li>
               <li><strong>Open Add in marble</strong> and tap <em>Choose File</em>. Pick the export. You can select more than one file, and if they have the same header row, marble merges them into one import. You can also paste the CSV text straight into the composer.</li>
               <li><strong>Let marble split it into workouts.</strong> Each workout title and start time becomes one workout. A long history shows up as a list on <em>Review Workouts</em>, with counts of library matches, new exercises and weak matches for each one.</li>
               <li><strong>Check the exercise matches.</strong> Exact and strong name matches link to exercises already in your library. Weak matches stay as suggestions and default to creating a new exercise, so a movement is never quietly merged into the wrong one.</li>
@@ -266,11 +290,14 @@
             </ul>
 
             <h2>What the files look like</h2>
-            <p>marble recognises each app from the header row. For example:</p>
+            <p>The first row tells marble which app wrote the file. These are the opening lines of the two examples.</p>
             <pre class="format-example"><code>title,start_time,end_time,exercise_title,set_index,set_type,weight_lbs,reps,rpe
-Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,0,normal,185,8,8</code></pre>
-            <pre class="format-example"><code>Date,Workout Name,Duration,Exercise Name,Set Order,Weight,Reps,Distance,Seconds,Notes,Workout Notes,RPE
-2025-01-15 18:00:00,Leg Day,60m,Squat,1,225,5,0,0,belt,Heavy day,7</code></pre>
+Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,0,warmup,135,8,
+Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,1,normal,185,8,8
+Push Day,"28 Mar 2025, 17:29","28 Mar 2025, 18:45",Bench Press,2,dropset,155,6,9</code></pre>
+            <pre class="format-example"><code>Date,Workout Name,Duration,Exercise Name,Set Order,Weight (kg),Reps,Distance,Seconds,Notes,Workout Notes,RPE
+2025-01-15 18:00:00,Leg Day,60m,Squat,1,80,5,0,0,belt,Heavy day,7
+2025-01-15 18:00:00,Leg Day,60m,Squat,2,82.5,5,0,0,,Heavy day,8</code></pre>
             <p>If you shared a single workout as text rather than a file, paste that too. Lines such as <code>Set 1: 60 kg x 10</code> under an exercise name are read as sets.</p>
 
             <h2>Limits worth knowing</h2>

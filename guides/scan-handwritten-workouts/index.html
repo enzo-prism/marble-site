@@ -47,7 +47,7 @@
             "mainEntityOfPage": "https://marble-fit.app/guides/scan-handwritten-workouts/",
             "inLanguage": "en",
             "datePublished": "2026-12-15",
-            "dateModified": "2026-12-15",
+            "dateModified": "2026-12-19",
             "image": "https://marble-fit.app/images/og/guide-scan.png",
             "author": {
               "@id": "https://marble-fit.app/about/#lorenzo"
@@ -220,7 +220,7 @@
             <p class="page-kicker">Guide</p>
             <h1 style="view-transition-name: guide-scan-handwritten-workouts">How to turn a photo of a workout into logged sets</h1>
             <p class="guide-answer">Open <strong>Log</strong> in marble, choose <strong>Import Workouts</strong> and photograph a page or pick a saved image. marble reads the text on your device. Compare the sets with the original photo and correct any mistakes before saving.</p>
-            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-12-15">December 15, 2026</time></p>
+            <p class="guide-meta">By <a href="/about/">Lorenzo Quaid Sison</a> &middot; Updated <time datetime="2026-12-19">December 19, 2026</time></p>
           </div>
         </header>
 
@@ -235,12 +235,17 @@
             </ol>
 
             <h2 id="example">What should the review look like?</h2>
-            <p>Suppose your notebook has these three lines. If the scan misses a number, you can type the corrected line in Add using the same format.</p>
+            <p>Start with this example. Check the three lines against the original, especially the decimal in the second line.</p>
+            <figure class="notebook">
+              <img src="/images/workout-notebook.webp" width="1200" height="676" loading="lazy" alt="Notebook with squat, RDL and calf raise entries, transcribed below" />
+              <figcaption>AI-generated sample notebook. <a href="/images/workout-notebook.webp" download>Download the practice image</a> to try a scan.</figcaption>
+            </figure>
+            <p>After correcting any recognition errors, these are the lines to review.</p>
             <pre class="format-example"><code>Squat 5x5 @ 80 kg
 RDL 3x8 @ 52.5 kg
 Calf raises 3x12 @ 40 kg</code></pre>
-            <p>Expect eleven sets across three exercises. The squat accounts for five sets of five reps. The Romanian deadlift (RDL) adds three sets of eight at <strong>52.5 kg</strong>. The last three sets are calf raises, twelve reps each.</p>
-            <p>A count of eleven alone won&rsquo;t catch a misread weight. If the review says 525 kg, put the decimal back before saving. An explicit kg or lb overrides your usual unit. See the <a href="/guides/workout-notation/">workout notation guide</a> for more examples.</p>
+            <p>The corrected text produces eleven sets across three exercises. The squat accounts for five sets of five reps. The Romanian deadlift (RDL) adds three sets of eight at <strong>52.5 kg</strong>. The last three sets are calf raises, twelve reps each.</p>
+            <p>A count of eleven alone won&rsquo;t catch a misread weight. If the review says 525 kg, put the decimal back before saving. An explicit kg or lb overrides your usual unit. See the <a href="/guides/workout-notation/">workout notation guide</a> for more examples. You can also <a href="/guides/log-workouts-from-apple-notes/#try">edit these three lines and check the counts</a>.</p>
 
             <h2 id="troubleshooting">What if the writing is hard to read?</h2>
             <p>Try a tighter crop or a brighter photo. If a table still mixes exercises and numbers, enter one exercise per line. Keep comments such as “new grip felt better” as notes. You can also <a href="/guides/log-workouts-with-siri/">dictate the session</a> on a compatible device.</p>
@@ -251,7 +256,7 @@ Calf raises 3x12 @ 40 kg</code></pre>
               <source type="image/webp" srcset="/images/app-store-2.7/screens/s02-typed-review.webp" />
               <img class="phone-shot" src="/images/app-store-2.7/screens/s02-typed-review.png" alt="marble review showing three exercises and eleven sets from a leg day note" width="720" height="1564" loading="lazy" decoding="async" />
             </picture>
-            <figcaption>Five sets of squats, three of RDLs and three of calf raises add up to eleven sets in review.</figcaption>
+            <figcaption>Example review screen for a typed leg day with the same set counts. The sample photo above illustrates what to check.</figcaption>
           </figure>
         </div>
       </article>
