@@ -180,7 +180,9 @@ function buildPage(source, styles, scriptWords) {
   let html = source.replace(/<!--[\s\S]*?-->/g, "");
   html = optimizeImages(html);
 
-  const words = new Set([...scriptWords, ...[...html.matchAll(/\bclass="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/))]);
+  // Classes come from the markup, the client scripts and the page's inline scripts (`js`).
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].flatMap((match) => match[1].match(/[\w-]+/g) || []);
+  const words = new Set([...scriptWords, ...inline, ...[...html.matchAll(/\bclass="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/))]);
   let css = "";
   html = html.replace(/<link rel="stylesheet" href="([^"]+)" \/>\s*/g, (_, href) => {
     if (!styles.has(href)) throw new Error(`unknown stylesheet ${href}`);
