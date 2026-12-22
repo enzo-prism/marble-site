@@ -378,6 +378,7 @@
     let playing = !reduceMotion.matches;
     let inView = false;
     let progress = null;
+    let elapsed = 0;
     let programmatic = 0;
 
     const scrollPad = () => parseFloat(getComputedStyle(gallery).scrollPaddingInlineStart) || 0;
@@ -397,12 +398,14 @@
         fill: "forwards",
         pseudoElement: "::after",
       });
+      progress.currentTime = elapsed;
       progress.onfinish = () => goTo(current + 1);
       sync();
     };
 
     const setCurrent = (index) => {
       current = index;
+      elapsed = 0;
       dots.forEach((dot, dotIndex) => dot.setAttribute("aria-current", String(dotIndex === index)));
       fill();
     };
@@ -417,6 +420,8 @@
     };
 
     const setPlaying = (value) => {
+      // Playing again picks up where the card was paused.
+      elapsed = progress?.currentTime ?? elapsed;
       playing = value;
       playButton.setAttribute("aria-pressed", String(value));
       playButton.setAttribute("aria-label", value ? "Pause the highlights" : "Play the highlights");
