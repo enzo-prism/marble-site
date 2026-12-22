@@ -44,6 +44,7 @@ then open: http://127.0.0.1:5173
 - `pnpm run build:llms` regenerates `llms-full.txt` from `llms.txt` and the pages' `<main>` content
 - `pnpm run build:og` renders the share cards in `images/og/` with headless Chromium
 - `pnpm run crop:screens` crops the App Store screenshots to the phone (needs Python with Pillow)
+- `pnpm run build:dist` writes `dist/`, the fast copy that Vercel serves; `pnpm run preview` builds it and serves it locally
 - `pnpm run indexnow` tells Bing and other IndexNow engines about every sitemap URL (run after a production deploy)
 
 ## structure
@@ -67,8 +68,9 @@ then open: http://127.0.0.1:5173
 - `styles.css` base styles and the home page; `pages.css` content pages; `releases/releases.css` release notes
 - `scripts/build-releases.js` generates `releases/` and the home page's latest-release block from `data/releases.json`
 - `scripts/build-llms-full.js` converts each page's `<main>` to Markdown and appends it to `llms.txt` as `llms-full.txt`; `--check` (used by the validator) fails when it is stale
-- `scripts/validate-site.js` build-time checks (Vercel runs it as the build command)
-- `server.js` tiny static server for local preview
+- `scripts/validate-site.js` build-time checks (Vercel runs it first, then `build:dist`)
+- `scripts/build-dist.js` writes `dist/` (see [performance](#performance))
+- `server.js` tiny static server for local preview; `ROOT=dist` serves the built copy
 
 ## shipping a new app version
 
@@ -139,9 +141,21 @@ The App Store listing is named **marble.fit** and searching "marble" returns gam
 
 If you change the domain, update the absolute URLs in the HTML pages, `scripts/build-releases.js`, `scripts/validate-site.js`, `robots.txt`, `sitemap.xml`, `llms.txt`, and `vercel.json`.
 
+## performance
+
+The files in the repo are the readable source and run as they are. `scripts/build-dist.js` makes the copy visitors get, with no dependencies:
+
+- **Inline CSS.** Each page carries only the rules its own classes, or classes named in the client scripts, can use. A class that a new client script adds has to appear in that script by its full name.
+- **Screens.** App screenshots become `<picture>` with AVIF at 360, 540 and 720 px and the WebP as the fallback. `prepare-screens.py` writes the AVIF files; the build fails if one is missing.
+- **Caching.** Local assets get `?v=<content hash>`, and `vercel.json` caches those URLs for a year. The same files without `?v` keep a one-day cache.
+- **Prefetch.** Speculation rules fetch a page when someone hovers or touches its link, in browsers that support them.
+- **Checks.** The build stops if a page's text differs from its source or an asset is missing.
+
+Keep the hero visible from the first paint: animate `transform`, never `opacity`, on the headline. Run timed UI, such as the gallery's dots, as browser animations instead of a `requestAnimationFrame` loop.
+
 ## deploy
 
-this project is static. deploy with vercel as a static site or any static host.
+this project is static. Vercel runs `npm run validate`, then `npm run build:dist`, and serves `dist/`. Any static host can serve the same folder. `dist/` isn't committed.
 
 `vercel.json` permanently redirects `www.marble-fit.app` → the apex `marble-fit.app` so the canonical host is unambiguous. In the Vercel dashboard, `marble-fit.app` is the primary domain.
 
@@ -150,8 +164,8 @@ this project is static. deploy with vercel as a static site or any static host.
 ## assets
 
 - media is fully self-hosted: no CDNs or web fonts. The site uses Vercel Analytics.
-- **2.7 screens** (`images/app-store-2.7/`): `raw/` holds full-screen simulator captures (1320 × 2868, light mode, 9:41 status bar) from the app's own XCUITest screenshot suite at the released 2.7 source, with sample data. `python3 scripts/prepare-screens.py images/app-store-2.7` (Pillow) writes `screens/` at 720 px with rounded corners, PNG and WebP. Every page and share card uses these. To refresh them, rerun the app's `AppStoreScreenshotUITests` with `xcrun simctl status_bar <device> override --time 9:41` applied after the simulator boots, export the attachments with `xcrun xcresulttool export attachments`, copy them into `raw/` under the same names, and rerun the script. `s01-typed-note` and `s02-typed-review` came from two extra tests that aren't in the app repo: they type the home demo's Leg day note into Add and open its review. If the note or review screens change, update the matching example in `#demo-examples` on the home page so the hero demo still shows what the app shows.
+- **2.7 screens** (`images/app-store-2.7/`): `raw/` holds full-screen simulator captures (1320 × 2868, light mode, 9:41 status bar) from the app's own XCUITest screenshot suite at the released 2.7 source, with sample data. `python3 scripts/prepare-screens.py images/app-store-2.7` (Pillow) writes `screens/` at 720 px with rounded corners, PNG and WebP, plus AVIF at 360, 540 and 720 px. Every page and share card uses these. To refresh them, rerun the app's `AppStoreScreenshotUITests` with `xcrun simctl status_bar <device> override --time 9:41` applied after the simulator boots, export the attachments with `xcrun xcresulttool export attachments`, copy them into `raw/` under the same names, and rerun the script. `s01-typed-note` and `s02-typed-review` came from two extra tests that aren't in the app repo: they type the home demo's Leg day note into Add and open its review. If the note or review screens change, update the matching example in `#demo-examples` on the home page so the hero demo still shows what the app shows.
 - **Product film** (`videos/marble-film.mp4` and its poster): silent, 1920 × 1080, made with HyperFrames; the source project lives outside this repo at `~/Documents/Codex/Projects/marble-film`. The hero's "Watch the film" link opens it in a dialog and only then loads it; without JS the link is the MP4 itself.
-- The 2.5 App Store compositions, which JSON-LD `screenshot` still uses, are the live App Store set for that version, in `images/app-store-<version>/` as complete 1320 × 2868 compositions. Pages don't show those directly: their baked-in headlines are unreadable at web sizes. `screens/` holds 600 px crops of just the phone (transparent rounded corners), rendered with `.phone-shot` inside `<picture>` (WebP source, PNG fallback), with the page's own heading or `figcaption` as the caption. The full compositions stay for JSON-LD `screenshot` and as the crop source.
-- Icons come from the app's 1024 px icon: `favicon.ico` (48 px), `apple-touch-icon.png` (180 px), and `images/icon-192.png` / `images/icon-512.png` for the manifest and the JSON-LD logo. The older `favicon small.png` stays as the 32 px PNG icon. The mark in the nav and in the final call to action is `images/mark-80.webp` / `images/mark-192.webp` (1.5 KB and 6 KB), cut from `Favicon large.png`. That file stays for the privacy page's touch icon and the share-card renderer.
+- The 2.5 App Store compositions are in `images/app-store-<version>/` as complete 1320 × 2868 compositions. Pages don't show those directly: their baked-in headlines are unreadable at web sizes. `screens/` holds 600 px crops of just the phone (transparent rounded corners), rendered with `.phone-shot` inside `<picture>` (WebP source, PNG fallback), with the page's own heading or `figcaption` as the caption. The full compositions stay as the crop source. JSON-LD `screenshot` uses the 2.7 screens.
+- Icons come from the app's 1024 px icon: `favicon.ico` (48 px), `apple-touch-icon.png` (180 px), `images/icon-264.webp` (the home hero), and `images/icon-192.png` / `images/icon-512.png` for the manifest and the JSON-LD logo. The older `favicon small.png` stays as the 32 px PNG icon. The mark in the nav and in the final call to action is `images/mark-80.webp` / `images/mark-192.webp` (1.5 KB and 6 KB), cut from `Favicon large.png`. That file stays for the privacy page's touch icon and the share-card renderer.
 - `images/og/` holds the share cards. Edit the card list in `scripts/build-og.js`, then run `npm run build:og`. `Opengraph.png` is the old card, kept so existing shares don't break.

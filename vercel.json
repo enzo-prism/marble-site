@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run validate",
-  "outputDirectory": ".",
+  "buildCommand": "npm run validate && npm run build:dist",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
@@ -65,7 +65,28 @@
       ]
     },
     {
-      "source": "/(.*).(png|jpg|jpeg|webp|gif|ico|svg|mp4)",
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|avif|gif|ico|svg|mp4|css|js|webmanifest)",
+      "has": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|avif|gif|ico|svg|mp4)",
+      "missing": [
+        {
+          "type": "query",
+          "key": "v"
+        }
+      ],
       "headers": [
         {
           "key": "Cache-Control",

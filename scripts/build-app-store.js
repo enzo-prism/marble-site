@@ -24,7 +24,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const dataFile = path.join(root, "data", "app-store.json");
 const homeFile = path.join(root, "index.html");
-const ignoredDirectories = new Set([".git", "node_modules"]);
+const ignoredDirectories = new Set([".git", "node_modules", "dist"]);
 
 const RATING_START = "<!-- marble:rating:start -->";
 const RATING_END = "<!-- marble:rating:end -->";

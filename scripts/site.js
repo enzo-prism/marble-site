@@ -377,24 +377,38 @@
     let current = 0;
     let playing = !reduceMotion.matches;
     let inView = false;
-    let elapsed = 0;
-    let last = 0;
-    let frame = 0;
+    let progress = null;
     let programmatic = 0;
 
     const scrollPad = () => parseFloat(getComputedStyle(gallery).scrollPaddingInlineStart) || 0;
 
-    const setDot = (index) => {
-      dots.forEach((dot, dotIndex) => {
-        dot.setAttribute("aria-current", String(dotIndex === index));
-        if (dotIndex !== index) dot.style.removeProperty("--p");
+    // The current dot fills over the card's time, and the end of the fill
+    // moves on. The browser runs it off the main thread.
+    const sync = () => {
+      if (playing && inView && !document.hidden) progress?.play();
+      else progress?.pause();
+    };
+    const fill = () => {
+      progress?.cancel();
+      progress = null;
+      if (!playing) return;
+      progress = dots[current].animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
+        duration,
+        fill: "forwards",
+        pseudoElement: "::after",
       });
+      progress.onfinish = () => goTo(current + 1);
+      sync();
+    };
+
+    const setCurrent = (index) => {
+      current = index;
+      dots.forEach((dot, dotIndex) => dot.setAttribute("aria-current", String(dotIndex === index)));
+      fill();
     };
 
     const goTo = (index) => {
-      current = (index + cards.length) % cards.length;
-      elapsed = 0;
-      setDot(current);
+      setCurrent((index + cards.length) % cards.length);
       programmatic = performance.now();
       gallery.scrollTo({
         left: cards[current].offsetLeft - scrollPad(),
@@ -402,39 +416,14 @@
       });
     };
 
-    const paint = () => {
-      const dot = dots[current];
-      if (dot) dot.style.setProperty("--p", playing ? String(Math.min(elapsed / duration, 1)) : "1");
-    };
-
-    const loop = (now) => {
-      frame = 0;
-      if (!playing || !inView || document.hidden) return;
-      elapsed += last ? now - last : 0;
-      last = now;
-      if (elapsed >= duration) goTo(current + 1);
-      paint();
-      frame = requestAnimationFrame(loop);
-    };
-
-    const resume = () => {
-      if (frame || !playing || !inView) return;
-      last = 0;
-      frame = requestAnimationFrame(loop);
-    };
-
     const setPlaying = (value) => {
       playing = value;
       playButton.setAttribute("aria-pressed", String(value));
       playButton.setAttribute("aria-label", value ? "Pause the highlights" : "Play the highlights");
-      paint();
-      if (value) resume();
+      fill();
     };
 
-    playButton.addEventListener("click", () => {
-      if (!playing && current === cards.length - 1 && elapsed >= duration) goTo(0);
-      setPlaying(!playing);
-    });
+    playButton.addEventListener("click", () => setPlaying(!playing));
     dots.forEach((dot) =>
       dot.addEventListener("click", () => {
         setPlaying(false);
@@ -466,12 +455,7 @@
           cards.forEach((card, index) => {
             if (Math.abs(card.offsetLeft - left) < Math.abs(cards[nearest].offsetLeft - left)) nearest = index;
           });
-          if (nearest !== current) {
-            current = nearest;
-            elapsed = 0;
-            setDot(current);
-            paint();
-          }
+          if (nearest !== current) setCurrent(nearest);
         }, 120);
       },
       { passive: true },
@@ -479,11 +463,10 @@
 
     watch(gallery, (visible) => {
       inView = visible;
-      if (visible) resume();
+      sync();
     }, { threshold: 0.4 });
-    document.addEventListener("visibilitychange", resume);
+    document.addEventListener("visibilitychange", sync);
 
-    setDot(0);
     setPlaying(playing);
   }
 

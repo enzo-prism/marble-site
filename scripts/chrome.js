@@ -262,7 +262,7 @@ function chromePages() {
   const pages = [];
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if ([".git", "node_modules", "releases", ".claude"].includes(entry.name)) continue;
+      if ([".git", "node_modules", "dist", "releases", ".claude"].includes(entry.name)) continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
       else if (entry.name.endsWith(".html")) pages.push(full);

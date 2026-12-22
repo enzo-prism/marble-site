@@ -55,7 +55,7 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 
 ## How marble compares
 
-- marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and sells Hevy Pro. Hevy runs on iPhone, Android, Apple Watch and the web; marble runs on iPhone and iPad with an Apple Watch companion. Each device keeps a local journal without cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
+- marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and limits its free plan to 4 routines and 7 custom exercises, which Hevy Pro lifts. Hevy runs on iPhone, Android, Apple Watch and the web; marble runs on iPhone and iPad with an Apple Watch companion. Each device keeps a local journal without cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
 - marble vs Strong: marble is free with nothing to unlock and needs no account; Strong's free plan allows 3 custom routines, and Strong PRO removes the limit. Strong runs on iPhone, Android and Apple Watch; marble runs on iPhone and iPad with an Apple Watch companion. marble imports Strong CSV exports. https://marble-fit.app/guides/strong-alternative/
 - marble vs Apple Notes: keep writing workouts the same way; paste the note (even a whole week) into marble and it becomes structured, searchable sets with records and progress. https://marble-fit.app/guides/log-workouts-from-apple-notes/
 

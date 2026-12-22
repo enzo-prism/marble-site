@@ -55,7 +55,7 @@ Pages and release summaries in Markdown: https://marble-fit.app/llms-full.txt
 
 ## How marble compares
 
-- marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and sells Hevy Pro. Hevy runs on iPhone, Android, Apple Watch and the web; marble runs on iPhone and iPad with an Apple Watch companion. Each device keeps a local journal without cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
+- marble vs Hevy: marble is free with nothing to unlock and needs no account; Hevy requires an account, has a social feed, and limits its free plan to 4 routines and 7 custom exercises, which Hevy Pro lifts. Hevy runs on iPhone, Android, Apple Watch and the web; marble runs on iPhone and iPad with an Apple Watch companion. Each device keeps a local journal without cloud sync. marble imports Hevy CSV exports. https://marble-fit.app/guides/hevy-alternative/
 - marble vs Strong: marble is free with nothing to unlock and needs no account; Strong's free plan allows 3 custom routines, and Strong PRO removes the limit. Strong runs on iPhone, Android and Apple Watch; marble runs on iPhone and iPad with an Apple Watch companion. marble imports Strong CSV exports. https://marble-fit.app/guides/strong-alternative/
 - marble vs Apple Notes: keep writing workouts the same way; paste the note (even a whole week) into marble and it becomes structured, searchable sets with records and progress. https://marble-fit.app/guides/log-workouts-from-apple-notes/
 
@@ -201,7 +201,7 @@ A set is never more than a glance away.
 
 ##### Live Activity
 
-Your rest timer, in the Dynamic Island and on the Lock Screen.
+Your workout and rest timer together, in the Dynamic Island and on the Lock Screen.
 
 ##### Widgets
 
@@ -448,7 +448,7 @@ Training days, streaks and progress photos, month by month.
 
 ##### Exercise library
 
-Search, favourite and edit exercises, each with its own icon.
+Search, favourite and edit exercises. Give a new one an emoji as you name it, or keep its category icon.
 
 Progress
 
@@ -607,7 +607,7 @@ Compare free trackers, bring over your history and turn handwritten or typed not
 ## Free Hevy Alternative for iPhone With No Account | marble
 
 URL: https://marble-fit.app/guides/hevy-alternative/
-Updated: 2026-12-19
+Updated: 2026-12-21
 Summary: Switch from Hevy to marble.fit on iPhone. See a real CSV example, which sets carry over and what you give up without cloud sync or a social feed.
 
 Switching from Hevy
@@ -616,15 +616,15 @@ Switching from Hevy
 
 marble is a free workout tracker for iPhone and iPad that imports your Hevy history without a marble account. Review each workout before saving it offline. Stay with Hevy if you rely on a social feed, Android or automatic sync between devices.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 21, 2026
 
 #### marble and Hevy, side by side
 
-Hevy is a popular workout tracker with a social side. marble is a private journal. The Hevy details below come from its App Store listing and help centre, checked on November 6, 2026.
+Hevy is a popular workout tracker with a social side. marble is a private journal. The Hevy details below come from its App Store listing and help centre, checked on December 21, 2026.
 
 |  | marble | Hevy |
 | --- | --- | --- |
-| Price | Free. Every feature, with nothing to unlock. | Free plan. Hevy Pro, a subscription or a lifetime purchase, lifts free-plan limits such as the number of routines. |
+| Price | Free. Every feature, with nothing to unlock. | Free plan with up to 4 routines, 7 custom exercises and 3 months of stats history ([free plan limits](https://help.hevyapp.com/hc/en-us/articles/38279350428695-What-will-happen-to-my-account-if-I-switch-from-Pro-to-the-free-version)). Hevy Pro, a subscription or a lifetime purchase, lifts them and adds Hevy Trainer programs. |
 | Account | None. | A Hevy account is required. |
 | Where workouts live | On your iPhone or iPad, with a JSON backup you control. | In your Hevy account, synced across devices. |
 | App Store privacy label | Data Not Collected. | Lists data linked to you, including contact info, purchases and usage data. |
@@ -666,7 +666,7 @@ The sample Push Day has three bench press rows. marble skips the 135 lb warm-up 
 
 The [Hevy import guide](https://marble-fit.app/guides/import-hevy-strong-workouts/#hevy) lists exactly which Hevy columns come across and what to check.
 
-Hevy details from its [App Store listing](https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350) and [help centre](https://help.hevyapp.com/hc/en-us/articles/34462203494679-Login-Options-Explained-Email-Password-Google-and-Apple-Sign-In), checked November 6, 2026. Plans and prices change, so check there for the current details. marble isn’t affiliated with Hevy.
+Hevy details from its [App Store listing](https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350) and [help centre](https://help.hevyapp.com/hc/en-us/articles/34462203494679-Login-Options-Explained-Email-Password-Google-and-Apple-Sign-In), checked December 21, 2026. Plans and prices change, so check there for the current details. marble isn’t affiliated with Hevy.
 
 Progress, worked out on your iPhone.
 
@@ -689,7 +689,7 @@ No. marble is a private journal. There is no profile, feed or follower list, and
 ## Free Strong App Alternative With Unlimited Workout Logging | marble
 
 URL: https://marble-fit.app/guides/strong-alternative/
-Updated: 2026-12-19
+Updated: 2026-12-21
 Summary: Move your Strong workout history to marble.fit on iPhone. See how kilogram exports, session duration and set notes carry over. No account or subscription.
 
 Switching from Strong
@@ -698,11 +698,11 @@ Switching from Strong
 
 marble is a free alternative to Strong for iPhone and iPad. Log as many workouts as you like, import your Strong CSV and track records offline without an account. If you need Android or automatic cloud sync, Strong is a better fit.
 
-By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 19, 2026
+By [Lorenzo Quaid Sison](https://marble-fit.app/about/) · Updated December 21, 2026
 
 #### marble and Strong, side by side
 
-Strong is a long-running, no-frills workout log. marble is a private journal you can also type into. The Strong details below come from its App Store listing and help centre, checked on November 6, 2026.
+Strong is a long-running, no-frills workout log. marble is a private journal you can also type into. The Strong details below come from its App Store listing and help centre, checked on December 21, 2026.
 
 |  | marble | Strong |
 | --- | --- | --- |
@@ -746,7 +746,7 @@ The sample Leg Day becomes a 60-minute workout. You get two sets of five squats 
 
 Exports in kilograms, with semicolons and decimal commas, work too. The [Strong import guide](https://marble-fit.app/guides/import-hevy-strong-workouts/#strong) has the details.
 
-Strong details from its [App Store listing](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577) and [help centre](https://help.strongapp.io/article/143-strong-account), checked November 6, 2026. Plans and prices change, so check there for the current details. marble isn’t affiliated with Strong.
+Strong details from its [App Store listing](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577) and [help centre](https://help.strongapp.io/article/143-strong-account), checked December 21, 2026. Plans and prices change, so check there for the current details. marble isn’t affiliated with Strong.
 
 Log Set, with last time and your best.
 
