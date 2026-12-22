@@ -11,7 +11,7 @@ const { appStoreUrl, loadAppStore } = require("./build-app-store");
 
 const root = path.resolve(__dirname, "..");
 const canonicalOrigin = "https://marble-fit.app";
-const ignoredDirectories = new Set([".git", "node_modules"]);
+const ignoredDirectories = new Set([".git", "node_modules", "dist"]);
 
 const homeContract = {
   sectionIds: ["highlights", "tour", "notation", "ios", "privacy", "switch", "screens", "whats-new", "faq", "download", "formats-title"],

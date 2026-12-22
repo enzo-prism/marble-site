@@ -4,7 +4,7 @@ const path = require("path");
 
 const port = Number(process.env.PORT) || 5173;
 const host = process.env.HOST || "127.0.0.1";
-const root = __dirname;
+const root = path.resolve(__dirname, process.env.ROOT || ".");
 
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
@@ -17,6 +17,7 @@ const mimeTypes = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".avif": "image/avif",
   ".ico": "image/x-icon",
   ".mp4": "video/mp4",
   ".txt": "text/plain; charset=utf-8",

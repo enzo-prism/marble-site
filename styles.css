@@ -778,13 +778,10 @@ a.ln-title:hover { text-decoration: none; }
 .hero .cta-row { margin-top: 32px; font-size: 19px; }
 .hero-fine { margin-top: 18px; }
 
-.js .hero-in > * {
-  opacity: 0;
-  transform: translateY(16px);
-  animation: hero-in 1s var(--ease) forwards;
-  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
-}
-@keyframes hero-in { to { opacity: 1; transform: none; } }
+/* The hero settles into place but is never hidden: its headline is the first
+   thing to read, so it paints with the page instead of after a fade. */
+.js .hero-in > * { animation: hero-in 0.8s var(--ease) calc(var(--i, 0) * 40ms) backwards; }
+@keyframes hero-in { from { transform: translateY(14px); } }
 
 .hero-stage {
   position: relative;
@@ -806,8 +803,8 @@ a.ln-title:hover { text-decoration: none; }
   background: radial-gradient(closest-side, var(--bg-alt), transparent);
   transform: translateX(-50%);
 }
-.js .hero-stage { opacity: 0; transform: translateY(60px) scale(0.98); animation: stage-in 1.4s var(--ease) 0.45s forwards; }
-@keyframes stage-in { to { opacity: 1; transform: none; } }
+.js .hero-stage { animation: stage-in 1.1s var(--ease) backwards; }
+@keyframes stage-in { from { transform: translateY(40px) scale(0.98); } }
 
 @media (max-width: 734px) {
   .hero { padding-top: calc(var(--ln-h) + 36px); }
@@ -1166,7 +1163,7 @@ a.ln-title:hover { text-decoration: none; }
   transform-origin: left;
 }
 .dotnav button[aria-current="true"] { width: 48px; opacity: 1; background: var(--fill-2); }
-.dotnav button[aria-current="true"]::after { transform: scaleX(var(--p, 1)); }
+.dotnav button[aria-current="true"]::after { transform: none; }
 .dotnav button::before { content: ""; position: absolute; inset: -16px -5px; }
 .play-pause {
   display: grid;
